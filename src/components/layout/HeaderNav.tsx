@@ -15,6 +15,9 @@ export function HeaderNav() {
   return (
     <nav className="order-3 flex w-full gap-1 overflow-x-auto text-sm text-slate-300 md:order-none md:ml-5 md:w-auto md:flex-1">
       <ToolsMegaMenu />
+      <Link href="/converters" className="whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">
+        {t("common.nav.converters")}
+      </Link>
       {resourceLinks.map((item) => (
         <Link key={item.href} href={item.href} className="whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">
           {item.label}
@@ -66,7 +69,7 @@ function ToolsMegaMenu() {
           sideOffset={10}
           className="z-50 max-h-[min(720px,calc(100vh-6rem))] w-[min(960px,calc(100vw-2rem))] overflow-y-auto rounded-lg border border-slate-200 bg-white p-3 text-slate-800 shadow-xl"
         >
-          <div className="mb-3 rounded-md bg-surface p-3">
+          <div className="mb-3 flex items-center justify-between gap-3 rounded-md bg-surface p-3">
             <div className="flex items-center gap-2">
               <PanelsTopLeft className="h-4 w-4 text-primary" />
               <div className="font-semibold text-ink">{t("common.nav.tools")}</div>
@@ -74,6 +77,14 @@ function ToolsMegaMenu() {
                 {sortedTools.length}
               </span>
             </div>
+            <DropdownMenu.Item asChild>
+              <Link
+                href="/tools"
+                className="inline-flex items-center gap-1 rounded-md bg-primary px-2.5 py-1.5 text-xs font-semibold text-white outline-none hover:bg-blue-700"
+              >
+                {t("common.nav.viewAll")} ({sortedTools.length})
+              </Link>
+            </DropdownMenu.Item>
           </div>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {toolMenuSections.map((section) => (
@@ -134,97 +145,64 @@ type ToolMenuSection = {
 
 const toolMenuSections: ToolMenuSection[] = [
   {
-    id: "ai",
-    labelKey: "common.toolMenu.ai",
-    href: "/ai-diagram",
+    id: "converters",
+    labelKey: "common.nav.converters",
+    href: "/converters",
     slugs: [
-      "ai-diagram-generator",
-      "ai-drawio-generator",
-      "observability-pack-generator",
-      "text-to-mermaid",
-      "mermaid-ai-fixer",
-      "architecture-diagram-generator",
-      "ai-plantuml-generator"
+      "mermaid-to-drawio",
+      "mermaid-to-png",
+      "mermaid-to-svg",
+      "plantuml-to-drawio",
+      "plantuml-to-svg",
+      "drawio-to-svg"
     ]
   },
   {
     id: "preview",
-    labelKey: "common.toolMenu.preview",
+    labelKey: "common.nav.previewTools",
     href: "/preview-tools",
     slugs: [
       "mermaid-preview",
       "plantuml-preview",
-      "markdown-preview",
-      "design-spec-generator",
-      "html-preview-sandbox",
-      "css-gradient-preview",
-      "css-box-shadow-preview",
-      "color-palette-preview",
-      "base64-image-preview",
-      "svg-code-preview-editor",
-      "open-graph-preview-debugger",
-      "robots-txt-tester",
-      "sitemap-xml-viewer",
-      "graphviz-preview",
+      "drawio-preview",
       "d2-preview",
-      "sequence-diagram-preview",
-      "mind-map-preview"
+      "mermaid-er-diagram",
+      "mermaid-gantt-chart"
     ]
   },
   {
-    id: "drawio",
-    labelKey: "common.toolMenu.drawio",
-    href: "/converters",
-    slugs: ["plantuml-to-drawio", "mermaid-to-drawio", "drawio-to-svg", "drawio-preview"]
+    id: "ai",
+    labelKey: "common.nav.aiDiagram",
+    href: "/ai-diagram",
+    slugs: [
+      "text-to-mermaid",
+      "ai-diagram-generator",
+      "mermaid-ai-fixer",
+      "ai-drawio-generator",
+      "ai-plantuml-generator",
+      "architecture-diagram-generator"
+    ]
   },
   {
     id: "devops",
     labelKey: "common.toolMenu.devops",
     href: "/developer-diagrams",
     slugs: [
-      "grafana-dashboard-generator",
-      "prometheus-alert-rule-generator",
-      "kubernetes-service-topology-diagram",
-      "ci-cd-pipeline-generator",
-      "cloudformation-template-diagram",
-      "c4-model-diagram-generator",
       "docker-compose-diagram",
       "kubernetes-manifest-visualizer",
       "terraform-architecture-diagram",
-      "github-actions-workflow-diagram",
-      "dockerfile-visualizer",
-      "helm-values-visualizer",
-      "nginx-config-visualizer",
-      "nginx-location-tester",
-      "opentelemetry-trace-sequence",
-      "log-to-sequence-diagram"
+      "github-actions-workflow-diagram"
     ]
   },
   {
     id: "data",
-    labelKey: "common.toolMenu.data",
+    labelKey: "common.nav.dataVisualizers",
     href: "/data-visualizers",
     slugs: [
       "sql-to-er-diagram",
-      "json-schema-visualizer",
-      "json-schema-form-preview",
-      "json-diff-viewer",
-      "jsonpath-tester",
-      "jq-filter-tester",
-      "xpath-tester",
-      "yaml-path-tester",
-      "toml-visualizer",
-      "json-to-diagram",
-      "yaml-to-diagram",
-      "xml-to-diagram",
-      "csv-to-diagram",
-      "typescript-interface-visualizer",
-      "zod-schema-visualizer",
-      "graphql-schema-visualizer",
-      "protobuf-schema-visualizer",
-      "asyncapi-event-flow-diagram",
       "dbml-to-er-diagram",
-      "prisma-schema-diagram"
+      "json-schema-visualizer",
+      "protobuf-schema-visualizer"
     ]
   },
   {
@@ -233,18 +211,9 @@ const toolMenuSections: ToolMenuSection[] = [
     href: "/developer-diagrams",
     slugs: [
       "openapi-to-sequence",
-      "postman-collection-sequence-diagram",
-      "har-file-sequence-diagram",
-      "har-file-viewer",
       "api-error-flow-diagram",
-      "env-diff-checker",
-      "http-header-parser",
-      "curl-command-parser",
-      "url-query-parser",
-      "cron-expression-visualizer",
-      "jwt-decoder-diagram",
-      "package-json-dependency-diagram",
-      "regex-railroad-diagram"
+      "har-file-sequence-diagram",
+      "postman-collection-sequence-diagram"
     ]
   }
 ];

@@ -7039,6 +7039,404 @@
         "它常用於文件遷移、研究筆記、支援文章、更新日誌摘要、AI 提示詞上下文，以及把網頁內容轉成可攜帶的 Markdown 檔案。",
         "目前版本專注安全的公開 URL 擷取和常見 HTML 結構。發布或重用前，請務必檢查轉換後的 Markdown。"
       ]
+    },
+    "mermaid-to-png": {
+      "name": "Mermaid 转 PNG",
+      "shortDescription": "在浏览器本地将 Mermaid 流程图、时序图、ER 图和甘特图转换为高清 PNG 图片，无需登录。",
+      "seoTitle": "Mermaid 转 PNG 在线工具 - 高清无水印导出图片",
+      "seoDescription": "免费在线将 Mermaid 代码转为高清 PNG 图片，支持流程图、时序图、ER 图和甘特图，无需登录、本地渲染并一键下载。",
+      "keywords": [
+        "mermaid 转 png",
+        "mermaid 导出图片",
+        "mermaid to png",
+        "mermaid 在线转图片",
+        "mermaid 流程图导出 png"
+      ],
+      "h1": "Mermaid 转 PNG 在线转换器",
+      "intro": "粘贴 Mermaid 源码，实时预览渲染效果，并在浏览器本地一键导出清晰 PNG 图片，适合 PPT、PR 说明、飞书/钉钉文档与技术博客。",
+      "badges": [
+        "无需登录",
+        "浏览器本地渲染",
+        "高清 PNG 导出"
+      ],
+      "inputLabel": "Mermaid 源码",
+      "outputLabel": "PNG 实时预览",
+      "placeholder": "粘贴 Mermaid flowchart、sequenceDiagram、erDiagram 或 gantt 代码...",
+      "emptyPreview": "输入 Mermaid 代码即可预览并下载 PNG 图片。",
+      "samples": {
+        "flowchart": {
+          "label": "API Flowchart",
+          "code": "flowchart LR\n  Client[Browser Client] --> Edge[API Gateway]\n  Edge --> Auth{Valid Token?}\n  Auth -->|Yes| Service[Order Service]\n  Auth -->|No| Err[401 Unauthorized]\n  Service --> DB[(PostgreSQL)]"
+        },
+        "sequence": {
+          "label": "Checkout Sequence",
+          "code": "sequenceDiagram\n  participant User\n  participant Web\n  participant API\n  participant Stripe\n  User->>Web: Click Pay\n  Web->>API: POST /checkout\n  API->>Stripe: Create PaymentIntent\n  Stripe-->>API: client_secret\n  API-->>Web: 200 OK"
+        },
+        "architecture": {
+          "label": "Event Architecture",
+          "code": "flowchart TD\n  Producer[Order API] --> Bus[(Event Bus)]\n  Bus --> Billing[Billing Worker]\n  Bus --> Email[Notification Worker]\n  Billing --> Ledger[(Ledger DB)]"
+        }
+      },
+      "howToUse": [
+        "粘贴你的 Mermaid 代码，或点击载入流程图、时序图、事件架构示例。",
+        "在右侧实时预览中核对节点文案、箭头方向与排版是否清晰。",
+        "点击导出 PNG，直接下载无水印图片用于 PPT、文档或群聊分享。"
+      ],
+      "useCases": [
+        "把 ChatGPT / DeepSeek / Claude 生成的 Mermaid 代码快速导出为 PNG 配图",
+        "为不支持 Mermaid 原生渲染的 PPT、Word、Jira 和工单系统生成架构图",
+        "在 GitHub PR、故障复盘和周报中插入清晰流程图",
+        "免登录、无水印、本地渲染保护内部系统架构隐私"
+      ],
+      "faq": [
+        {
+          "question": "如何免费将 Mermaid 代码在线转成 PNG 图片？",
+          "answer": "在左侧粘贴 Mermaid 代码，等待右侧自动渲染完成后，点击顶部工具栏的导出 PNG 即可在浏览器本地直接下载。"
+        },
+        {
+          "question": "支持哪些 Mermaid 图表类型导出 PNG？",
+          "answer": "支持 Mermaid 11 全系列常用图表，包括 flowchart 流程图、sequenceDiagram 时序图、erDiagram 数据库 ER 图、classDiagram 类图、状态图与甘特图。"
+        },
+        {
+          "question": "什么时候选 PNG，什么时候选 SVG 或 draw.io？",
+          "answer": "发群聊、放 PPT 或富文本编辑器建议选 PNG；写技术文档或进 Figma 二次美化选 Mermaid 转 SVG；需要团队拖拽改排版选 Mermaid 转 draw.io。"
+        }
+      ],
+      "seoBody": [
+        "将 Mermaid 转换为 PNG 是开发者把文本图表快速落到 PPT、设计评审、工单和汇报材料中的最高效方式。相比手动截图，浏览器原生 SVG 转 PNG 能精确保留图表边界与清晰文字。",
+        "全部渲染和图片生成均在浏览器本地完成，不会把内部业务流程图或架构源码上传到第三方云端。",
+        "如果需要无损矢量图或可编辑文件，可直接从当前页面无缝切换到 Mermaid 转 SVG 或 Mermaid 转 draw.io。"
+      ],
+      "deepDives": [
+        {
+          "title": "让 Mermaid 导出 PNG 更清晰的排版建议",
+          "body": "PPT 宽屏场景推荐使用横向布局（flowchart LR），纵向文档或手机阅读推荐自上而下布局（flowchart TD），并尽量保持节点标签简短。",
+          "bullets": [
+            "宽屏汇报优先使用 flowchart LR，避免纵向过长导致字体被压缩。",
+            "长文案节点可用 <br/> 手动换行，提升 PNG 导出后的可读性。",
+            "需要无限放大不失真时，改用 Mermaid 转 SVG。"
+          ]
+        }
+      ]
+    },
+    "mermaid-to-svg": {
+      "name": "Mermaid 转 SVG",
+      "shortDescription": "将 Mermaid 图表源码在线转换为干净、可无损缩放的 SVG 矢量文件，适合技术文档与 Figma。",
+      "seoTitle": "Mermaid 转 SVG 在线工具 - 矢量图无损导出",
+      "seoDescription": "免费在线将 Mermaid 代码转为可缩放 SVG 矢量图，支持流程图、时序图与 ER 图，本地渲染、无水印并可直接导入 Figma 或文档站点。",
+      "keywords": [
+        "mermaid 转 svg",
+        "mermaid 导出 svg",
+        "mermaid to svg",
+        "mermaid 矢量图导出",
+        "mermaid svg 在线转换"
+      ],
+      "h1": "Mermaid 转 SVG 矢量转换器",
+      "intro": "将 Mermaid 源码在浏览器本地渲染并导出为无损缩放的 SVG 矢量文件，适合技术文档、高分屏展示与 Figma 二次编辑。",
+      "badges": [
+        "无损矢量 SVG",
+        "浏览器本地渲染",
+        "可导入 Figma"
+      ],
+      "inputLabel": "Mermaid 源码",
+      "outputLabel": "SVG 矢量预览",
+      "placeholder": "粘贴 Mermaid 源码以生成可下载的 SVG 矢量文件...",
+      "emptyPreview": "粘贴 Mermaid 代码即可预览并下载 SVG。",
+      "samples": {
+        "flowchart": {
+          "label": "CI/CD Flowchart",
+          "code": "flowchart LR\n  Push[Git Push] --> Lint[Lint & Typecheck]\n  Lint --> Test[Unit & E2E Tests]\n  Test --> Build[Production Build]\n  Build --> Deploy[Deploy Edge]"
+        },
+        "sequence": {
+          "label": "OAuth2 Sequence",
+          "code": "sequenceDiagram\n  participant App\n  participant Auth as Auth Server\n  participant API\n  App->>Auth: Request Auth Code\n  Auth-->>App: Authorization Code\n  App->>Auth: Exchange Code for Token\n  Auth-->>App: Access Token\n  App->>API: GET /v1/profile"
+        },
+        "er": {
+          "label": "Order ER Diagram",
+          "code": "erDiagram\n  CUSTOMER ||--o{ ORDER : places\n  ORDER ||--|{ LINE_ITEM : contains\n  CUSTOMER { string id PK\n string email }\n  ORDER { string id PK\n string status }"
+        }
+      },
+      "howToUse": [
+        "粘贴 Mermaid 源码或一键载入 CI/CD、OAuth2、ER 图示例。",
+        "检查右侧矢量预览中的文字、连线与语法提示。",
+        "点击导出 SVG，获取轻量清晰的 .svg 矢量文件。"
+      ],
+      "useCases": [
+        "在 VitePress、Docusaurus、语雀或公司文档库中嵌入高清矢量架构图",
+        "导出 SVG 后直接拖入 Figma、Illustrator 做品牌配色与视觉精修",
+        "把轻量 SVG 架构图提交到 Git 仓库，兼顾清晰度与体积",
+        "打印技术方案或导出 PDF 时保持字体和线条锐利"
+      ],
+      "faq": [
+        {
+          "question": "Mermaid 转 SVG 和转 PNG 有什么区别？",
+          "answer": "SVG 是矢量格式，放大任意倍数都不会模糊，文件体积更小且能导入 Figma 编辑；PNG 是位图，更适合直接粘贴到聊天软件或 PPT。"
+        },
+        {
+          "question": "导出的 SVG 可以直接导入 Figma 吗？",
+          "answer": "可以。下载 .svg 文件后直接拖进 Figma 画布，即可调整节点颜色、字体和间距。"
+        },
+        {
+          "question": "转换过程会上传我的代码吗？",
+          "answer": "不会。SVG 在你的浏览器本地由 Mermaid.js 直接生成，源码不经过服务器。"
+        }
+      ],
+      "seoBody": [
+        "将 Mermaid 转换为 SVG 能为技术文档提供任意缩放不失真的矢量图表，同时避免文档站客户端重复加载重型图表脚本，提升页面加载性能。",
+        "使用 DiagramPreview 的左右并排工作区，你可以边改 Mermaid 语法边看实时矢量效果，无需在本地折腾 mermaid-cli 或 Puppeteer 即可一键下载 SVG。",
+        "如果需要快速插入 PPT 可切换 Mermaid 转 PNG；如果希望同事在 diagrams.net 里拖拽编辑，可使用 Mermaid 转 draw.io。"
+      ],
+      "deepDives": [
+        {
+          "title": "在技术文档中使用 Mermaid SVG 的最佳实践",
+          "body": "建议在仓库中同时保存原始 .mmd 源码与导出的 .svg 文件，兼顾可维护性与稳定的跨平台渲染效果。",
+          "bullets": [
+            "为节点使用简短稳定的英文 ID，方便 Git Diff 评审。",
+            "导出前先检查长标签是否溢出边框。",
+            "非研发同事需要协同修改时，可改用 Mermaid 转 draw.io。"
+          ]
+        }
+      ]
+    },
+    "plantuml-to-svg": {
+      "name": "PlantUML 转 SVG",
+      "shortDescription": "在线将 PlantUML 时序图、类图和组件图转换为高清 SVG 矢量图，支持同步下载 PNG 与 .puml。",
+      "seoTitle": "PlantUML 转 SVG 在线工具 - 导出矢量 UML 图表",
+      "seoDescription": "免费在线将 PlantUML (.puml) 代码转为干净的 SVG 矢量图，支持时序图、类图与组件图，一键下载 SVG、PNG 和源码。",
+      "keywords": [
+        "plantuml 转 svg",
+        "plantuml 导出 svg",
+        "plantuml to svg",
+        "puml 转 svg 在线",
+        "uml 矢量图导出"
+      ],
+      "h1": "PlantUML 转 SVG 在线转换器",
+      "intro": "粘贴 @startuml 源码，实时渲染 UML 图表并一键下载经过安全清理的 SVG 矢量文件、PNG 图片或原始 .puml 文件。",
+      "badges": [
+        "矢量 SVG 导出",
+        "支持 PNG / .puml",
+        "公共 PlantUML 渲染"
+      ],
+      "inputLabel": "PlantUML 源码",
+      "outputLabel": "SVG 渲染输出",
+      "placeholder": "@startuml\nAlice -> Bob: 请求\nBob --> Alice: 响应\n@enduml",
+      "emptyPreview": "输入 @startuml 代码以渲染并导出 SVG。",
+      "samples": {
+        "sequence": {
+          "label": "API Sequence",
+          "code": "@startuml\nactor Client\nparticipant Gateway\nparticipant Auth\nClient -> Gateway: POST /login\nGateway -> Auth: Verify credentials\nAuth --> Gateway: JWT token\nGateway --> Client: 200 OK\n@enduml"
+        },
+        "class": {
+          "label": "Domain Class",
+          "code": "@startuml\nclass Order {\n  +id: UUID\n  +total: Decimal\n  +confirm()\n}\nclass LineItem {\n  +sku: String\n  +qty: Int\n}\nOrder \"1\" *-- \"many\" LineItem\n@enduml"
+        },
+        "component": {
+          "label": "Service Component",
+          "code": "@startuml\n[Web App] --> [API Gateway]\n[API Gateway] --> [Order Service]\n[Order Service] --> [PostgreSQL]\n@enduml"
+        }
+      },
+      "howToUse": [
+        "粘贴 @startuml ... @enduml 代码，或载入时序图、类图、组件图示例。",
+        "通过同源 PlantUML 渲染接口实时预览结果并定位语法错误。",
+        "点击导出 SVG 下载矢量文件，也可同步下载 PNG 或原始 .puml 源码。"
+      ],
+      "useCases": [
+        "免安装 Java / Graphviz 环境，在线导出 UML 矢量图",
+        "为技术 RFC、架构评审文档和 Wiki 生成高清时序图与类图",
+        "校验历史 .puml 文件语法并统一导出 SVG 资产",
+        "配合 PlantUML 转 draw.io 完成跨角色文档交接"
+      ],
+      "faq": [
+        {
+          "question": "PlantUML 转 SVG 需要安装本地插件吗？",
+          "answer": "不需要。打开网页粘贴 .puml 代码即可通过同源接口调用公共 PlantUML 服务渲染，并直接下载清理后的 SVG 文件。"
+        },
+        {
+          "question": "导出的 SVG 文件安全吗？",
+          "answer": "安全。所有返回的 SVG 在预览和下载前都会经过 DOMPurify 清理，移除脚本和外部不安全链接。"
+        },
+        {
+          "question": "能把 PlantUML 转成可编辑的 draw.io 文件吗？",
+          "answer": "可以，直接切换到 PlantUML 转 draw.io 工具，即可将基础时序、组件与类关系导出为 .drawio XML。"
+        }
+      ],
+      "seoBody": [
+        "PlantUML 在后端接口时序图、领域类图与组件架构中非常普及，但本地配置 Java 与 Graphviz 往往耗时繁琐。",
+        "使用本工具在线将 PlantUML 转为 SVG，你可以直接在浏览器里校验语法错误、预览成图并一键下载经过清理的高清矢量图，非常适合写入技术文档与评审材料。",
+        "由于渲染依赖公共 PlantUML 服务，请避免在源码中包含真实密钥或敏感信息。如需团队可视化拖拽修改，可衔接使用 PlantUML 转 draw.io。"
+      ],
+      "deepDives": [
+        {
+          "title": "PlantUML 导出 SVG 与 PNG 的选择建议",
+          "body": "类图和复杂时序图文字密集，优先导出 SVG 保持无限清晰；需要发聊天群或贴进 PPT 时再导出 PNG。",
+          "bullets": [
+            "确保代码以 @startuml 开头、@enduml 结尾。",
+            "出现语法错误时，保留源码下载功能以防丢失内容。",
+            "建议将 .puml 源码纳入 Git 管理，方便后续迭代。"
+          ]
+        }
+      ]
+    },
+    "mermaid-er-diagram": {
+      "name": "Mermaid ER 图编辑器",
+      "shortDescription": "在线编写与预览 Mermaid 数据库 ER 图（erDiagram），支持主键、外键与基数关系可视化导出。",
+      "seoTitle": "Mermaid ER 图在线编辑器 - 数据库实体关系图可视化",
+      "seoDescription": "免费在线 Mermaid ER 图（erDiagram）编辑器，实时预览数据库表结构、主键 PK、外键 FK 与一对多关系，一键导出 SVG 或 PNG。",
+      "keywords": [
+        "mermaid er 图",
+        "mermaid erDiagram 在线",
+        "数据库 er 图在线绘制",
+        "mermaid er diagram",
+        "实体关系图生成器"
+      ],
+      "h1": "Mermaid ER 图在线编辑器",
+      "intro": "左右分屏实时编写并预览 Mermaid erDiagram 语法，清晰表达数据表字段、主键/外键及一对多基数关系，一键导出 SVG/PNG。",
+      "badges": [
+        "erDiagram 语法",
+        "主键 / 外键标注",
+        "SVG & PNG 导出"
+      ],
+      "inputLabel": "Mermaid erDiagram 源码",
+      "outputLabel": "ER 图实时预览",
+      "placeholder": "erDiagram\n  USER ||--o{ ORDER : places",
+      "emptyPreview": "输入 Mermaid erDiagram 代码以预览数据库表关系。",
+      "samples": {
+        "ecommerce": {
+          "label": "E-Commerce ERD",
+          "code": "erDiagram\n  CUSTOMER ||--o{ ORDER : places\n  ORDER ||--|{ ORDER_ITEM : contains\n  PRODUCT ||--o{ ORDER_ITEM : referenced_by\n  CUSTOMER {\n    uuid id PK\n    string email UK\n    timestamp created_at\n  }\n  ORDER {\n    uuid id PK\n    uuid customer_id FK\n    decimal total\n    string status\n  }\n  ORDER_ITEM {\n    uuid id PK\n    uuid order_id FK\n    uuid product_id FK\n    int quantity\n  }\n  PRODUCT {\n    uuid id PK\n    string sku UK\n    decimal price\n  }"
+        },
+        "saas": {
+          "label": "SaaS Multi-Tenant",
+          "code": "erDiagram\n  ORGANIZATION ||--|{ MEMBERSHIP : has\n  USER ||--o{ MEMBERSHIP : belongs_to\n  ORGANIZATION ||--o{ PROJECT : owns\n  ORGANIZATION {\n    uuid id PK\n    string slug UK\n    string plan\n  }\n  USER {\n    uuid id PK\n    string email UK\n  }\n  MEMBERSHIP {\n    uuid id PK\n    uuid org_id FK\n    uuid user_id FK\n    string role\n  }\n  PROJECT {\n    uuid id PK\n    uuid org_id FK\n    string name\n  }"
+        },
+        "rbac": {
+          "label": "RBAC Permissions",
+          "code": "erDiagram\n  USER }o--o{ ROLE : assigned\n  ROLE }o--o{ PERMISSION : grants\n  USER {\n    uuid id PK\n    string email\n  }\n  ROLE {\n    uuid id PK\n    string name UK\n  }\n  PERMISSION {\n    uuid id PK\n    string action\n    string resource\n  }"
+        }
+      },
+      "howToUse": [
+        "载入电商、SaaS 多租户或 RBAC 权限模型模板，或粘贴自己的 erDiagram 代码。",
+        "使用 PK、FK、UK 标记字段约束，并用 ||--o{ 等乌鸦脚符号定义表间基数关系。",
+        "一键导出 SVG 或 PNG 用于数据库评审、技术方案与 README 文档。"
+      ],
+      "useCases": [
+        "后端开发在写 SQL 迁移前快速梳理表结构与外键依赖",
+        "在 Markdown 文档和 RFC 中维护版本化的数据库 ER 图",
+        "设计 SaaS 多租户、电商订单与 RBAC 权限模型",
+        "一键导出高清 ER 图用于团队评审和新人入职文档"
+      ],
+      "faq": [
+        {
+          "question": "Mermaid ER 图常用的一对多、多对多符号怎么写？",
+          "answer": "||--o{ 表示一对零或多（最常见外键关系），||--|{ 表示一对一或多，||--|| 表示一对一，}o--o{ 表示多对多。"
+        },
+        {
+          "question": "如果我已经有 SQL CREATE TABLE 语句，能自动生成 ER 图吗？",
+          "answer": "可以。直接使用本站的 SQL 转 ER 图工具，粘贴建表语句即可自动解析表字段和外键关系。"
+        },
+        {
+          "question": "如何在 Mermaid ER 图中标注主键和外键？",
+          "answer": "在实体块中按「类型 字段名 约束」格式书写即可，例如：uuid user_id FK 或 uuid id PK。"
+        }
+      ],
+      "seoBody": [
+        "Mermaid ER 图（erDiagram）让开发团队可以用纯文本维护数据库表结构与实体关系，直接随代码提交到 Git 仓库，彻底告别设计图与表结构脱节的问题。",
+        "在本在线编辑器中，你可以实时验证 erDiagram 语法、检查外键连线与字段约束，并快速导出无损 SVG 或清晰 PNG 插入架构评审文档。",
+        "如果已有现成的数据库脚本，也可以配合本站的 SQL 转 ER 图、DBML 转 ER 图和 Prisma Schema 可视化工具协同使用。"
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid erDiagram 关系符号速查",
+          "body": "掌握以下 4 种核心基数连线即可覆盖 95% 的业务数据建模需求。",
+          "bullets": [
+            "||--|| ：严格一对一",
+            "||--o{ ：一对零或多（标准父子表外键）",
+            "||--|{ ：一对一或多（至少存在一条子记录）",
+            "}o--o{ ：多对多（关联中间表）"
+          ],
+          "code": "erDiagram\n  USER ||--o{ ORDER : places\n  ORDER ||--|{ LINE_ITEM : contains"
+        }
+      ]
+    },
+    "mermaid-gantt-chart": {
+      "name": "Mermaid 甘特图编辑器",
+      "shortDescription": "在线编写与预览 Mermaid 甘特图（gantt），轻松规划版本排期、迭代计划与里程碑并导出图片。",
+      "seoTitle": "Mermaid 甘特图在线编辑器 - 项目排期与时间线工具",
+      "seoDescription": "免费在线 Mermaid 甘特图（gantt）编辑器，支持任务依赖、里程碑、关键路径与跳过周末，实时预览并一键导出 SVG 或 PNG。",
+      "keywords": [
+        "mermaid 甘特图",
+        "mermaid gantt 在线编辑",
+        "在线甘特图工具",
+        "markdown 甘特图",
+        "mermaid gantt chart"
+      ],
+      "h1": "Mermaid 甘特图在线编辑器",
+      "intro": "使用 Mermaid gantt 语法快速编写版本发布计划、双周迭代和迁移排期，实时预览时间线并一键导出 SVG/PNG。",
+      "badges": [
+        "gantt 语法",
+        "依赖与里程碑",
+        "SVG & PNG 导出"
+      ],
+      "inputLabel": "Mermaid gantt 源码",
+      "outputLabel": "甘特图预览",
+      "placeholder": "gantt\n  title 版本发布计划\n  dateFormat YYYY-MM-DD",
+      "emptyPreview": "输入 Mermaid gantt 代码以渲染项目时间线。",
+      "samples": {
+        "release": {
+          "label": "Software Release",
+          "code": "gantt\n  title Q3 Software Release Plan\n  dateFormat YYYY-MM-DD\n  section Planning\n  Spec & RFC           :done, spec, 2026-07-01, 5d\n  Architecture Review  :done, arch, after spec, 3d\n  section Engineering\n  Backend API          :active, api, after arch, 10d\n  Frontend Workspace   :ui, after arch, 8d\n  section Launch\n  QA & Load Testing    :crit, qa, after api, 5d\n  Production Rollout   :milestone, m1, after qa, 1d"
+        },
+        "sprint": {
+          "label": "2-Week Sprint",
+          "code": "gantt\n  title Sprint 24 Delivery\n  dateFormat YYYY-MM-DD\n  excludes weekends\n  section Core Tasks\n  Auth Refactor        :active, t1, 2026-08-03, 4d\n  Billing Webhooks     :t2, after t1, 3d\n  E2E Regression       :crit, t3, after t2, 2d\n  Demo & Retro         :milestone, m1, after t3, 1d"
+        },
+        "migration": {
+          "label": "DB Migration",
+          "code": "gantt\n  title Zero-Downtime DB Migration\n  dateFormat YYYY-MM-DD\n  section Preparation\n  Dual-Write Schema    :done, p1, 2026-09-01, 4d\n  Backfill Historical  :active, p2, after p1, 6d\n  section Cutover\n  Shadow Read Check    :p3, after p2, 3d\n  Switch Primary       :crit, milestone, m1, after p3, 1d"
+        }
+      },
+      "howToUse": [
+        "载入版本发布、双周迭代或数据库迁移模板，或粘贴你的 Mermaid gantt 代码。",
+        "按需调整 dateFormat、分组 section、任务工期（如 5d）、依赖关系（after id）及状态标签。",
+        "点击导出 PNG 用于汇报 PPT，或导出 SVG 嵌入技术方案与 README。"
+      ],
+      "useCases": [
+        "在技术 RFC 与项目排期文档中用纯文本维护版本甘特图",
+        "清晰标注关键路径（crit）、已完成任务（done）与发布里程碑",
+        "规划数据库不停机迁移、重构切换等高风险时间窗口",
+        "一键导出高清排期图放入周报、复盘和汇报 PPT"
+      ],
+      "faq": [
+        {
+          "question": "Mermaid 甘特图怎么设置前置任务依赖？",
+          "answer": "给前置任务指定一个 ID（例如 api, 2026-07-01, 7d），后续任务的开始时间写 after api，Mermaid 会自动顺延对齐。"
+        },
+        {
+          "question": "如何标注关键路径任务和里程碑？",
+          "answer": "在任务 ID 前添加状态标签：crit 表示关键路径，active 表示进行中，done 表示已完成，milestone 表示发布里程碑节点。"
+        },
+        {
+          "question": "怎么让排期自动跳过周末？",
+          "answer": "在 dateFormat YYYY-MM-DD 下一行加上 excludes weekends，工期会自动跳过周六与周日。"
+        }
+      ],
+      "seoBody": [
+        "Mermaid 甘特图（gantt）让研发和项目负责人可以直接在 Markdown 文档中维护版本排期，修改一行文本就能同步更新整个依赖时间线。",
+        "在本在线编辑器里，你可以即时测试日期格式、任务串联依赖、周末排除与里程碑标记，并无水印导出 PNG 或 SVG 用于评审与汇报。",
+        "如果需要绘制系统流程图、时序图或导出可编辑文件，可直接切换 Mermaid 预览或 Mermaid 转 draw.io。"
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid 甘特图常用语法速查",
+          "body": "规范书写 dateFormat、section 分组和任务 ID，可以让多阶段排期清晰易维护。",
+          "bullets": [
+            "dateFormat YYYY-MM-DD 定义日期解析格式。",
+            "excludes weekends 自动跳过周末非工作日。",
+            "支持 done、active、crit、milestone 组合标签。"
+          ],
+          "code": "gantt\n  dateFormat YYYY-MM-DD\n  excludes weekends\n  section 发布\n  开发 :active, b1, 2026-07-01, 5d\n  上线 :milestone, m1, after b1, 1d"
+        }
+      ]
     }
   },
   "hubs": {

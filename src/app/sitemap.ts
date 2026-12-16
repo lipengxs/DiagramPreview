@@ -5,6 +5,7 @@ import {toolHubs} from "@/config/navigation";
 import {blogIndexableLocales, growthContentIndexableLocales} from "@/config/seo-focus";
 import {siteConfig} from "@/config/site";
 import {staticPageSlugs} from "@/config/static-pages";
+import {templates} from "@/config/templates";
 import {tools} from "@/config/tools";
 import {workflows} from "@/config/workflows";
 import {getToolLastModified} from "@/lib/seo";
@@ -46,6 +47,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: "weekly",
         priority: 0.76
       });
+
+      for (const template of templates) {
+        urls.push({
+          url: `${siteConfig.url}/${locale}/templates/${template.slug}`,
+          lastModified: latestContentDate,
+          changeFrequency: "monthly",
+          priority: 0.72
+        });
+      }
 
       urls.push({
         url: `${siteConfig.url}/${locale}/workflows`,

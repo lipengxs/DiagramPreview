@@ -3694,80 +3694,80 @@
           "label": "Orders",
           "code": "syntax = \"proto3\";\nmessage Order {\n  string id = 1;\n  User user = 2;\n  repeated Item items = 3;\n}\nmessage User { string id = 1; string email = 2; }\nmessage Item { string sku = 1; int32 quantity = 2; }"
         },
-      "events": {
-        "label": "Evolución de enum",
-        "code": "syntax = \"proto3\";\nmessage Event {\n  string id = 1;\n  EventType type = 2;\n  reserved 3;\n}\nenum EventType {\n  EVENT_TYPE_UNSPECIFIED = 0;\n  ORDER_CREATED = 1;\n  ORDER_CANCELLED = 2;\n}"
+        "events": {
+          "label": "Evolución de enum",
+          "code": "syntax = \"proto3\";\nmessage Event {\n  string id = 1;\n  EventType type = 2;\n  reserved 3;\n}\nenum EventType {\n  EVENT_TYPE_UNSPECIFIED = 0;\n  ORDER_CREATED = 1;\n  ORDER_CANCELLED = 2;\n}"
         },
-      "service": {
-        "label": "Servicio gRPC",
-        "code": "syntax = \"proto3\";\nservice OrderService {\n  rpc GetOrder (GetOrderRequest) returns (Order);\n}\nmessage GetOrderRequest { string id = 1; }\nmessage Order { string id = 1; string status = 2; }"
+        "service": {
+          "label": "Servicio gRPC",
+          "code": "syntax = \"proto3\";\nservice OrderService {\n  rpc GetOrder (GetOrderRequest) returns (Order);\n}\nmessage GetOrderRequest { string id = 1; }\nmessage Order { string id = 1; string status = 2; }"
         }
       },
       "howToUse": [
-      "Pega un fragmento .proto centrado en un servicio o una familia de mensajes.",
-      "Revisa cómo se conectan los RPC con sus mensajes de solicitud y respuesta.",
-      "Comprueba números de campo, reserved, repeated y enums antes de aprobar un cambio de contrato.",
-      "Guarda el archivo .proto junto al diagrama exportado para que la revisión sea reproducible."
+        "Pega un fragmento .proto centrado en un servicio o una familia de mensajes.",
+        "Revisa cómo se conectan los RPC con sus mensajes de solicitud y respuesta.",
+        "Comprueba números de campo, reserved, repeated y enums antes de aprobar un cambio de contrato.",
+        "Guarda el archivo .proto junto al diagrama exportado para que la revisión sea reproducible."
       ],
       "useCases": [
         "Docs gRPC",
         "Evolución de contrato",
-      "Revisión de servicios",
-      "Compatibilidad de campos y enums"
+        "Revisión de servicios",
+        "Compatibilidad de campos y enums"
       ],
       "faq": [
-      {
-        "question": "¿Qué cambios de Protobuf pueden romper consumidores existentes?",
-        "answer": "Reutilizar un número de campo, cambiar un tipo incompatible o eliminar valores enum sin reservarlos puede romper la compatibilidad. La vista ayuda a localizar esos elementos, pero la validación final debe hacerse con las herramientas de compatibilidad del repositorio."
-      },
-      {
-        "question": "¿Conviene visualizar todo el repositorio de archivos .proto?",
-        "answer": "No en una sola vista. Empieza por un servicio y sus mensajes relacionados; así es más fácil detectar dependencias, imports ausentes y riesgos de evolución."
-      },
-      {
-        "question": "¿Cómo documento un servicio gRPC con esta vista?",
-        "answer": "Incluye los RPC, los mensajes request/response y los enums que cambian el comportamiento. Enlaza el .proto original desde la documentación para mantener la fuente de verdad."
-      }
+        {
+          "question": "¿Qué cambios de Protobuf pueden romper consumidores existentes?",
+          "answer": "Reutilizar un número de campo, cambiar un tipo incompatible o eliminar valores enum sin reservarlos puede romper la compatibilidad. La vista ayuda a localizar esos elementos, pero la validación final debe hacerse con las herramientas de compatibilidad del repositorio."
+        },
+        {
+          "question": "¿Conviene visualizar todo el repositorio de archivos .proto?",
+          "answer": "No en una sola vista. Empieza por un servicio y sus mensajes relacionados; así es más fácil detectar dependencias, imports ausentes y riesgos de evolución."
+        },
+        {
+          "question": "¿Cómo documento un servicio gRPC con esta vista?",
+          "answer": "Incluye los RPC, los mensajes request/response y los enums que cambian el comportamiento. Enlaza el .proto original desde la documentación para mantener la fuente de verdad."
+        }
       ],
       "seoBody": [
-      "El visualizador de Protobuf muestra messages, fields, enums y services como un mapa de contrato que puede revisarse junto al archivo .proto.",
-      "Resulta especialmente útil al preparar documentación gRPC, explicar un servicio a un equipo SDK o revisar si un cambio mantiene números de campo y valores reservados.",
-      "La visualización no compila el schema ni sustituye las pruebas de compatibilidad; úsala para encontrar relaciones y concentrar la revisión técnica."
+        "El visualizador de Protobuf muestra messages, fields, enums y services como un mapa de contrato que puede revisarse junto al archivo .proto.",
+        "Resulta especialmente útil al preparar documentación gRPC, explicar un servicio a un equipo SDK o revisar si un cambio mantiene números de campo y valores reservados.",
+        "La visualización no compila el schema ni sustituye las pruebas de compatibilidad; úsala para encontrar relaciones y concentrar la revisión técnica."
       ],
       "deepDives": [
         {
-        "title": "Caso 1: documentar un servicio gRPC con sus mensajes",
-        "body": "Un RPC aislado dice poco. Incluye el request, el response y los mensajes anidados para que quien consume la API pueda seguir el contrato sin saltar entre varios archivos.",
+          "title": "Caso 1: documentar un servicio gRPC con sus mensajes",
+          "body": "Un RPC aislado dice poco. Incluye el request, el response y los mensajes anidados para que quien consume la API pueda seguir el contrato sin saltar entre varios archivos.",
           "bullets": [
-          "Mantener juntos el service y sus messages directos.",
-          "Revisar cardinalidad repeated y tipos compartidos.",
-          "Enlazar el archivo .proto original desde la documentación."
+            "Mantener juntos el service y sus messages directos.",
+            "Revisar cardinalidad repeated y tipos compartidos.",
+            "Enlazar el archivo .proto original desde la documentación."
           ],
           "code": "message Order { string id = 1; repeated Item items = 2; }",
-        "caption": "Un servicio enfocado se entiende mejor que un volcado completo del repositorio."
+          "caption": "Un servicio enfocado se entiende mejor que un volcado completo del repositorio."
         },
         {
-        "title": "Caso 2: revisar la evolución de campos y enums",
-        "body": "Antes de publicar una nueva versión, comprueba que los números eliminados estén reservados y que los enums mantengan un valor cero seguro.",
+          "title": "Caso 2: revisar la evolución de campos y enums",
+          "body": "Antes de publicar una nueva versión, comprueba que los números eliminados estén reservados y que los enums mantengan un valor cero seguro.",
           "bullets": [
-          "No reutilizar números de campo eliminados.",
-          "Reservar nombres y números retirados.",
-          "Revisar cómo interpretan los clientes los nuevos valores enum."
+            "No reutilizar números de campo eliminados.",
+            "Reservar nombres y números retirados.",
+            "Revisar cómo interpretan los clientes los nuevos valores enum."
           ],
-        "code": "message Event {\n  reserved 3, 4;\n  EventType type = 2;\n}\nenum EventType { UNKNOWN = 0; CREATED = 1; }",
-        "caption": "La vista identifica el cambio; buf breaking y las pruebas del repositorio deben confirmar la compatibilidad."
-      },
-      {
-        "title": "Fallo frecuente: imports que ocultan parte del contrato",
-        "body": "Si el fragmento usa tipos declarados en otro archivo, la vista puede quedar incompleta. Añade una versión mínima del tipo importado o revisa el conjunto de archivos en el repositorio.",
-        "bullets": [
-          "Buscar tipos referenciados que no aparecen como messages.",
-          "No inventar definiciones para completar el diagrama.",
-          "Mantener package y nombres completos cuando existan colisiones."
-        ],
-        "code": "import \"google/protobuf/timestamp.proto\";\nmessage Order { google.protobuf.Timestamp created_at = 1; }",
-        "caption": "Los imports forman parte del contexto del contrato aunque no se dibujen completos."
-      }
+          "code": "message Event {\n  reserved 3, 4;\n  EventType type = 2;\n}\nenum EventType { UNKNOWN = 0; CREATED = 1; }",
+          "caption": "La vista identifica el cambio; buf breaking y las pruebas del repositorio deben confirmar la compatibilidad."
+        },
+        {
+          "title": "Fallo frecuente: imports que ocultan parte del contrato",
+          "body": "Si el fragmento usa tipos declarados en otro archivo, la vista puede quedar incompleta. Añade una versión mínima del tipo importado o revisa el conjunto de archivos en el repositorio.",
+          "bullets": [
+            "Buscar tipos referenciados que no aparecen como messages.",
+            "No inventar definiciones para completar el diagrama.",
+            "Mantener package y nombres completos cuando existan colisiones."
+          ],
+          "code": "import \"google/protobuf/timestamp.proto\";\nmessage Order { google.protobuf.Timestamp created_at = 1; }",
+          "caption": "Los imports forman parte del contexto del contrato aunque no se dibujen completos."
+        }
       ]
     },
     "asyncapi-event-flow-diagram": {
@@ -7118,6 +7118,404 @@
         "Página web a Markdown ayuda a obtener texto legible de páginas públicas o HTML pegado sin limpiar etiquetas manualmente.",
         "Es útil para migrar documentación, tomar notas de investigación, preparar artículos de soporte, resumir changelogs y crear contexto para IA.",
         "La primera versión se centra en obtención segura de URLs públicas y estructuras HTML comunes. Revisa siempre el Markdown antes de publicarlo o reutilizarlo."
+      ]
+    },
+    "mermaid-to-png": {
+      "name": "Mermaid to PNG",
+      "shortDescription": "Convert Mermaid flowchart, sequence, ER, and Gantt code into crisp PNG images directly in your browser.",
+      "seoTitle": "Mermaid to PNG Converter Online - Export High-Res Mermaid Images",
+      "seoDescription": "Convert Mermaid code to PNG online for free with no login. Render flowcharts, sequence diagrams, ER diagrams, and Gantt charts and download crisp PNG images.",
+      "keywords": [
+        "mermaid to png",
+        "convert mermaid to png",
+        "mermaid to image",
+        "mermaid png exporter",
+        "mermaid diagram to png online"
+      ],
+      "h1": "Mermaid to PNG Converter",
+      "intro": "Paste Mermaid diagram code, preview the live rendered diagram, and export a crisp PNG image for slides, pull requests, Notion pages, and technical docs with no signup.",
+      "badges": [
+        "No login",
+        "Local browser render",
+        "Crisp PNG export"
+      ],
+      "inputLabel": "Mermaid code",
+      "outputLabel": "PNG preview",
+      "placeholder": "Paste Mermaid flowchart, sequenceDiagram, erDiagram, or gantt syntax...",
+      "emptyPreview": "Paste Mermaid code to render and download as PNG.",
+      "samples": {
+        "flowchart": {
+          "label": "API Flowchart",
+          "code": "flowchart LR\n  Client[Browser Client] --> Edge[API Gateway]\n  Edge --> Auth{Valid Token?}\n  Auth -->|Yes| Service[Order Service]\n  Auth -->|No| Err[401 Unauthorized]\n  Service --> DB[(PostgreSQL)]"
+        },
+        "sequence": {
+          "label": "Checkout Sequence",
+          "code": "sequenceDiagram\n  participant User\n  participant Web\n  participant API\n  participant Stripe\n  User->>Web: Click Pay\n  Web->>API: POST /checkout\n  API->>Stripe: Create PaymentIntent\n  Stripe-->>API: client_secret\n  API-->>Web: 200 OK"
+        },
+        "architecture": {
+          "label": "Event Architecture",
+          "code": "flowchart TD\n  Producer[Order API] --> Bus[(Event Bus)]\n  Bus --> Billing[Billing Worker]\n  Bus --> Email[Notification Worker]\n  Billing --> Ledger[(Ledger DB)]"
+        }
+      },
+      "howToUse": [
+        "Paste your Mermaid code or load a flowchart, sequence, or architecture example.",
+        "Inspect the live preview to confirm node labels, arrow directions, and layout fit cleanly.",
+        "Click Export PNG to download a ready-to-share raster image for slides, PRs, or wikis."
+      ],
+      "useCases": [
+        "Exporting ChatGPT or Claude Mermaid output to PNG for slide decks",
+        "Attaching architecture diagrams to GitHub PRs, Jira tickets, and Confluence",
+        "Converting Mermaid flowcharts to images for platforms without native Mermaid support",
+        "Creating crisp documentation snapshots with zero watermarks or account walls"
+      ],
+      "faq": [
+        {
+          "question": "How do I convert Mermaid to PNG online without logging in?",
+          "answer": "Paste your Mermaid syntax into the editor on the left. Once the preview renders, click Export PNG in the toolbar to immediately download a PNG image locally in your browser."
+        },
+        {
+          "question": "Does Mermaid to PNG support sequence diagrams, ER diagrams, and Gantt charts?",
+          "answer": "Yes. Any valid Mermaid 11 diagram type supported by the browser renderer—including flowchart, sequenceDiagram, erDiagram, classDiagram, stateDiagram-v2, and gantt—can be exported to PNG."
+        },
+        {
+          "question": "When should I export PNG instead of SVG?",
+          "answer": "Choose PNG when pasting into PowerPoint, Google Slides, Slack, Jira, or rich-text editors that reject SVG uploads. Choose Mermaid to SVG when you need lossless scaling or editing in Figma."
+        }
+      ],
+      "seoBody": [
+        "Converting Mermaid to PNG is one of the fastest ways to turn text-based diagrams into portable images for presentations, design reviews, and issue trackers. Unlike screenshot cropping, browser-native SVG-to-PNG conversion preserves exact diagram bounds and crisp text rendering.",
+        "Because rendering happens directly in your browser, you can paste Mermaid diagrams generated by ChatGPT, Claude, or internal engineering specs without uploading proprietary architecture text to a third-party cloud workspace.",
+        "Need vector output or an editable diagram file instead? Switch directly from this workspace to Mermaid to SVG for lossless vector assets or Mermaid to draw.io when teammates need to rearrange boxes in diagrams.net."
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid to PNG export checklist for sharp documentation images",
+          "body": "Keep node labels concise and prefer left-to-right (flowchart LR) layouts for slide decks, or top-down (flowchart TD) for narrow README columns. Avoid overly wide diagrams that force viewers to zoom.",
+          "bullets": [
+            "Use flowchart LR for horizontal presentation slides and architecture overviews.",
+            "Wrap long node labels with <br/> or short phrases so PNG text stays legible.",
+            "Switch to Mermaid to SVG when embedding diagrams in high-DPI docs or Figma."
+          ]
+        }
+      ]
+    },
+    "mermaid-to-svg": {
+      "name": "Mermaid to SVG",
+      "shortDescription": "Convert Mermaid diagrams into clean, scalable SVG vector files ready for docs, Figma, and web pages.",
+      "seoTitle": "Mermaid to SVG Converter Online - Clean Vector Export",
+      "seoDescription": "Convert Mermaid code to clean, scalable SVG online for free. Render flowcharts, sequence diagrams, and ER diagrams in your browser and download crisp vector SVG.",
+      "keywords": [
+        "mermaid to svg",
+        "convert mermaid to svg",
+        "mermaid svg export",
+        "mermaid vector converter",
+        "export mermaid as svg online"
+      ],
+      "h1": "Mermaid to SVG Converter",
+      "intro": "Turn Mermaid syntax into crisp, resolution-independent SVG vector files directly in your browser. Ideal for technical documentation, web publishing, and Figma imports.",
+      "badges": [
+        "Scalable SVG",
+        "Local browser render",
+        "No watermark"
+      ],
+      "inputLabel": "Mermaid code",
+      "outputLabel": "SVG vector preview",
+      "placeholder": "Paste Mermaid syntax to convert to scalable SVG...",
+      "emptyPreview": "Paste Mermaid code to render and download clean SVG.",
+      "samples": {
+        "flowchart": {
+          "label": "CI/CD Flowchart",
+          "code": "flowchart LR\n  Push[Git Push] --> Lint[Lint & Typecheck]\n  Lint --> Test[Unit & E2E Tests]\n  Test --> Build[Production Build]\n  Build --> Deploy[Deploy Edge]"
+        },
+        "sequence": {
+          "label": "OAuth2 Sequence",
+          "code": "sequenceDiagram\n  participant App\n  participant Auth as Auth Server\n  participant API\n  App->>Auth: Request Auth Code\n  Auth-->>App: Authorization Code\n  App->>Auth: Exchange Code for Token\n  Auth-->>App: Access Token\n  App->>API: GET /v1/profile"
+        },
+        "er": {
+          "label": "Order ER Diagram",
+          "code": "erDiagram\n  CUSTOMER ||--o{ ORDER : places\n  ORDER ||--|{ LINE_ITEM : contains\n  CUSTOMER { string id PK\n string email }\n  ORDER { string id PK\n string status }"
+        }
+      },
+      "howToUse": [
+        "Paste your Mermaid code or select a starter flowchart, sequence, or ER sample.",
+        "Verify labels, connections, and syntax errors in the live vector preview.",
+        "Click Export SVG to download a clean, scalable .svg vector file."
+      ],
+      "useCases": [
+        "Embedding lossless architecture diagrams in VitePress, Docusaurus, or Mintlify docs",
+        "Importing Mermaid diagrams into Figma, Illustrator, or Inkscape for brand styling",
+        "Committing lightweight vector diagrams to Git repositories",
+        "Generating crisp diagrams for Retina displays and printable PDFs"
+      ],
+      "faq": [
+        {
+          "question": "Why convert Mermaid to SVG instead of PNG?",
+          "answer": "SVG stays razor-sharp at any zoom level, keeps file sizes small in Git repos, and can be opened directly in vector tools like Figma or Inkscape for custom colors and typography."
+        },
+        {
+          "question": "Can I import the exported Mermaid SVG into Figma?",
+          "answer": "Yes. Download the .svg file from the toolbar and drag it directly onto a Figma canvas to edit shapes, strokes, and layout."
+        },
+        {
+          "question": "Is my Mermaid source sent to a server during SVG conversion?",
+          "answer": "No. Mermaid to SVG renders locally inside your browser using Mermaid.js, so internal system diagrams stay on your device."
+        }
+      ],
+      "seoBody": [
+        "Converting Mermaid to SVG gives engineering teams resolution-independent diagrams that look crisp on every screen density. Vector SVGs load fast on documentation sites, scale cleanly inside printable technical specs, and integrate smoothly into design tools.",
+        "With DiagramPreview, you can iterate on Mermaid syntax side-by-side with the live vector canvas, catch syntax mistakes immediately, and export a clean SVG without installing Node CLI tools or Puppeteer.",
+        "If you need a raster image for Slack or slide decks, jump to Mermaid to PNG. If non-technical teammates need to edit boxes and connectors directly, convert your diagram with Mermaid to draw.io."
+      ],
+      "deepDives": [
+        {
+          "title": "Best practices for publishing Mermaid SVG files in docs",
+          "body": "Clean SVG exports avoid client-side rendering flicker and keep documentation Core Web Vitals fast. Keep your Mermaid source in version control alongside the exported SVG so future edits remain effortless.",
+          "bullets": [
+            "Prefer short, explicit node IDs so diffs stay readable in Git pull requests.",
+            "Check label overflow in the live preview before exporting the final SVG.",
+            "Use Mermaid to draw.io if reviewers prefer visual drag-and-drop editing."
+          ]
+        }
+      ]
+    },
+    "plantuml-to-svg": {
+      "name": "PlantUML to SVG",
+      "shortDescription": "Convert PlantUML sequence, class, and component diagrams into scalable SVG vector images online.",
+      "seoTitle": "PlantUML to SVG Converter Online - Export Vector UML Diagrams",
+      "seoDescription": "Convert PlantUML (.puml) code to clean SVG vector files online. Render UML sequence, class, component, and activity diagrams and download SVG or PNG instantly.",
+      "keywords": [
+        "plantuml to svg",
+        "convert plantuml to svg",
+        "plantuml svg export",
+        "puml to svg online",
+        "plantuml vector converter"
+      ],
+      "h1": "PlantUML to SVG Converter",
+      "intro": "Paste PlantUML (@startuml) source, preview the rendered UML diagram, and download a sanitized SVG vector file, PNG image, or raw .puml source.",
+      "badges": [
+        "Vector SVG",
+        "PNG & .puml download",
+        "Public PlantUML renderer"
+      ],
+      "inputLabel": "PlantUML source",
+      "outputLabel": "SVG output",
+      "placeholder": "@startuml\nAlice -> Bob: Request\nBob --> Alice: Response\n@enduml",
+      "emptyPreview": "Paste @startuml code to render and download SVG.",
+      "samples": {
+        "sequence": {
+          "label": "API Sequence",
+          "code": "@startuml\nactor Client\nparticipant Gateway\nparticipant Auth\nClient -> Gateway: POST /login\nGateway -> Auth: Verify credentials\nAuth --> Gateway: JWT token\nGateway --> Client: 200 OK\n@enduml"
+        },
+        "class": {
+          "label": "Domain Class",
+          "code": "@startuml\nclass Order {\n  +id: UUID\n  +total: Decimal\n  +confirm()\n}\nclass LineItem {\n  +sku: String\n  +qty: Int\n}\nOrder \"1\" *-- \"many\" LineItem\n@enduml"
+        },
+        "component": {
+          "label": "Service Component",
+          "code": "@startuml\n[Web App] --> [API Gateway]\n[API Gateway] --> [Order Service]\n[Order Service] --> [PostgreSQL]\n@enduml"
+        }
+      },
+      "howToUse": [
+        "Paste your @startuml ... @enduml source or load a sequence, class, or component example.",
+        "Review the rendered diagram through the same-origin PlantUML render endpoint.",
+        "Click Export SVG to download a clean vector file, or download PNG and raw .puml source."
+      ],
+      "useCases": [
+        "Exporting UML sequence and class diagrams as crisp SVGs for RFCs and architecture docs",
+        "Converting legacy .puml documentation files into web-ready vector graphics",
+        "Sharing sanitized SVG diagrams in pull requests, wikis, and Notion pages",
+        "Validating PlantUML syntax before committing changes to CI pipelines"
+      ],
+      "faq": [
+        {
+          "question": "How does PlantUML to SVG work online?",
+          "answer": "DiagramPreview sends your PlantUML diagram through a same-origin API route to the public PlantUML rendering server, sanitizes the returned SVG, and enables one-click SVG, PNG, and .puml downloads."
+        },
+        {
+          "question": "Is the exported PlantUML SVG safe to embed in web docs?",
+          "answer": "Yes. Returned SVGs are sanitized with DOMPurify to strip scripts and unsafe external links before preview and download."
+        },
+        {
+          "question": "Can I also convert PlantUML to an editable draw.io file?",
+          "answer": "Yes. Use the PlantUML to draw.io tool to convert supported sequence, component, and class relationships into editable diagrams.net XML."
+        }
+      ],
+      "seoBody": [
+        "PlantUML remains a favorite for UML sequence diagrams, class models, and component architectures, yet many teams still struggle to export clean vector SVGs without setting up Java and Graphviz locally.",
+        "This PlantUML to SVG converter lets you paste .puml code directly in the browser, verify syntax errors immediately, and download a sanitized SVG vector file ready for GitHub, Confluence, or design reviews.",
+        "Because rendering uses the public PlantUML service, avoid pasting secrets or private credentials. For editable handoffs to product managers, continue directly to PlantUML to draw.io."
+      ],
+      "deepDives": [
+        {
+          "title": "PlantUML to SVG vs PNG: choosing the right UML export",
+          "body": "UML class and sequence diagrams often contain dense labels and lifelines. SVG preserves sharp typography at any zoom level, while PNG works best for chat tools and slides.",
+          "bullets": [
+            "Always wrap diagrams in @startuml and @enduml delimiters.",
+            "Export SVG for technical specs, architecture decision records, and web wikis.",
+            "Keep raw .puml files in Git so diagrams remain diffable over time."
+          ]
+        }
+      ]
+    },
+    "mermaid-er-diagram": {
+      "name": "Mermaid ER Diagram Editor",
+      "shortDescription": "Create, preview, and export Mermaid Entity-Relationship (erDiagram) database schemas online.",
+      "seoTitle": "Mermaid ER Diagram Editor Online - Database ERD Visualizer",
+      "seoDescription": "Build and preview Mermaid ER diagrams (erDiagram) online for free. Visualize database tables, primary keys, foreign keys, and cardinality, then export SVG or PNG.",
+      "keywords": [
+        "mermaid er diagram",
+        "mermaid erd online",
+        "mermaid entity relationship diagram",
+        "er diagram generator mermaid",
+        "database erd editor online"
+      ],
+      "h1": "Mermaid ER Diagram Editor",
+      "intro": "Write and preview Mermaid erDiagram syntax side-by-side. Model database tables, primary/foreign keys, and one-to-many relationships, then export crisp SVG or PNG.",
+      "badges": [
+        "erDiagram syntax",
+        "Primary & foreign keys",
+        "SVG & PNG export"
+      ],
+      "inputLabel": "Mermaid erDiagram code",
+      "outputLabel": "ER diagram preview",
+      "placeholder": "erDiagram\n  USER ||--o{ ORDER : places\n  USER {\n    uuid id PK\n    string email UK\n  }",
+      "emptyPreview": "Enter Mermaid erDiagram syntax to visualize tables and relationships.",
+      "samples": {
+        "ecommerce": {
+          "label": "E-Commerce ERD",
+          "code": "erDiagram\n  CUSTOMER ||--o{ ORDER : places\n  ORDER ||--|{ ORDER_ITEM : contains\n  PRODUCT ||--o{ ORDER_ITEM : referenced_by\n  CUSTOMER {\n    uuid id PK\n    string email UK\n    timestamp created_at\n  }\n  ORDER {\n    uuid id PK\n    uuid customer_id FK\n    decimal total\n    string status\n  }\n  ORDER_ITEM {\n    uuid id PK\n    uuid order_id FK\n    uuid product_id FK\n    int quantity\n  }\n  PRODUCT {\n    uuid id PK\n    string sku UK\n    decimal price\n  }"
+        },
+        "saas": {
+          "label": "SaaS Multi-Tenant",
+          "code": "erDiagram\n  ORGANIZATION ||--|{ MEMBERSHIP : has\n  USER ||--o{ MEMBERSHIP : belongs_to\n  ORGANIZATION ||--o{ PROJECT : owns\n  ORGANIZATION {\n    uuid id PK\n    string slug UK\n    string plan\n  }\n  USER {\n    uuid id PK\n    string email UK\n  }\n  MEMBERSHIP {\n    uuid id PK\n    uuid org_id FK\n    uuid user_id FK\n    string role\n  }\n  PROJECT {\n    uuid id PK\n    uuid org_id FK\n    string name\n  }"
+        },
+        "rbac": {
+          "label": "RBAC Permissions",
+          "code": "erDiagram\n  USER }o--o{ ROLE : assigned\n  ROLE }o--o{ PERMISSION : grants\n  USER {\n    uuid id PK\n    string email\n  }\n  ROLE {\n    uuid id PK\n    string name UK\n  }\n  PERMISSION {\n    uuid id PK\n    string action\n    string resource\n  }"
+        }
+      },
+      "howToUse": [
+        "Load an E-Commerce, SaaS Multi-Tenant, or RBAC template, or paste your own Mermaid erDiagram code.",
+        "Define entity attributes with PK, FK, and UK markers and connect tables using crow-foot cardinality notation.",
+        "Export the rendered ER diagram as SVG or PNG for RFCs, README files, and database reviews."
+      ],
+      "useCases": [
+        "Designing relational database schemas during backend architecture reviews",
+        "Documenting SaaS multi-tenant, RBAC, and billing data models in Markdown",
+        "Reviewing table cardinality and foreign key paths before writing SQL migrations",
+        "Exporting database ER diagrams to SVG or PNG for onboarding docs"
+      ],
+      "faq": [
+        {
+          "question": "What cardinality symbols does Mermaid erDiagram support?",
+          "answer": "Mermaid erDiagram uses crow-foot notation: ||--o{ for one-to-many, ||--|{ for one-to-one-or-more, ||--|| for one-to-one, and }o--o{ for many-to-many relationships."
+        },
+        {
+          "question": "Can I generate an ER diagram directly from SQL CREATE TABLE statements?",
+          "answer": "Yes. If you already have SQL DDL, open our SQL to ER Diagram tool to parse CREATE TABLE and foreign keys automatically into an entity relationship diagram."
+        },
+        {
+          "question": "How do I mark primary keys and foreign keys in Mermaid ER diagrams?",
+          "answer": "Inside an entity block, list each column as type name followed by PK, FK, or UK—for example: uuid customer_id FK."
+        }
+      ],
+      "seoBody": [
+        "A Mermaid ER diagram (erDiagram) lets developers document database tables, columns, and crow-foot cardinality directly in plain text alongside migrations and pull requests.",
+        "Use this online Mermaid ER diagram editor to iterate on relational schemas with instant visual feedback. Catch syntax errors before pushing Markdown to GitHub, GitLab, or Notion, and export clean SVG or PNG images for architecture reviews.",
+        "Already have raw SQL or DBML files? Pair this editor with SQL to ER Diagram, DBML to ER Diagram, or Prisma Schema Diagram to visualize existing production schemas."
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid erDiagram cardinality quick reference",
+          "body": "Use crow-foot connectors between entity names to express optional and required relationships clearly during schema review.",
+          "bullets": [
+            "||--|| : Exactly one to exactly one",
+            "||--o{ : One to zero or more (most common parent-child foreign key)",
+            "||--|{ : One to one or more (required child rows)",
+            "}o--o{ : Zero or more to zero or more (join table / many-to-many)"
+          ],
+          "code": "erDiagram\n  USER ||--o{ ORDER : places\n  ORDER ||--|{ LINE_ITEM : contains"
+        }
+      ]
+    },
+    "mermaid-gantt-chart": {
+      "name": "Mermaid Gantt Chart Editor",
+      "shortDescription": "Build, preview, and export Mermaid Gantt charts and project timelines online with zero login.",
+      "seoTitle": "Mermaid Gantt Chart Editor Online - Project Timeline Generator",
+      "seoDescription": "Create and preview Mermaid Gantt charts online for free. Plan software releases, sprints, and migration milestones with dependencies, then export SVG or PNG.",
+      "keywords": [
+        "mermaid gantt chart",
+        "mermaid gantt editor online",
+        "mermaid timeline generator",
+        "gantt chart markdown",
+        "project schedule mermaid"
+      ],
+      "h1": "Mermaid Gantt Chart Editor",
+      "intro": "Draft project schedules, release plans, and sprint timelines using Mermaid gantt syntax with live preview and instant SVG or PNG export.",
+      "badges": [
+        "gantt syntax",
+        "Milestones & dependencies",
+        "SVG & PNG export"
+      ],
+      "inputLabel": "Mermaid gantt code",
+      "outputLabel": "Gantt chart preview",
+      "placeholder": "gantt\n  title Release Plan\n  dateFormat YYYY-MM-DD\n  section Build\n  API :a1, 2026-07-01, 7d",
+      "emptyPreview": "Enter Mermaid gantt syntax to render your project timeline.",
+      "samples": {
+        "release": {
+          "label": "Software Release",
+          "code": "gantt\n  title Q3 Software Release Plan\n  dateFormat YYYY-MM-DD\n  section Planning\n  Spec & RFC           :done, spec, 2026-07-01, 5d\n  Architecture Review  :done, arch, after spec, 3d\n  section Engineering\n  Backend API          :active, api, after arch, 10d\n  Frontend Workspace   :ui, after arch, 8d\n  section Launch\n  QA & Load Testing    :crit, qa, after api, 5d\n  Production Rollout   :milestone, m1, after qa, 1d"
+        },
+        "sprint": {
+          "label": "2-Week Sprint",
+          "code": "gantt\n  title Sprint 24 Delivery\n  dateFormat YYYY-MM-DD\n  excludes weekends\n  section Core Tasks\n  Auth Refactor        :active, t1, 2026-08-03, 4d\n  Billing Webhooks     :t2, after t1, 3d\n  E2E Regression       :crit, t3, after t2, 2d\n  Demo & Retro         :milestone, m1, after t3, 1d"
+        },
+        "migration": {
+          "label": "DB Migration",
+          "code": "gantt\n  title Zero-Downtime DB Migration\n  dateFormat YYYY-MM-DD\n  section Preparation\n  Dual-Write Schema    :done, p1, 2026-09-01, 4d\n  Backfill Historical  :active, p2, after p1, 6d\n  section Cutover\n  Shadow Read Check    :p3, after p2, 3d\n  Switch Primary       :crit, milestone, m1, after p3, 1d"
+        }
+      },
+      "howToUse": [
+        "Pick a Software Release, 2-Week Sprint, or DB Migration timeline, or paste your own Mermaid gantt code.",
+        "Adjust dateFormat, sections, task durations (e.g. 5d), dependencies (after id), and status tags (done, active, crit, milestone).",
+        "Export the rendered Gantt chart to PNG for stakeholder slides or SVG for Markdown documentation."
+      ],
+      "useCases": [
+        "Mapping software release schedules and milestones inside GitHub RFCs",
+        "Visualizing sprint dependencies and critical-path blockers",
+        "Documenting infrastructure or database migration cutover timelines",
+        "Exporting clean roadmap timelines to PNG for executive decks"
+      ],
+      "faq": [
+        {
+          "question": "How do I chain dependent tasks in a Mermaid Gantt chart?",
+          "answer": "Give the first task an ID (for example: api, 2026-07-01, 7d) and set the next task start time to after api. Mermaid automatically aligns dependent bars."
+        },
+        {
+          "question": "How do I highlight critical tasks and milestones in Mermaid gantt?",
+          "answer": "Add status tags before the task ID: use crit for critical path tasks, active for in-progress work, done for completed items, and milestone for single-point release markers."
+        },
+        {
+          "question": "Can I exclude weekends from a Mermaid Gantt schedule?",
+          "answer": "Yes. Add excludes weekends right after dateFormat YYYY-MM-DD so task durations skip Saturday and Sunday automatically."
+        }
+      ],
+      "seoBody": [
+        "Mermaid Gantt charts bring version-controlled project timelines directly into Markdown specs, engineering RFCs, and release runbooks without maintaining heavy spreadsheet schedules.",
+        "With this online Mermaid Gantt chart editor, you can test date formats, task dependencies, weekend exclusions, and milestone markers in real time before embedding the code or exporting a clean PNG/SVG image.",
+        "Combine this timeline editor with Mermaid to PNG for slide decks or Mermaid Preview when working with flowcharts, sequence diagrams, and architecture maps."
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid Gantt syntax cheatsheet",
+          "body": "Structure every Gantt chart with a dateFormat header, logical section blocks, and explicit task IDs for clean dependency chains.",
+          "bullets": [
+            "dateFormat YYYY-MM-DD sets how task dates are parsed.",
+            "excludes weekends skips non-working days automatically.",
+            "Tags: done, active, crit, milestone can be combined (e.g. crit, milestone)."
+          ],
+          "code": "gantt\n  dateFormat YYYY-MM-DD\n  excludes weekends\n  section Release\n  Build :active, b1, 2026-07-01, 5d\n  Ship  :milestone, m1, after b1, 1d"
+        }
       ]
     }
   },

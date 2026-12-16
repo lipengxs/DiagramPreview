@@ -179,38 +179,17 @@ export function ToolSeoSections({
           </InfoBlock>
         </div>
       ) : null}
-      <InfoBlock title={helperCopy.reviewTitle}>
-        <div className="grid gap-3 text-sm leading-7 text-slate-600">
-          <p>{helperCopy.reviewBody}</p>
-          <p>{helperCopy.reviewChecklist}</p>
-        </div>
-      </InfoBlock>
-      <InfoBlock title={helperCopy.limitsTitle}>
-        <div className="grid gap-3 text-sm leading-7 text-slate-600">
-          <p>{helperCopy.limitsBody}</p>
-          <p>{helperCopy.limitsNote}</p>
-        </div>
-      </InfoBlock>
       {sampleSummaries.length ? (
-        <InfoBlock title={helperCopy.examplesTitle}>
-          <ul className="grid gap-2 text-sm leading-7 text-slate-600">
+        <div className="min-w-0 rounded-lg border border-slate-200 bg-white p-5 lg:col-span-2">
+          <h2 className="mb-4 break-words text-lg font-semibold text-ink">{helperCopy.examplesTitle}</h2>
+          <ul className="grid gap-3 text-sm leading-6 text-slate-600 md:grid-cols-3">
             {sampleSummaries.map((sample) => (
-              <li key={sample}>{sample}</li>
+              <li key={sample} className="rounded-md border border-slate-100 bg-surface p-3 font-mono text-xs leading-5 text-slate-700">
+                {sample}
+              </li>
             ))}
           </ul>
-        </InfoBlock>
-      ) : null}
-      {maturity ? (
-        <InfoBlock title={helperCopy.maturityTitle}>
-          <div className="grid gap-3 text-sm leading-7 text-slate-600">
-            <span className="w-fit rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-100">
-              {maturity.label}
-            </span>
-            <h3 className="text-base font-semibold text-ink">{maturity.title}</h3>
-            <p>{maturity.description}</p>
-            <p>{helperCopy.maturityNote}</p>
-          </div>
-        </InfoBlock>
+        </div>
       ) : null}
     </section>
   );

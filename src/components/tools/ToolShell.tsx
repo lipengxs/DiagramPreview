@@ -299,7 +299,35 @@ export function ToolShell({tool, copy, relatedTools = []}: ToolShellProps) {
   const transferCopy = handoffCopy(copy.locale);
   const share = boundedSourceUrl(`/${tool.slug}`, source);
   const suggestedLink = suggestedTool ? boundedSourceUrl(`/${suggestedTool.slug}`, source) : undefined;
-  const splitLayout = ["mermaid", "mermaid-to-drawio", "plantuml", "plantuml-to-drawio", "drawio"].includes(tool.renderer);
+  const splitLayout = [
+    "mermaid",
+    "mermaid-to-drawio",
+    "plantuml",
+    "plantuml-to-drawio",
+    "drawio",
+    "drawio-svg",
+    "d2",
+    "graphviz",
+    "mindmap",
+    "markdown",
+    "openapi",
+    "api-error-flow",
+    "har",
+    "postman",
+    "sql",
+    "dbml",
+    "prisma",
+    "json-schema",
+    "protobuf",
+    "graphql",
+    "docker-compose",
+    "kubernetes",
+    "kubernetes-topology",
+    "terraform",
+    "cloudformation",
+    "github-actions",
+    "c4"
+  ].includes(tool.renderer);
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">

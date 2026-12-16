@@ -21,6 +21,11 @@ import {
 import {locales, type Locale} from "./locales";
 
 export type ToolSlug =
+  | "mermaid-to-png"
+  | "mermaid-to-svg"
+  | "plantuml-to-svg"
+  | "mermaid-er-diagram"
+  | "mermaid-gantt-chart"
   | "design-spec-generator"
   | "mermaid-preview"
   | "plantuml-preview"
@@ -188,6 +193,71 @@ export type ToolConfig = {
 };
 
 export const tools: ToolConfig[] = [
+  {
+    slug: "mermaid-to-png",
+    category: "converter",
+    navGroup: "converters",
+    icon: Image,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-16",
+    priority: 95,
+    implemented: true,
+    renderer: "mermaid",
+    sampleKeys: ["flowchart", "sequence", "architecture"]
+  },
+  {
+    slug: "mermaid-to-svg",
+    category: "converter",
+    navGroup: "converters",
+    icon: FileCode2,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-16",
+    priority: 94,
+    implemented: true,
+    renderer: "mermaid",
+    sampleKeys: ["flowchart", "sequence", "er"]
+  },
+  {
+    slug: "plantuml-to-svg",
+    category: "converter",
+    navGroup: "converters",
+    icon: Route,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-16",
+    priority: 90,
+    implemented: true,
+    renderer: "plantuml",
+    sampleKeys: ["sequence", "class", "component"]
+  },
+  {
+    slug: "mermaid-er-diagram",
+    category: "preview",
+    navGroup: "preview-tools",
+    icon: Database,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-16",
+    priority: 89,
+    implemented: true,
+    renderer: "mermaid",
+    sampleKeys: ["ecommerce", "saas", "rbac"]
+  },
+  {
+    slug: "mermaid-gantt-chart",
+    category: "preview",
+    navGroup: "preview-tools",
+    icon: Timer,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-16",
+    priority: 88,
+    implemented: true,
+    renderer: "mermaid",
+    sampleKeys: ["release", "sprint", "migration"]
+  },
   {
     slug: "design-spec-generator",
     category: "developer",
@@ -1117,12 +1187,17 @@ export function getTool(slug: string) {
 }
 
 const relatedToolMap: Partial<Record<ToolSlug, ToolSlug[]>> = {
-  "text-to-mermaid": ["mermaid-preview", "mermaid-to-drawio", "mermaid-ai-fixer"],
-  "mermaid-preview": ["mermaid-to-drawio", "text-to-mermaid", "mermaid-ai-fixer"],
-  "mermaid-to-drawio": ["mermaid-preview", "plantuml-to-drawio", "drawio-preview"],
+  "text-to-mermaid": ["mermaid-preview", "mermaid-to-drawio", "mermaid-to-png"],
+  "mermaid-preview": ["mermaid-to-png", "mermaid-to-svg", "mermaid-to-drawio"],
+  "mermaid-to-png": ["mermaid-to-svg", "mermaid-preview", "mermaid-to-drawio"],
+  "mermaid-to-svg": ["mermaid-to-png", "mermaid-preview", "mermaid-to-drawio"],
+  "mermaid-er-diagram": ["sql-to-er-diagram", "dbml-to-er-diagram", "mermaid-to-svg"],
+  "mermaid-gantt-chart": ["mermaid-preview", "mermaid-to-png", "mermaid-to-svg"],
+  "mermaid-to-drawio": ["mermaid-preview", "mermaid-to-png", "drawio-preview"],
   "mermaid-ai-fixer": ["mermaid-preview", "mermaid-to-drawio", "text-to-mermaid"],
-  "plantuml-to-drawio": ["plantuml-preview", "mermaid-to-drawio", "drawio-preview"],
-  "plantuml-preview": ["plantuml-to-drawio", "mermaid-preview", "ai-plantuml-generator"],
+  "plantuml-to-drawio": ["plantuml-preview", "plantuml-to-svg", "drawio-preview"],
+  "plantuml-to-svg": ["plantuml-preview", "plantuml-to-drawio", "mermaid-to-svg"],
+  "plantuml-preview": ["plantuml-to-svg", "plantuml-to-drawio", "ai-plantuml-generator"],
   "drawio-preview": ["mermaid-to-drawio", "plantuml-to-drawio", "drawio-to-svg"],
   "openapi-to-sequence": ["api-error-flow-diagram", "postman-collection-sequence-diagram", "har-file-sequence-diagram"],
   "api-error-flow-diagram": ["openapi-to-sequence", "postman-collection-sequence-diagram", "har-file-sequence-diagram"],

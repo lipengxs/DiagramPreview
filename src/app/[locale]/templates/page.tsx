@@ -89,7 +89,11 @@ export default async function TemplatesPage({params}: TemplatesPageProps) {
                 return (
                   <article key={template.slug} className="rounded-lg border border-slate-200 bg-white p-4">
                     {Icon ? <Icon className="h-5 w-5 text-primary" /> : null}
-                    <h3 className="mt-4 text-base font-semibold text-ink">{template.title}</h3>
+                    <h3 className="mt-4 text-base font-semibold text-ink">
+                      <Link href={`/templates/${template.slug}`} className="hover:text-primary hover:underline">
+                        {template.title}
+                      </Link>
+                    </h3>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{template.description}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       {template.slug === "workspace-design-spec" ? (
@@ -106,6 +110,9 @@ export default async function TemplatesPage({params}: TemplatesPageProps) {
                       >
                         {template.slug === "workspace-design-spec" ? specCopy.open : isChineseLocale ? "打开模板" : "Open template"}
                       </TrackedToolLink>
+                      <Link href={`/templates/${template.slug}`} className="rounded-md border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:border-primary hover:text-primary">
+                        {isChineseLocale ? "查看源码" : "View source"}
+                      </Link>
                       {template.downloadHref ? (
                         <a href={template.downloadHref} download className="rounded-md border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:border-primary hover:text-primary">
                           {template.slug === "workspace-design-spec" ? specCopy.download : isChineseLocale ? "下载 Markdown" : "Download Markdown"}
