@@ -23,7 +23,13 @@ import {locales, type Locale} from "./locales";
 export type ToolSlug =
   | "mermaid-to-png"
   | "mermaid-to-svg"
+  | "mermaid-to-pdf"
+  | "drawio-to-png"
   | "plantuml-to-svg"
+  | "mermaid-flowchart-editor"
+  | "mermaid-sequence-diagram"
+  | "mermaid-class-diagram"
+  | "mermaid-state-diagram"
   | "mermaid-er-diagram"
   | "mermaid-gantt-chart"
   | "design-spec-generator"
@@ -218,6 +224,84 @@ export const tools: ToolConfig[] = [
     implemented: true,
     renderer: "mermaid",
     sampleKeys: ["flowchart", "sequence", "er"]
+  },
+  {
+    slug: "mermaid-to-pdf",
+    category: "converter",
+    navGroup: "converters",
+    icon: FileText,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-16",
+    priority: 93,
+    implemented: true,
+    renderer: "mermaid",
+    sampleKeys: ["architecture", "sequence", "gantt"]
+  },
+  {
+    slug: "drawio-to-png",
+    category: "converter",
+    navGroup: "converters",
+    icon: Image,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-16",
+    priority: 92,
+    implemented: true,
+    renderer: "drawio",
+    sampleKeys: ["architecture", "compressed", "multipage"]
+  },
+  {
+    slug: "mermaid-flowchart-editor",
+    category: "preview",
+    navGroup: "preview-tools",
+    icon: Workflow,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-16",
+    priority: 91,
+    implemented: true,
+    renderer: "mermaid",
+    sampleKeys: ["decision", "approval", "cicd"]
+  },
+  {
+    slug: "mermaid-sequence-diagram",
+    category: "preview",
+    navGroup: "preview-tools",
+    icon: Route,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-16",
+    priority: 91,
+    implemented: true,
+    renderer: "mermaid",
+    sampleKeys: ["oauth", "checkout", "webhook"]
+  },
+  {
+    slug: "mermaid-class-diagram",
+    category: "preview",
+    navGroup: "preview-tools",
+    icon: Boxes,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-16",
+    priority: 89,
+    implemented: true,
+    renderer: "mermaid",
+    sampleKeys: ["ecommerce", "auth", "plugin"]
+  },
+  {
+    slug: "mermaid-state-diagram",
+    category: "preview",
+    navGroup: "preview-tools",
+    icon: GitBranch,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-16",
+    priority: 88,
+    implemented: true,
+    renderer: "mermaid",
+    sampleKeys: ["order", "ticket", "connection"]
   },
   {
     slug: "plantuml-to-svg",
@@ -1189,10 +1273,16 @@ export function getTool(slug: string) {
 const relatedToolMap: Partial<Record<ToolSlug, ToolSlug[]>> = {
   "text-to-mermaid": ["mermaid-preview", "mermaid-to-drawio", "mermaid-to-png"],
   "mermaid-preview": ["mermaid-to-png", "mermaid-to-svg", "mermaid-to-drawio"],
-  "mermaid-to-png": ["mermaid-to-svg", "mermaid-preview", "mermaid-to-drawio"],
-  "mermaid-to-svg": ["mermaid-to-png", "mermaid-preview", "mermaid-to-drawio"],
+  "mermaid-to-png": ["mermaid-to-svg", "mermaid-to-pdf", "mermaid-to-drawio"],
+  "mermaid-to-svg": ["mermaid-to-png", "mermaid-to-pdf", "mermaid-to-drawio"],
+  "mermaid-to-pdf": ["mermaid-to-png", "mermaid-to-svg", "mermaid-preview"],
+  "drawio-to-png": ["drawio-preview", "drawio-to-svg", "mermaid-to-drawio"],
+  "mermaid-flowchart-editor": ["mermaid-to-png", "mermaid-to-drawio", "mermaid-sequence-diagram"],
+  "mermaid-sequence-diagram": ["mermaid-to-png", "openapi-to-sequence", "plantuml-preview"],
+  "mermaid-class-diagram": ["mermaid-er-diagram", "mermaid-to-svg", "plantuml-preview"],
+  "mermaid-state-diagram": ["mermaid-flowchart-editor", "mermaid-to-svg", "mermaid-preview"],
   "mermaid-er-diagram": ["sql-to-er-diagram", "dbml-to-er-diagram", "mermaid-to-svg"],
-  "mermaid-gantt-chart": ["mermaid-preview", "mermaid-to-png", "mermaid-to-svg"],
+  "mermaid-gantt-chart": ["mermaid-to-pdf", "mermaid-to-png", "mermaid-preview"],
   "mermaid-to-drawio": ["mermaid-preview", "mermaid-to-png", "drawio-preview"],
   "mermaid-ai-fixer": ["mermaid-preview", "mermaid-to-drawio", "text-to-mermaid"],
   "plantuml-to-drawio": ["plantuml-preview", "plantuml-to-svg", "drawio-preview"],

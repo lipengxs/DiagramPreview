@@ -7437,6 +7437,485 @@
           "code": "gantt\n  dateFormat YYYY-MM-DD\n  excludes weekends\n  section 发布\n  开发 :active, b1, 2026-07-01, 5d\n  上线 :milestone, m1, after b1, 1d"
         }
       ]
+    },
+    "mermaid-to-pdf": {
+      "name": "Mermaid 转 PDF",
+      "shortDescription": "在浏览器本地将 Mermaid 流程图、时序图与甘特图导出为高清可打印 PDF 文档，无需登录。",
+      "seoTitle": "Mermaid 转 PDF 在线工具 - 矢量清晰导出与打印",
+      "seoDescription": "免费在线将 Mermaid 代码转为高清 PDF 文件，支持流程图、时序图、ER 图与甘特图，本地渲染、无水印并适配横向/纵向打印。",
+      "keywords": [
+        "mermaid 转 pdf",
+        "mermaid 导出 pdf",
+        "mermaid to pdf",
+        "mermaid 打印 pdf",
+        "流程图转 pdf"
+      ],
+      "h1": "Mermaid 转 PDF 在线转换器",
+      "intro": "粘贴 Mermaid 代码，在左右分屏工作区核对排版，并直接从浏览器导出高清矢量 PDF，适合正式技术方案、评审归档与线下打印。",
+      "badges": [
+        "高清矢量 PDF",
+        "本地渲染",
+        "无水印"
+      ],
+      "inputLabel": "Mermaid 源码",
+      "outputLabel": "PDF 实时预览",
+      "placeholder": "粘贴 Mermaid flowchart、sequenceDiagram、erDiagram 或 gantt 代码...",
+      "emptyPreview": "输入 Mermaid 代码即可预览并导出 PDF。",
+      "samples": {
+        "architecture": {
+          "label": "System Architecture",
+          "code": "flowchart LR\n  User[Users] --> CDN[Edge CDN]\n  CDN --> App[Next.js Web]\n  App --> API[Core API]\n  API --> Cache[(Redis)]\n  API --> DB[(PostgreSQL)]"
+        },
+        "sequence": {
+          "label": "Auth Sequence",
+          "code": "sequenceDiagram\n  participant Client\n  participant Gateway\n  participant Auth\n  Client->>Gateway: POST /session\n  Gateway->>Auth: Validate Credentials\n  Auth-->>Gateway: Signed Token\n  Gateway-->>Client: 200 OK"
+        },
+        "gantt": {
+          "label": "Release Roadmap",
+          "code": "gantt\n  title Quarterly Delivery Plan\n  dateFormat YYYY-MM-DD\n  section Build\n  API Spec :done, a1, 2026-07-01, 4d\n  Implementation :active, a2, after a1, 8d\n  Launch :milestone, m1, after a2, 1d"
+        }
+      },
+      "howToUse": [
+        "粘贴你的 Mermaid 源码，或载入系统架构、认证时序或版本甘特图示例。",
+        "在右侧实时预览中检查文字换行、间距与箭头方向。",
+        "点击导出 PDF，在浏览器打印面板中选择“另存为 PDF”即可获得高清矢量文件。"
+      ],
+      "useCases": [
+        "将架构图与流程图导出为正式 RFC、招投标或合规审计 PDF 附件",
+        "打印季度甘特图与发布排期用于线下评审会议",
+        "发给不使用 Markdown 或 Git 的业务方与客户审阅",
+        "避免宽屏截图模糊，保留清晰的矢量线条与文字"
+      ],
+      "faq": [
+        {
+          "question": "如何免费将 Mermaid 导出为无水印 PDF？",
+          "answer": "在左侧粘贴 Mermaid 代码，确认右侧预览无误后点击工具栏“导出 PDF”，在打印对话框中选择保存为 PDF 即可。"
+        },
+        {
+          "question": "导出 PDF 时选横向还是纵向更好？",
+          "answer": "横向流程图（flowchart LR）和甘特图建议选横向（Landscape），纵向流程图（flowchart TD）或长时序图建议选纵向（Portrait）。"
+        },
+        {
+          "question": "可以同时导出 PNG 或 SVG 吗？",
+          "answer": "可以，工具栏同步提供一键导出 PNG 和 SVG。"
+        }
+      ],
+      "seoBody": [
+        "将 Mermaid 转换为 PDF 是技术方案归档、客户汇报与正式评审文档的常见刚需，能彻底避免手动截图导致的锯齿和模糊。",
+        "全部渲染都在浏览器本地完成，导出 PDF 时保留矢量清晰度，保护内部架构源码不上传第三方服务器。",
+        "如需插进 PPT 可切换 Mermaid 转 PNG，如需在 Figma 二次编辑可切换 Mermaid 转 SVG。"
+      ],
+      "deepDives": [
+        {
+          "title": "让 Mermaid 导出 PDF 版面更干净的 3 个技巧",
+          "body": "根据图表宽高比匹配纸张方向，并关闭浏览器默认页眉页脚即可获得专业级 PDF 输出。",
+          "bullets": [
+            "flowchart LR 和 gantt 优先在打印面板选择“横向”。",
+            "取消勾选打印设置中的“页眉和页脚”，去除多余网址和日期。",
+            "需要嵌入 LaTeX 或 Figma 时建议直接导出 SVG。"
+          ]
+        }
+      ]
+    },
+    "drawio-to-png": {
+      "name": "Draw.io 转 PNG",
+      "shortDescription": "在浏览器本地打开 .drawio 文件，支持多页切换并一键导出当前页高清 PNG，文件不上传服务器。",
+      "seoTitle": "Draw.io 转 PNG 在线工具 - 本地无上传导出图片",
+      "seoDescription": "免费在线将 .drawio 与 diagrams.net XML 文件转为 PNG 图片，支持压缩与多页文件，100% 浏览器本地解析不上传。",
+      "keywords": [
+        "drawio 转 png",
+        "draw.io 导出图片",
+        "drawio to png",
+        "drawio 在线转 png",
+        "diagrams.net 转图片"
+      ],
+      "h1": "Draw.io 转 PNG 本地转换器",
+      "intro": "选择本地 .drawio 文件或粘贴 diagrams.net XML，自由切换多页标签并一键导出当前页为高清 PNG，全程在浏览器本地完成不上传。",
+      "badges": [
+        "100% 本地解析",
+        "支持压缩与多页",
+        "PNG / SVG 导出"
+      ],
+      "inputLabel": "draw.io XML 源码",
+      "outputLabel": "预览与 PNG 导出",
+      "placeholder": "点击上方选择本地 .drawio 文件，或粘贴 <mxfile> / <mxGraphModel> XML...",
+      "emptyPreview": "选择 .drawio 文件或粘贴 XML 即可预览并导出 PNG。",
+      "samples": {
+        "architecture": {
+          "label": "Minimal XML",
+          "code": "<mxfile><diagram id=\"quick-start\" name=\"Quick start\"><mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"start\" value=\"Start\" style=\"rounded=1;fillColor=#dbeafe;strokeColor=#2563eb;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"40\" y=\"60\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"check\" value=\"Ready?\" style=\"rhombus;fillColor=#fef3c7;strokeColor=#d97706;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"240\" y=\"50\" width=\"120\" height=\"80\" as=\"geometry\"/></mxCell><mxCell id=\"done\" value=\"Done\" style=\"ellipse;fillColor=#dcfce7;strokeColor=#16a34a;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"440\" y=\"60\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" edge=\"1\" parent=\"1\" source=\"start\" target=\"check\" style=\"endArrow=block;\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"Yes\" edge=\"1\" parent=\"1\" source=\"check\" target=\"done\" style=\"endArrow=block;dashed=1;\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel></diagram></mxfile>"
+        },
+        "compressed": {
+          "label": "Compressed",
+          "code": "<mxfile><diagram id=\"compressed\" name=\"Quick start\">xZQ9b4MwEIZ/jXfACWnHhjSZurRTR4MPjGIwOpt8/Pu62EpITaqoTdUB6T7h3kfHEZo1hw2yTrwoDpLQZ0IzVMo4qzlkICVJopoTuiJJEtmHJOsr2XjIRh1DaM0tDdowNK5px2QPLvp2jmpzlD6Kqm85fDbGhC7LWspMSYVDkvIcWGkLl9qg2sIok8xTCrnN+M8AGjhcHXcI+Vk3oBoweLQlvmHm1ERH56be3dfcCN/vBUcC6kqYyzqmnV+dXnxGYw1PZ5pUIaDYBqRegXE7zDqEJVST9zoEVUJJi8UUKP64WETpfUB9JTW/kdTDHUhx1UIAanUKjiDZvrrTMLFNRVnAJKQ4ZXTG7rRN/7hOEAeIXAB4Bd/rsQhVjwUEf7C1KjDBuo6Bt/wJUe2tl0tlCxzHkBCCZKbeXU7yK71JoPcd9M8kj7SNJfPJFQsVc6bF6Yz9jXzrnm/4kLs48R8=</diagram></mxfile>"
+        },
+        "multipage": {
+          "label": "Service map",
+          "code": "<mxfile host=\"DiagramPreview\"><diagram name=\"Service Map\"><mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"web\" value=\"Web app\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"80\" y=\"100\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"worker\" value=\"Worker\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"40\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"db\" value=\"Database\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"160\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"edge_web_worker\" edge=\"1\" parent=\"1\" source=\"web\" target=\"worker\" value=\"queue job\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"edge_web_db\" edge=\"1\" parent=\"1\" source=\"web\" target=\"db\" value=\"read/write\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel></diagram></mxfile>"
+        }
+      },
+      "howToUse": [
+        "通过文件选择器打开本地 .drawio 文件，或直接粘贴 diagrams.net XML。",
+        "如果文件包含多个页面，先在预览区切换到需要导出的目标页。",
+        "点击导出 PNG，立即下载当前页图片。"
+      ],
+      "useCases": [
+        "无需安装桌面客户端，快速把仓库或工单里的 .drawio 文件转为 PNG",
+        "从多页 diagrams.net 架构文档中单独导出某一页放入 PPT",
+        "在浏览器本地解析压缩 .drawio 文件，保障公司内网图隐私安全",
+        "快速核对图表节点文案后直接导出分享"
+      ],
+      "faq": [
+        {
+          "question": "Draw.io 转 PNG 会把我的文件上传到服务器吗？",
+          "answer": "不会。文件读取、deflate 解压、图形渲染与 PNG 导出全部在你的浏览器本地完成，不会发出文件上传请求。"
+        },
+        {
+          "question": "支持压缩格式和多页的 .drawio 文件吗？",
+          "answer": "支持。工具会自动解压压缩页 XML，并提供页面切换器，每次导出均精准对应当前选中的页面。"
+        },
+        {
+          "question": "如果文件里包含复杂泳道或自定义图形库怎么办？",
+          "answer": "本地转换器专注标准图形、连线、配色与文本。遇到暂不支持的结构会明确提示，避免静默导出残缺图片。"
+        }
+      ],
+      "seoBody": [
+        "日常协作中经常会收到同事发来的 .drawio 文件，但很多时候你只是想快速导出一张清晰 PNG 贴进周报、PPT 或飞书文档，不想专门安装桌面软件。",
+        "本工具 100% 在浏览器本地解压并渲染 .drawio 文件，支持多页切换与当前页 PNG/SVG 导出，兼顾效率与企业数据隐私。",
+        "如果想把 Mermaid 或 PlantUML 转成可编辑的 .drawio 文件，可搭配使用 Mermaid 转 draw.io 与 PlantUML 转 draw.io。"
+      ],
+      "deepDives": [
+        {
+          "title": "本地 Draw.io 转 PNG 支持范围说明",
+          "body": "支持标准平面架构图中的矩形、圆角框、椭圆、菱形、箭头、虚线、颜色和文本标签。",
+          "bullets": [
+            "单文件最高支持 2 MiB、20 个页面。",
+            "原生兼容未压缩 XML 与 diagrams.net 压缩格式。",
+            "切换页面或修改源码后自动刷新产物，避免误导出旧图。"
+          ]
+        }
+      ]
+    },
+    "mermaid-flowchart-editor": {
+      "name": "Mermaid 流程图编辑器",
+      "shortDescription": "在线编写与预览 Mermaid 流程图（flowchart TD / LR），支持条件分支与子图并一键导出图片。",
+      "seoTitle": "Mermaid 流程图在线编辑器 - 实时预览与导出 PNG/SVG",
+      "seoDescription": "免费在线 Mermaid 流程图编辑器，支持 flowchart TD/LR、判断分支与子图，左右分屏实时预览并一键导出 PNG、SVG 或 draw.io。",
+      "keywords": [
+        "mermaid 流程图",
+        "mermaid flowchart 在线",
+        "在线流程图编辑器",
+        "mermaid 流程图生成",
+        "代码画流程图"
+      ],
+      "h1": "Mermaid 流程图在线编辑器",
+      "intro": "使用 Mermaid flowchart TD / LR 语法快速编写判断树、审批流和 CI/CD 流水线，左右分屏实时预览，一键导出 PNG、SVG、PDF 或可编辑 draw.io。",
+      "badges": [
+        "flowchart TD / LR",
+        "分支与子图",
+        "PNG / SVG / draw.io"
+      ],
+      "inputLabel": "Mermaid 流程图源码",
+      "outputLabel": "流程图预览",
+      "placeholder": "flowchart LR\n  Start([开始]) --> Check{校验通过?}\n  Check -->|是| Done[完成]",
+      "emptyPreview": "输入 Mermaid flowchart 代码即可实时预览流程图。",
+      "samples": {
+        "decision": {
+          "label": "API Decision Flow",
+          "code": "flowchart TD\n  Req[Incoming Request] --> Auth{Authenticated?}\n  Auth -->|No| Err401[Return 401]\n  Auth -->|Yes| Rate{Within Quota?}\n  Rate -->|No| Err429[Return 429]\n  Rate -->|Yes| Handle[Process Request]\n  Handle --> OK[Return 200 OK]"
+        },
+        "approval": {
+          "label": "Approval Workflow",
+          "code": "flowchart LR\n  Draft[Submit PR] --> CI{CI Checks Pass?}\n  CI -->|No| Fix[Fix Errors]\n  Fix --> Draft\n  CI -->|Yes| Review{Peer Approved?}\n  Review -->|Changes| Fix\n  Review -->|Approved| Merge([Merge to Main])"
+        },
+        "cicd": {
+          "label": "CI/CD Pipeline",
+          "code": "flowchart LR\n  subgraph Build\n    A[Install] --> B[Typecheck]\n    B --> C[Unit Tests]\n  end\n  subgraph Deploy\n    C --> D[Staging]\n    D --> E{Smoke Test}\n    E -->|Pass| F[Production]\n  end"
+        }
+      },
+      "howToUse": [
+        "载入 API 决策、审批流或 CI/CD 流水线示例，或粘贴你的 Mermaid 流程图源码。",
+        "自由切换横向（flowchart LR）或纵向（flowchart TD）排版并调整分支标签。",
+        "一键导出 PNG/SVG，或直接转入 Mermaid 转 draw.io 进行可视化微调。"
+      ],
+      "useCases": [
+        "梳理后端接口鉴权、限流与异常降级判断逻辑",
+        "编写审批流程、值班升级和新人入职指引",
+        "在 GitHub README 中可视化 CI/CD 构建与发布流水线",
+        "快速把纯文本流程图转成 PPT 配图或可编辑 draw.io 文件"
+      ],
+      "faq": [
+        {
+          "question": "flowchart TD 和 flowchart LR 有什么区别？",
+          "answer": "flowchart TD 是自上而下布局，适合窄屏文档与手机阅读；flowchart LR 是从左到右布局，适合宽屏 PPT 与流水线展示。"
+        },
+        {
+          "question": "如何在 Mermaid 流程图中画出菱形判断节点？",
+          "answer": "用花括号包裹文字即可，如 Check{通过?}，分支标签用管道符写法：Check -->|是| Next。"
+        },
+        {
+          "question": "画好的 Mermaid 流程图能转成可编辑的 draw.io 吗？",
+          "answer": "可以，直接点击衔接进入 Mermaid 转 draw.io，即可导出标准 diagrams.net XML。"
+        }
+      ],
+      "seoBody": [
+        "Mermaid 流程图是用纯文本表达业务分支、状态流转与工程流水线的最高效方式，天然适合 Git 版本管理与代码评审。",
+        "本在线流程图编辑器提供桌面端左右分屏实时预览、语法报错提示以及一键 PNG/SVG/PDF 导出，免登录即可使用。",
+        "需要非研发同事拖拽美化排版时，可无缝衔接到 Mermaid 转 draw.io。"
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid 流程图常用节点形状与箭头速查",
+          "body": "通过不同括号快速区分处理步骤、判断条件、数据库与起止节点。",
+          "bullets": [
+            "A[矩形] 表示处理步骤，A([圆角椭圆]) 表示开始/结束。",
+            "B{菱形} 表示条件判断，C[(圆柱)] 表示数据库。",
+            "--> 实线箭头，-.-> 虚线箭头，-->|文案| 带标签分支。"
+          ],
+          "code": "flowchart LR\n  A([开始]) --> B{就绪?}\n  B -->|是| C[(保存)]\n  B -->|否| D[重试]"
+        }
+      ]
+    },
+    "mermaid-sequence-diagram": {
+      "name": "Mermaid 时序图编辑器",
+      "shortDescription": "在线编写与预览 Mermaid 时序图（sequenceDiagram），清晰展示 API 调用、OAuth 与异步 Webhook。",
+      "seoTitle": "Mermaid 时序图在线编辑器 - API 与微服务调用链可视化",
+      "seoDescription": "免费在线 Mermaid 时序图（sequenceDiagram）编辑器，支持参与者、异步回调、alt/else 异常分支实时预览，一键导出 PNG 或 SVG。",
+      "keywords": [
+        "mermaid 时序图",
+        "mermaid sequenceDiagram 在线",
+        "在线时序图工具",
+        "api 时序图绘制",
+        "代码画时序图"
+      ],
+      "h1": "Mermaid 时序图在线编辑器",
+      "intro": "使用 Mermaid sequenceDiagram 语法编写接口调用链、OAuth 认证与异步 Webhook 时序图，实时分屏预览并一键导出高清 PNG/SVG。",
+      "badges": [
+        "sequenceDiagram",
+        "Alt / Loop / 备注",
+        "PNG & SVG 导出"
+      ],
+      "inputLabel": "Mermaid 时序图源码",
+      "outputLabel": "时序图预览",
+      "placeholder": "sequenceDiagram\n  participant Client\n  participant API\n  Client->>API: GET /items\n  API-->>Client: 200 OK",
+      "emptyPreview": "输入 Mermaid sequenceDiagram 代码以预览调用时序。",
+      "samples": {
+        "oauth": {
+          "label": "OAuth 2.0 Flow",
+          "code": "sequenceDiagram\n  actor User\n  participant App\n  participant IdP as Identity Provider\n  User->>App: Sign In\n  App-->>User: Redirect to IdP\n  User->>IdP: Approve Consent\n  IdP-->>App: Auth Code\n  App->>IdP: Exchange Code\n  IdP-->>App: Access Token"
+        },
+        "checkout": {
+          "label": "Payment Checkout",
+          "code": "sequenceDiagram\n  participant Web\n  participant API\n  participant Stripe\n  participant DB\n  Web->>API: POST /checkout\n  API->>Stripe: Create PaymentIntent\n  alt Approved\n    Stripe-->>API: succeeded\n    API->>DB: Mark Order Paid\n    API-->>Web: 200 Confirmed\n  else Declined\n    Stripe-->>API: card_declined\n    API-->>Web: 402 Payment Failed\n  end"
+        },
+        "webhook": {
+          "label": "Async Webhook",
+          "code": "sequenceDiagram\n  participant Provider\n  participant Ingest as Webhook API\n  participant Queue\n  participant Worker\n  Provider->>Ingest: POST /webhook (sig)\n  Ingest->>Queue: Enqueue event\n  Ingest-->>Provider: 202 Accepted\n  Queue->>Worker: Deliver job\n  Worker->>Worker: Process idempotently"
+        }
+      },
+      "howToUse": [
+        "载入 OAuth 2.0、支付结账或异步 Webhook 示例，或粘贴你的时序图源码。",
+        "在顶部声明 participant 锁定列顺序，使用 ->> 请求、-->> 响应及 alt/else 分支。",
+        "一键导出 SVG 或 PNG 插入接口文档、PR 说明与故障复盘。"
+      ],
+      "useCases": [
+        "清晰呈现微服务间 REST、RPC 与异步消息调用顺序",
+        "在技术 RFC 中记录 OAuth、SSO 与 JWT 鉴权握手流程",
+        "故障复盘时还原超时、重试与错误回滚链路",
+        "免登录在线导出高清时序图用于团队评审"
+      ],
+      "faq": [
+        {
+          "question": "Mermaid 时序图实线和虚线箭头怎么写？",
+          "answer": "使用 ->> 表示实线同步请求箭头，-->> 表示虚线返回响应箭头，-x 表示失败或丢弃的异步调用。"
+        },
+        {
+          "question": "如何在时序图里表达成功和失败两种分支？",
+          "answer": "使用 alt 成功 ... else 失败 ... end 语法块即可把正常路径与异常路径清晰分组展示。"
+        },
+        {
+          "question": "能从 OpenAPI 或 HAR 抓包自动生成时序图吗？",
+          "answer": "可以，配合使用本站的 OpenAPI 转时序图或 HAR 文件转时序图工具即可自动生成。"
+        }
+      ],
+      "seoBody": [
+        "时序图是后端、前端与测试团队对齐接口交互顺序、异步回调时机与异常兜底逻辑的最佳工具。",
+        "在本在线 Mermaid 时序图编辑器中，你可以实时验证语法、调整生命线与条件块，并一键无水印导出 PNG 或 SVG。",
+        "如果已有接口规范或抓包记录，可直接搭配 OpenAPI 转时序图、Postman 集合转时序图或 PlantUML 预览使用。"
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid sequenceDiagram 常用语法速查",
+          "body": "显式声明 participant 别名可以固定从左到右的服务顺序，让复杂调用链更易读。",
+          "bullets": [
+            "participant API as 订单服务 定义易读中文或英文别名。",
+            "使用 ->>+ 与 -->>- 自动绘制服务激活条。",
+            "使用 alt/else/end 标注异常分支，Note over A,B: 说明 添加跨服务注释。"
+          ],
+          "code": "sequenceDiagram\n  participant A as 客户端\n  participant B as 服务端\n  A->>+B: 发起请求\n  B-->>-A: 返回结果"
+        }
+      ]
+    },
+    "mermaid-class-diagram": {
+      "name": "Mermaid 类图编辑器",
+      "shortDescription": "在线编写与预览 UML 类图（Mermaid classDiagram），支持属性、方法、继承、接口实现与组合关系。",
+      "seoTitle": "Mermaid 类图在线编辑器 - UML Class 图可视化工具",
+      "seoDescription": "免费在线 Mermaid 类图（classDiagram）编辑器，实时可视化类属性、方法、继承与组合关系，一键导出高清 SVG 或 PNG。",
+      "keywords": [
+        "mermaid 类图",
+        "uml 类图在线绘制",
+        "mermaid classDiagram",
+        "代码画类图",
+        "在线类图编辑器"
+      ],
+      "h1": "Mermaid 类图在线编辑器",
+      "intro": "用纯文本 Mermaid classDiagram 语法快速绘制 UML 类图，清晰表达字段、可见性修饰符、继承与接口实现，支持一键导出 SVG/PNG。",
+      "badges": [
+        "UML classDiagram",
+        "继承 / 组合 / 接口",
+        "SVG & PNG 导出"
+      ],
+      "inputLabel": "Mermaid classDiagram 源码",
+      "outputLabel": "类图实时预览",
+      "placeholder": "classDiagram\n  class Order {\n    +UUID id\n    +confirm()\n  }",
+      "emptyPreview": "输入 Mermaid classDiagram 代码以预览 UML 类图。",
+      "samples": {
+        "ecommerce": {
+          "label": "Domain Model",
+          "code": "classDiagram\n  class Order {\n    +UUID id\n    +Decimal total\n    +String status\n    +confirm() void\n    +cancel() void\n  }\n  class LineItem {\n    +String sku\n    +Int quantity\n    +Decimal unitPrice\n  }\n  class Customer {\n    +UUID id\n    +String email\n  }\n  Customer \"1\" --> \"0..*\" Order : places\n  Order \"1\" *-- \"1..*\" LineItem : contains"
+        },
+        "auth": {
+          "label": "Auth Strategy",
+          "code": "classDiagram\n  class AuthProvider {\n    <<interface>>\n    +verify(token) Principal\n  }\n  class JwtProvider {\n    -String publicKey\n    +verify(token) Principal\n  }\n  class ApiKeyProvider {\n    -KeyStore store\n    +verify(token) Principal\n  }\n  AuthProvider <|.. JwtProvider\n  AuthProvider <|.. ApiKeyProvider"
+        },
+        "plugin": {
+          "label": "Plugin Architecture",
+          "code": "classDiagram\n  class Engine {\n    +register(Plugin)\n    +run(Context)\n  }\n  class Plugin {\n    <<abstract>>\n    +String name\n    +execute(Context)*\n  }\n  class ExportPlugin {\n    +execute(Context)\n  }\n  Engine o-- Plugin\n  Plugin <|-- ExportPlugin"
+        }
+      },
+      "howToUse": [
+        "载入领域模型、认证策略或插件架构示例，或粘贴你的 classDiagram 代码。",
+        "使用 + / - / # 标注成员可见性，并用 <|--、*--、<|.. 连接类间关系。",
+        "导出高清 SVG 或 PNG 用于详细设计文档与代码评审。"
+      ],
+      "useCases": [
+        "在 DDD 领域建模中梳理聚合根、实体与值对象关系",
+        "在技术 RFC 中展示接口抽象与设计模式结构",
+        "帮助新成员快速理解 TypeScript / Java / Python 核心类层次",
+        "免装重型桌面 UML 软件，在线导出清晰矢量类图"
+      ],
+      "faq": [
+        {
+          "question": "Mermaid 类图中继承、实现、组合的箭头怎么写？",
+          "answer": "<|-- 表示继承， <|.. 表示接口实现，*-- 表示组合（强生命周期绑定），o-- 表示聚合，--> 表示关联。"
+        },
+        {
+          "question": "怎么在类图里标注接口和私有方法？",
+          "answer": "在类块内写 <<interface>> 或 <<abstract>>，成员前加 +（public）、-（private）、#（protected）。"
+        },
+        {
+          "question": "画数据库表结构应该用类图还是 ER 图？",
+          "answer": "数据库表和外键建模推荐使用本站的 Mermaid ER 图编辑器或 SQL 转 ER 图，对象与接口建模则使用本类图编辑器。"
+        }
+      ],
+      "seoBody": [
+        "Mermaid 类图让研发团队可以直接在 Markdown 文档中维护 UML 对象模型与接口设计，随代码同步演进，不再依赖离线绘图文件。",
+        "在本在线编辑器中，你可以实时检查 classDiagram 语法与基数标注，并在浏览器本地一键导出 SVG 或 PNG。",
+        "如需更复杂的 UML 包结构或传统 PlantUML 语法，也可切换到 PlantUML 预览或 PlantUML 转 SVG。"
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid classDiagram 关系符号速查",
+          "body": "准确选择 UML 箭头符号，能让评审者一眼看清模块耦合与生命周期归属。",
+          "bullets": [
+            "Parent <|-- Child ：继承（extends）",
+            "Interface <|.. Impl ：接口实现（implements）",
+            "Order *-- LineItem ：组合（强依赖）",
+            "Team o-- Member ：聚合（弱关联）"
+          ],
+          "code": "classDiagram\n  Animal <|-- Dog\n  Flyable <|.. Bird"
+        }
+      ]
+    },
+    "mermaid-state-diagram": {
+      "name": "Mermaid 状态图编辑器",
+      "shortDescription": "在线编写与预览有限状态机（Mermaid stateDiagram-v2），清晰梳理订单生命周期与协议状态流转。",
+      "seoTitle": "Mermaid 状态图在线编辑器 - 有限状态机可视化工具",
+      "seoDescription": "免费在线 Mermaid 状态图（stateDiagram-v2）编辑器，实时绘制订单状态机、工单流转与连接协议状态，一键导出 SVG 或 PNG。",
+      "keywords": [
+        "mermaid 状态图",
+        "状态机在线绘制",
+        "mermaid stateDiagram-v2",
+        "在线状态图工具",
+        "订单状态机图"
+      ],
+      "h1": "Mermaid 状态图在线编辑器",
+      "intro": "使用 Mermaid stateDiagram-v2 语法清晰表达订单生命周期、工单流转与协议状态机，实时分屏预览并一键导出 PNG/SVG。",
+      "badges": [
+        "stateDiagram-v2",
+        "复合状态与事件",
+        "SVG & PNG 导出"
+      ],
+      "inputLabel": "Mermaid stateDiagram-v2 源码",
+      "outputLabel": "状态机预览",
+      "placeholder": "stateDiagram-v2\n  [*] --> Idle\n  Idle --> Running : start\n  Running --> [*] : complete",
+      "emptyPreview": "输入 Mermaid stateDiagram-v2 代码以预览状态流转。",
+      "samples": {
+        "order": {
+          "label": "Order Lifecycle",
+          "code": "stateDiagram-v2\n  [*] --> Draft\n  Draft --> PendingPayment : checkout\n  PendingPayment --> Paid : payment_succeeded\n  PendingPayment --> Cancelled : timeout\n  Paid --> Shipped : fulfill\n  Shipped --> Delivered : confirm\n  Paid --> Refunded : refund\n  Delivered --> [*]"
+        },
+        "ticket": {
+          "label": "Support Ticket",
+          "code": "stateDiagram-v2\n  [*] --> Open\n  Open --> InProgress : assign\n  InProgress --> WaitingCustomer : ask_info\n  WaitingCustomer --> InProgress : customer_replied\n  InProgress --> Resolved : fix_verified\n  Resolved --> Closed : auto_close\n  Resolved --> Open : reopen\n  Closed --> [*]"
+        },
+        "connection": {
+          "label": "WebSocket Client",
+          "code": "stateDiagram-v2\n  [*] --> Disconnected\n  Disconnected --> Connecting : connect()\n  Connecting --> Connected : onopen\n  Connecting --> Reconnecting : onerror\n  Connected --> Reconnecting : onclose\n  Reconnecting --> Connecting : backoff_timer\n  Connected --> Disconnected : disconnect()"
+        }
+      },
+      "howToUse": [
+        "载入订单生命周期、工单流转或 WebSocket 状态机示例，或粘贴自己的状态图代码。",
+        "使用 [*] 标记初始与终止状态，并用 StateA --> StateB : 触发事件 标注流转条件。",
+        "一键导出 SVG 或 PNG，在需求与技术评审中提前发现非法状态转换。"
+      ],
+      "useCases": [
+        "编码前评审支付、订阅与电商订单状态机，避免状态错乱",
+        "梳理前端复杂交互组件的加载、成功、失败与重试状态",
+        "设计 WebSocket 连接、任务队列与分布式 Worker 状态流转",
+        "在技术文档中维护清晰、可版本化的状态转换图"
+      ],
+      "faq": [
+        {
+          "question": "为什么要使用 stateDiagram-v2 而不是旧版 stateDiagram？",
+          "answer": "stateDiagram-v2 是 Mermaid 新一代状态图引擎，布局更紧凑清晰，且完整支持复合状态、注释与分支选择。"
+        },
+        {
+          "question": "开始状态和结束状态怎么写？",
+          "answer": "使用 [*] 表示起止点，例如 [*] --> Draft 表示初始进入草稿，Delivered --> [*] 表示终态结束。"
+        },
+        {
+          "question": "如何给状态切换加上触发事件说明？",
+          "answer": "在箭头后加冒号和事件名即可，例如 Pending --> Paid : 支付回调成功。"
+        }
+      ],
+      "seoBody": [
+        "在写复杂业务代码之前先画出有限状态机，是防止线上出现非法状态流转、重复回调和死锁状态最有效的方法。",
+        "本在线 Mermaid 状态图编辑器在浏览器本地实时渲染 stateDiagram-v2 语法，支持一键导出高清 SVG 与 PNG，零登录无水印。",
+        "如果需要绘制多条件判断流程，可切换到 Mermaid 流程图编辑器或 Mermaid 转 draw.io。"
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid stateDiagram-v2 常用写法速查",
+          "body": "明确标注起止节点 [*] 与每条边上的触发事件，能让状态机规范直接作为测试用例依据。",
+          "bullets": [
+            "[*] --> Initial 定义初始状态，Final --> [*] 定义终态。",
+            "StateA --> StateB : event 为流转边标注触发事件。",
+            "支持用 state Active { ... } 嵌套复合子状态。"
+          ],
+          "code": "stateDiagram-v2\n  [*] --> Idle\n  Idle --> Active : 触发\n  Active --> [*] : 完成"
+        }
+      ]
     }
   },
   "hubs": {

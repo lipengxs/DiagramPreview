@@ -268,6 +268,141 @@ export const templates: TemplateConfig[] = [
     description: "PlantUML sequence diagram template for order creation, payment capture, and inventory reservation.",
     keywords: ["plantuml sequence diagram template", "plantuml checkout example", "puml to svg example"],
     source: "@startuml\nactor Customer\nparticipant Web\nparticipant OrderAPI\nparticipant Payment\nparticipant Inventory\nCustomer -> Web: Place Order\nWeb -> OrderAPI: POST /orders\nOrderAPI -> Inventory: Reserve Stock\nInventory --> OrderAPI: Reserved\nOrderAPI -> Payment: Capture Charge\nPayment --> OrderAPI: Captured\nOrderAPI --> Web: 201 Created\n@enduml"
+  },
+  {
+    slug: "redis-cache-aside-flowchart",
+    category: "mermaid",
+    tool: "mermaid-flowchart-editor",
+    title: "Redis cache-aside read pattern flowchart",
+    description: "Standard cache-aside read path showing Redis hit, cache miss fallback to PostgreSQL, and TTL backfill.",
+    keywords: ["redis cache aside diagram", "caching flowchart mermaid", "cache hit miss flowchart"],
+    source: "flowchart LR\n  Req[API Read Request] --> Cache{Redis Cache Hit?}\n  Cache -->|Hit| ReturnHit[Return Cached JSON]\n  Cache -->|Miss| DB[(Query PostgreSQL)]\n  DB --> Fill[SET key with TTL]\n  Fill --> ReturnMiss[Return Fresh Data]"
+  },
+  {
+    slug: "api-rate-limiter-flowchart",
+    category: "api",
+    tool: "mermaid-flowchart-editor",
+    title: "Token bucket API rate limiter flowchart",
+    description: "Gateway rate-limiting flow checking API key quota, returning 429 Retry-After headers, or forwarding upstream.",
+    keywords: ["rate limiter architecture diagram", "api rate limiting flowchart", "429 retry after diagram"],
+    source: "flowchart TD\n  Req[Incoming API Call] --> Key[Extract API Key / IP]\n  Key --> Bucket{Tokens Available?}\n  Bucket -->|No| Reject[429 Too Many Requests + Retry-After]\n  Bucket -->|Yes| Decr[Consume Token in Redis]\n  Decr --> Upstream[Forward to Upstream Service]\n  Upstream --> Resp[200 OK + X-RateLimit-Remaining]"
+  },
+  {
+    slug: "websocket-realtime-chat-sequence",
+    category: "api",
+    tool: "mermaid-sequence-diagram",
+    title: "WebSocket real-time chat sequence diagram",
+    description: "Bi-directional WebSocket upgrade, Redis Pub/Sub fanout, and multi-instance message delivery sequence.",
+    keywords: ["websocket sequence diagram", "realtime chat architecture mermaid", "redis pubsub sequence"],
+    source: "sequenceDiagram\n  participant ClientA as Client A\n  participant WS1 as WS Server 1\n  participant Redis as Redis Pub/Sub\n  participant WS2 as WS Server 2\n  participant ClientB as Client B\n  ClientA->>WS1: Send chat message\n  WS1->>Redis: PUBLISH room:42\n  Redis-->>WS2: Deliver event\n  WS2-->>ClientB: Push WebSocket frame"
+  },
+  {
+    slug: "saml-sso-enterprise-login-sequence",
+    category: "api",
+    tool: "mermaid-sequence-diagram",
+    title: "Enterprise SAML 2.0 SSO login sequence diagram",
+    description: "SP-initiated SAML 2.0 single sign-on flow between browser, SaaS service provider, and corporate Okta/Azure IdP.",
+    keywords: ["saml sso sequence diagram", "enterprise sso flow mermaid", "saml 2.0 authentication diagram"],
+    source: "sequenceDiagram\n  actor Employee\n  participant SP as SaaS App (SP)\n  participant IdP as Okta / Azure AD\n  Employee->>SP: Open app.example.com\n  SP-->>Employee: Redirect with SAML AuthnRequest\n  Employee->>IdP: Corporate Login + MFA\n  IdP-->>Employee: Signed SAML Assertion\n  Employee->>SP: POST /sso/acs (Assertion)\n  SP-->>Employee: Set Session Cookie & Redirect"
+  },
+  {
+    slug: "cqrs-event-sourcing-architecture",
+    category: "mermaid",
+    tool: "mermaid-to-drawio",
+    title: "CQRS and event sourcing architecture diagram",
+    description: "Command API writing to an append-only event store while projectors update read-optimized query views.",
+    keywords: ["cqrs architecture diagram", "event sourcing mermaid", "cqrs event store flowchart"],
+    source: "flowchart LR\n  Client[Client App] -->|Commands| CmdAPI[Command Service]\n  CmdAPI --> EventStore[(Event Store)]\n  EventStore --> Bus[(Event Stream)]\n  Bus --> Proj[Read Projector]\n  Proj --> ReadDB[(Read View DB)]\n  Client -->|Queries| QueryAPI[Query Service]\n  QueryAPI --> ReadDB"
+  },
+  {
+    slug: "graphql-federation-architecture",
+    category: "api",
+    tool: "mermaid-to-svg",
+    title: "GraphQL federation supergraph architecture",
+    description: "Client queries routed through an Apollo Federation gateway to Users, Products, and Orders subgraphs.",
+    keywords: ["graphql federation diagram", "supergraph architecture mermaid", "apollo router flowchart"],
+    source: "flowchart TD\n  Web[Web Client] --> Router[GraphQL Federation Router]\n  Mobile[Mobile App] --> Router\n  Router --> Users[Users Subgraph]\n  Router --> Products[Products Subgraph]\n  Router --> Orders[Orders Subgraph]\n  Orders --> OrderDB[(Orders DB)]"
+  },
+  {
+    slug: "nextjs-edge-ssr-request-flow",
+    category: "mermaid",
+    tool: "mermaid-flowchart-editor",
+    title: "Next.js Edge middleware and SSR request flow",
+    description: "Incoming HTTP request passing through CDN cache, Edge middleware locale routing, and server-side rendering.",
+    keywords: ["nextjs architecture diagram", "ssr request flow mermaid", "edge middleware flowchart"],
+    source: "flowchart LR\n  Browser --> CDN{Edge Cache Hit?}\n  CDN -->|Hit| Fast[Serve Cached HTML]\n  CDN -->|Miss| MW[Edge Middleware]\n  MW --> SSR[Next.js Server Render]\n  SSR --> API[Backend Data API]\n  API --> SSR\n  SSR --> Browser"
+  },
+  {
+    slug: "postgresql-primary-replica-topology",
+    category: "devops",
+    tool: "mermaid-to-png",
+    title: "PostgreSQL primary-replica read scaling diagram",
+    description: "Write traffic routed to PostgreSQL primary with streaming WAL replication to read replicas.",
+    keywords: ["postgresql replication diagram", "primary replica architecture mermaid", "database read scaling diagram"],
+    source: "flowchart LR\n  App[App Servers] -->|Writes| Primary[(PostgreSQL Primary)]\n  App -->|Reads| Pool[PgBouncer Read Pool]\n  Primary -.->|WAL Stream| R1[(Read Replica 1)]\n  Primary -.->|WAL Stream| R2[(Read Replica 2)]\n  Pool --> R1\n  Pool --> R2"
+  },
+  {
+    slug: "kafka-consumer-group-topology",
+    category: "devops",
+    tool: "mermaid-to-svg",
+    title: "Kafka topic partitions and consumer group diagram",
+    description: "Event producers publishing to partitioned Kafka topics consumed in parallel by scaled consumer groups.",
+    keywords: ["kafka architecture diagram", "kafka consumer group mermaid", "event streaming topology"],
+    source: "flowchart LR\n  P1[Order API] --> T[(Topic: orders / 3 partitions)]\n  P2[Checkout API] --> T\n  T --> C1[Billing Consumer 1]\n  T --> C2[Billing Consumer 2]\n  T --> A1[Analytics Consumer]"
+  },
+  {
+    slug: "kubernetes-ingress-traffic-topology",
+    category: "devops",
+    tool: "mermaid-to-drawio",
+    title: "Kubernetes Ingress to Service and Pod topology",
+    description: "External HTTPS traffic routed through Ingress Controller, ClusterIP Services, and scaled application Pods.",
+    keywords: ["kubernetes ingress diagram", "k8s traffic flow mermaid", "kubernetes service pod diagram"],
+    source: "flowchart LR\n  Internet((HTTPS)) --> Ingress[NGINX Ingress Controller]\n  Ingress -->|/api| ApiSvc[API Service]\n  Ingress -->|/| WebSvc[Web Service]\n  ApiSvc --> ApiPod1[API Pod 1]\n  ApiSvc --> ApiPod2[API Pod 2]\n  WebSvc --> WebPod1[Web Pod 1]"
+  },
+  {
+    slug: "ddd-order-aggregate-class-diagram",
+    category: "schema",
+    tool: "mermaid-class-diagram",
+    title: "DDD Order aggregate UML class diagram",
+    description: "Domain-Driven Design class diagram modeling Order aggregate root, Money value object, and OrderLine entities.",
+    keywords: ["ddd class diagram mermaid", "uml order aggregate diagram", "mermaid classDiagram example"],
+    source: "classDiagram\n  class Order {\n    +OrderId id\n    +OrderStatus status\n    +addLine(sku, qty, price)\n    +submit()\n  }\n  class OrderLine {\n    +String sku\n    +Int quantity\n    +Money unitPrice\n  }\n  class Money {\n    +Decimal amount\n    +String currency\n  }\n  Order \"1\" *-- \"1..*\" OrderLine\n  OrderLine --> Money"
+  },
+  {
+    slug: "support-ticket-state-machine",
+    category: "mermaid",
+    tool: "mermaid-state-diagram",
+    title: "Customer support ticket state machine diagram",
+    description: "Mermaid stateDiagram-v2 lifecycle covering open, triaged, waiting on customer, resolved, reopened, and closed states.",
+    keywords: ["ticket state machine diagram", "support workflow stateDiagram-v2", "mermaid state diagram example"],
+    source: "stateDiagram-v2\n  [*] --> Open\n  Open --> InProgress : assign_agent\n  InProgress --> WaitingCustomer : request_details\n  WaitingCustomer --> InProgress : customer_reply\n  InProgress --> Resolved : publish_fix\n  Resolved --> Open : reopen\n  Resolved --> Closed : auto_close_7d\n  Closed --> [*]"
+  },
+  {
+    slug: "blog-cms-database-er-diagram",
+    category: "schema",
+    tool: "mermaid-er-diagram",
+    title: "Blog and CMS database ER diagram",
+    description: "Users, posts, categories, tags, and comments modeled with primary and foreign keys in Mermaid erDiagram.",
+    keywords: ["blog er diagram", "cms database schema mermaid", "mermaid erDiagram blog"],
+    source: "erDiagram\n  USER ||--o{ POST : writes\n  POST ||--o{ COMMENT : receives\n  POST }o--o{ TAG : tagged_with\n  USER { uuid id PK\n string email UK }\n  POST { uuid id PK\n uuid author_id FK\n string slug UK }\n  COMMENT { uuid id PK\n uuid post_id FK\n text body }\n  TAG { uuid id PK\n string name UK }"
+  },
+  {
+    slug: "database-migration-gantt-chart",
+    category: "devops",
+    tool: "mermaid-gantt-chart",
+    title: "Zero-downtime database migration Gantt chart",
+    description: "Phased database cutover schedule covering dual-write rollout, backfill, shadow read validation, and switchover.",
+    keywords: ["database migration gantt chart", "cutover timeline mermaid", "mermaid gantt migration"],
+    source: "gantt\n  title Zero-Downtime DB Migration\n  dateFormat YYYY-MM-DD\n  excludes weekends\n  section Prepare\n  Dual-Write Layer :done, d1, 2026-08-03, 4d\n  Backfill Worker  :active, d2, after d1, 6d\n  section Cutover\n  Shadow Read Diff :d3, after d2, 3d\n  Primary Switch   :crit, milestone, m1, after d3, 1d"
+  },
+  {
+    slug: "plantuml-domain-class-diagram",
+    category: "drawio",
+    tool: "plantuml-to-svg",
+    title: "PlantUML billing domain class diagram",
+    description: "PlantUML class model for Customer, Subscription, Invoice, and Payment entities ready for SVG or draw.io export.",
+    keywords: ["plantuml class diagram template", "billing uml class diagram", "puml class diagram example"],
+    source: "@startuml\nclass Customer {\n  +id: UUID\n  +email: String\n}\nclass Subscription {\n  +plan: String\n  +status: String\n}\nclass Invoice {\n  +amount: Decimal\n  +paidAt: Timestamp\n}\nCustomer \"1\" --> \"0..*\" Subscription\nSubscription \"1\" --> \"0..*\" Invoice\n@enduml"
   }
 ];
 

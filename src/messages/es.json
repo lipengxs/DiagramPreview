@@ -7517,6 +7517,485 @@
           "code": "gantt\n  dateFormat YYYY-MM-DD\n  excludes weekends\n  section Release\n  Build :active, b1, 2026-07-01, 5d\n  Ship  :milestone, m1, after b1, 1d"
         }
       ]
+    },
+    "mermaid-to-pdf": {
+      "name": "Mermaid to PDF",
+      "shortDescription": "Convert Mermaid flowcharts, sequence diagrams, and Gantt charts into printable PDF documents directly in your browser.",
+      "seoTitle": "Mermaid to PDF Converter Online - Export Printable Diagrams",
+      "seoDescription": "Convert Mermaid code to PDF online for free with no login. Preview flowcharts, sequence diagrams, ER diagrams, and Gantt charts and print or save crisp vector PDF.",
+      "keywords": [
+        "mermaid to pdf",
+        "convert mermaid to pdf",
+        "export mermaid diagram to pdf",
+        "mermaid pdf online",
+        "print mermaid diagram"
+      ],
+      "h1": "Mermaid to PDF Converter",
+      "intro": "Paste Mermaid diagram code, verify layout and labels in the live split workspace, and export a crisp, print-ready PDF directly from your browser with zero login.",
+      "badges": [
+        "Print-ready PDF",
+        "Local browser render",
+        "No watermark"
+      ],
+      "inputLabel": "Mermaid code",
+      "outputLabel": "PDF preview",
+      "placeholder": "Paste Mermaid flowchart, sequenceDiagram, erDiagram, or gantt code...",
+      "emptyPreview": "Paste Mermaid code to preview and export to PDF.",
+      "samples": {
+        "architecture": {
+          "label": "System Architecture",
+          "code": "flowchart LR\n  User[Users] --> CDN[Edge CDN]\n  CDN --> App[Next.js Web]\n  App --> API[Core API]\n  API --> Cache[(Redis)]\n  API --> DB[(PostgreSQL)]"
+        },
+        "sequence": {
+          "label": "Auth Sequence",
+          "code": "sequenceDiagram\n  participant Client\n  participant Gateway\n  participant Auth\n  Client->>Gateway: POST /session\n  Gateway->>Auth: Validate Credentials\n  Auth-->>Gateway: Signed Token\n  Gateway-->>Client: 200 OK"
+        },
+        "gantt": {
+          "label": "Release Roadmap",
+          "code": "gantt\n  title Quarterly Delivery Plan\n  dateFormat YYYY-MM-DD\n  section Build\n  API Spec :done, a1, 2026-07-01, 4d\n  Implementation :active, a2, after a1, 8d\n  Launch :milestone, m1, after a2, 1d"
+        }
+      },
+      "howToUse": [
+        "Paste your Mermaid syntax or load an architecture, sequence, or roadmap sample.",
+        "Confirm text wrapping, node spacing, and arrow directions in the live preview.",
+        "Click Export PDF to open the clean print-to-PDF sheet and save a sharp vector PDF."
+      ],
+      "useCases": [
+        "Attaching vector architecture diagrams to formal RFCs and vendor proposals",
+        "Printing project Gantt charts and release schedules for review meetings",
+        "Archiving compliance and audit documentation in self-contained PDF files",
+        "Sharing diagrams with stakeholders who do not use Markdown or Git"
+      ],
+      "faq": [
+        {
+          "question": "How do I convert Mermaid to PDF online without watermarks?",
+          "answer": "Paste your Mermaid code on the left, check the rendered preview on the right, and click Export PDF in the toolbar to save a clean PDF using your browser print dialog."
+        },
+        {
+          "question": "Should I pick landscape or portrait when saving Mermaid as PDF?",
+          "answer": "Use landscape orientation for wide horizontal flowcharts (flowchart LR) and Gantt charts, and portrait for tall top-down diagrams (flowchart TD) or sequence diagrams."
+        },
+        {
+          "question": "Can I also export the same diagram as PNG or SVG?",
+          "answer": "Yes. The toolbar includes one-click Export SVG and Export PNG alongside Export PDF."
+        }
+      ],
+      "seoBody": [
+        "Converting Mermaid to PDF is essential when engineering diagrams need to be attached to formal specifications, compliance audits, or stakeholder handouts where Markdown rendering is unavailable.",
+        "Because rendering happens locally in your browser, vector lines and labels remain crisp when saved as PDF—avoiding the blurry artifacts caused by taking screenshots of wide diagrams.",
+        "Pair this Mermaid to PDF converter with Mermaid to PNG for slides, Mermaid to SVG for web docs, or Mermaid to draw.io when teammates want to edit boxes visually."
+      ],
+      "deepDives": [
+        {
+          "title": "Tips for clean Mermaid PDF printouts",
+          "body": "Match your diagram orientation to the paper layout and keep node text concise so nothing clips across page margins.",
+          "bullets": [
+            "Choose Landscape mode in the print dialog for flowchart LR and gantt charts.",
+            "Disable browser headers and footers in Print settings for a clean borderless diagram.",
+            "Export SVG if you plan to embed the diagram inside a LaTeX or Figma document."
+          ]
+        }
+      ]
+    },
+    "drawio-to-png": {
+      "name": "Draw.io to PNG",
+      "shortDescription": "Open local .drawio files in your browser and export the selected page to a crisp PNG image with zero upload.",
+      "seoTitle": "Draw.io to PNG Converter Online - Local .drawio Image Export",
+      "seoDescription": "Convert .drawio and diagrams.net XML files to PNG online locally in your browser. Supports compressed and multi-page files with no server upload or login.",
+      "keywords": [
+        "drawio to png",
+        "convert draw.io to png",
+        "drawio png exporter",
+        "diagrams.net to png online",
+        "export drawio file as image"
+      ],
+      "h1": "Draw.io to PNG Converter",
+      "intro": "Select a local .drawio file or paste diagrams.net XML, switch pages if needed, and export the active diagram page directly to PNG inside your browser—your file never leaves your device.",
+      "badges": [
+        "100% local file read",
+        "Multi-page support",
+        "PNG & SVG export"
+      ],
+      "inputLabel": "draw.io XML source",
+      "outputLabel": "Diagram preview & PNG export",
+      "placeholder": "Upload a .drawio file above or paste <mxfile> / <mxGraphModel> XML...",
+      "emptyPreview": "Upload a .drawio file or paste XML to preview and export PNG.",
+      "samples": {
+        "architecture": {
+          "label": "Minimal XML",
+          "code": "<mxfile><diagram id=\"quick-start\" name=\"Quick start\"><mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"start\" value=\"Start\" style=\"rounded=1;fillColor=#dbeafe;strokeColor=#2563eb;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"40\" y=\"60\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"check\" value=\"Ready?\" style=\"rhombus;fillColor=#fef3c7;strokeColor=#d97706;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"240\" y=\"50\" width=\"120\" height=\"80\" as=\"geometry\"/></mxCell><mxCell id=\"done\" value=\"Done\" style=\"ellipse;fillColor=#dcfce7;strokeColor=#16a34a;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"440\" y=\"60\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" edge=\"1\" parent=\"1\" source=\"start\" target=\"check\" style=\"endArrow=block;\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"Yes\" edge=\"1\" parent=\"1\" source=\"check\" target=\"done\" style=\"endArrow=block;dashed=1;\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel></diagram></mxfile>"
+        },
+        "compressed": {
+          "label": "Compressed",
+          "code": "<mxfile><diagram id=\"compressed\" name=\"Quick start\">xZQ9b4MwEIZ/jXfACWnHhjSZurRTR4MPjGIwOpt8/Pu62EpITaqoTdUB6T7h3kfHEZo1hw2yTrwoDpLQZ0IzVMo4qzlkICVJopoTuiJJEtmHJOsr2XjIRh1DaM0tDdowNK5px2QPLvp2jmpzlD6Kqm85fDbGhC7LWspMSYVDkvIcWGkLl9qg2sIok8xTCrnN+M8AGjhcHXcI+Vk3oBoweLQlvmHm1ERH56be3dfcCN/vBUcC6kqYyzqmnV+dXnxGYw1PZ5pUIaDYBqRegXE7zDqEJVST9zoEVUJJi8UUKP64WETpfUB9JTW/kdTDHUhx1UIAanUKjiDZvrrTMLFNRVnAJKQ4ZXTG7rRN/7hOEAeIXAB4Bd/rsQhVjwUEf7C1KjDBuo6Bt/wJUe2tl0tlCxzHkBCCZKbeXU7yK71JoPcd9M8kj7SNJfPJFQsVc6bF6Yz9jXzrnm/4kLs48R8=</diagram></mxfile>"
+        },
+        "multipage": {
+          "label": "Service map",
+          "code": "<mxfile host=\"DiagramPreview\"><diagram name=\"Service Map\"><mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"web\" value=\"Web app\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"80\" y=\"100\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"worker\" value=\"Worker\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"40\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"db\" value=\"Database\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"160\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"edge_web_worker\" edge=\"1\" parent=\"1\" source=\"web\" target=\"worker\" value=\"queue job\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"edge_web_db\" edge=\"1\" parent=\"1\" source=\"web\" target=\"db\" value=\"read/write\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel></diagram></mxfile>"
+        }
+      },
+      "howToUse": [
+        "Choose a local .drawio file using the file picker or paste raw diagrams.net XML.",
+        "Select the target page if your .drawio file contains multiple tabs and inspect the rendered shapes.",
+        "Click Export PNG to download a clean image of the currently selected page."
+      ],
+      "useCases": [
+        "Converting .drawio files attached to Git repos or Jira tickets into PNG for slides",
+        "Exporting individual tabs from multi-page diagrams.net files without opening desktop apps",
+        "Turning compressed .drawio XML into shareable images locally without cloud uploads",
+        "Inspecting node labels and connections before pasting architecture diagrams into docs"
+      ],
+      "faq": [
+        {
+          "question": "Does Draw.io to PNG upload my .drawio file to a server?",
+          "answer": "No. File reading, raw-deflate decompression, SVG rendering, and PNG rasterization all run locally inside your browser."
+        },
+        {
+          "question": "Does it support compressed and multi-page .drawio files?",
+          "answer": "Yes. Compressed diagrams.net XML pages are decompressed locally, and you can switch between pages before clicking Export PNG."
+        },
+        {
+          "question": "What if my .drawio file uses advanced custom libraries or swimlanes?",
+          "answer": "This local converter focuses on standard shapes, connectors, colors, and labels. If unsupported structures are detected, it warns you clearly instead of silently exporting a broken image."
+        }
+      ],
+      "seoBody": [
+        "When teammates share a .drawio file in Slack, GitHub, or email, you often just need a crisp PNG image for a slide deck or document without installing the desktop application.",
+        "This local Draw.io to PNG converter reads compressed and uncompressed .drawio XML right in your browser, lets you pick the exact page in multi-page documents, and downloads a clean PNG or SVG.",
+        "Need to inspect XML structure or convert Mermaid and PlantUML into editable draw.io files first? Use Draw.io Viewer, Mermaid to draw.io, or PlantUML to draw.io."
+      ],
+      "deepDives": [
+        {
+          "title": "Supported .drawio features for local PNG export",
+          "body": "Standard flat diagrams with rectangles, rounded boxes, ellipses, diamonds, arrows, dashed edges, and colors render accurately in the browser.",
+          "bullets": [
+            "Supports files up to 2 MiB and up to 20 pages per document.",
+            "Handles both plain XML and compressed diagrams.net pages natively.",
+            "Exports always match the currently selected page so you never download stale output."
+          ]
+        }
+      ]
+    },
+    "mermaid-flowchart-editor": {
+      "name": "Mermaid Flowchart Editor",
+      "shortDescription": "Write, preview, and export Mermaid flowcharts (flowchart TD / LR) with decision branches and subgraphs online.",
+      "seoTitle": "Mermaid Flowchart Editor Online - Live Flowchart Generator",
+      "seoDescription": "Build and preview Mermaid flowcharts online for free. Create decision trees, approval flows, and CI/CD pipelines with flowchart TD/LR syntax and export PNG, SVG, or draw.io.",
+      "keywords": [
+        "mermaid flowchart",
+        "mermaid flowchart online",
+        "mermaid flowchart editor",
+        "mermaid flowchart generator",
+        "flowchart as code online"
+      ],
+      "h1": "Mermaid Flowchart Editor",
+      "intro": "Draft decision trees, business workflows, and system pipelines with Mermaid flowchart TD/LR syntax. Preview live side-by-side and export to PNG, SVG, PDF, or editable draw.io.",
+      "badges": [
+        "flowchart TD / LR",
+        "Decisions & subgraphs",
+        "PNG / SVG / draw.io"
+      ],
+      "inputLabel": "Mermaid flowchart code",
+      "outputLabel": "Flowchart preview",
+      "placeholder": "flowchart LR\n  Start([Start]) --> Check{Valid?}\n  Check -->|Yes| Done[Success]",
+      "emptyPreview": "Enter Mermaid flowchart syntax to render live.",
+      "samples": {
+        "decision": {
+          "label": "API Decision Flow",
+          "code": "flowchart TD\n  Req[Incoming Request] --> Auth{Authenticated?}\n  Auth -->|No| Err401[Return 401]\n  Auth -->|Yes| Rate{Within Quota?}\n  Rate -->|No| Err429[Return 429]\n  Rate -->|Yes| Handle[Process Request]\n  Handle --> OK[Return 200 OK]"
+        },
+        "approval": {
+          "label": "Approval Workflow",
+          "code": "flowchart LR\n  Draft[Submit PR] --> CI{CI Checks Pass?}\n  CI -->|No| Fix[Fix Errors]\n  Fix --> Draft\n  CI -->|Yes| Review{Peer Approved?}\n  Review -->|Changes| Fix\n  Review -->|Approved| Merge([Merge to Main])"
+        },
+        "cicd": {
+          "label": "CI/CD Pipeline",
+          "code": "flowchart LR\n  subgraph Build\n    A[Install] --> B[Typecheck]\n    B --> C[Unit Tests]\n  end\n  subgraph Deploy\n    C --> D[Staging]\n    D --> E{Smoke Test}\n    E -->|Pass| F[Production]\n  end"
+        }
+      },
+      "howToUse": [
+        "Load an API Decision, Approval, or CI/CD flowchart example, or paste your Mermaid flowchart syntax.",
+        "Switch direction between flowchart LR (left-to-right) and flowchart TD (top-down) and refine branch labels.",
+        "Export PNG/SVG for docs or convert directly to editable draw.io XML."
+      ],
+      "useCases": [
+        "Mapping backend request validation, retries, and error-handling branches",
+        "Documenting onboarding, approval, and incident escalation workflows",
+        "Visualizing CI/CD build and release pipelines in GitHub READMEs",
+        "Converting text flowcharts to PNG, SVG, or editable draw.io files"
+      ],
+      "faq": [
+        {
+          "question": "What is the difference between flowchart TD and flowchart LR in Mermaid?",
+          "answer": "flowchart TD lays out nodes top-down (best for narrow docs and mobile reading), while flowchart LR lays out nodes left-to-right (best for wide slides and pipelines)."
+        },
+        {
+          "question": "How do I create diamond decision nodes in a Mermaid flowchart?",
+          "answer": "Wrap the node label in curly braces: Check{Valid?} and label outgoing arrows with pipes: Check -->|Yes| Next."
+        },
+        {
+          "question": "Can I convert my Mermaid flowchart into an editable draw.io file?",
+          "answer": "Yes. Click through to Mermaid to draw.io to export supported flowcharts into editable diagrams.net XML."
+        }
+      ],
+      "seoBody": [
+        "Mermaid flowcharts are the fastest way for engineers and product teams to express decision logic, branching workflows, and multi-stage pipelines in plain text.",
+        "This online Mermaid flowchart editor gives you instant side-by-side rendering with syntax error detection, starter templates for common workflows, and one-click PNG, SVG, and PDF exports.",
+        "When non-code collaborators need to reposition boxes or add visual annotations, hand off your flowchart directly into Mermaid to draw.io."
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid flowchart node shapes & arrows cheatsheet",
+          "body": "Use lightweight bracket syntax to distinguish processes, decisions, databases, and start/end terminals.",
+          "bullets": [
+            "A[Rectangle] for standard process steps and A(Rounded) for soft steps.",
+            "B{Diamond} for yes/no decision gates and C[(Database)] for storage.",
+            "A --> B solid arrow, A -.-> B dashed arrow, A -->|Label| B labeled branch."
+          ],
+          "code": "flowchart LR\n  A([Start]) --> B{Ready?}\n  B -->|Yes| C[(Save)]\n  B -->|No| D[Retry]"
+        }
+      ]
+    },
+    "mermaid-sequence-diagram": {
+      "name": "Mermaid Sequence Diagram Editor",
+      "shortDescription": "Create, preview, and export Mermaid sequence diagrams for API flows, OAuth, webhooks, and microservices.",
+      "seoTitle": "Mermaid Sequence Diagram Editor Online - API & System Flows",
+      "seoDescription": "Build and preview Mermaid sequence diagrams online for free. Visualize API calls, actors, async replies, alt/opt blocks, and export crisp PNG or SVG.",
+      "keywords": [
+        "mermaid sequence diagram",
+        "mermaid sequence diagram online",
+        "sequence diagram editor online",
+        "api sequence diagram mermaid",
+        "sequence diagram generator"
+      ],
+      "h1": "Mermaid Sequence Diagram Editor",
+      "intro": "Model request-response lifelines, async webhooks, and error branches with Mermaid sequenceDiagram syntax. Preview live side-by-side and export crisp PNG or SVG.",
+      "badges": [
+        "sequenceDiagram",
+        "Alt / Loop / Notes",
+        "PNG & SVG export"
+      ],
+      "inputLabel": "Mermaid sequenceDiagram code",
+      "outputLabel": "Sequence diagram preview",
+      "placeholder": "sequenceDiagram\n  participant Client\n  participant API\n  Client->>API: GET /items\n  API-->>Client: 200 OK",
+      "emptyPreview": "Enter Mermaid sequenceDiagram code to preview lifelines and messages.",
+      "samples": {
+        "oauth": {
+          "label": "OAuth 2.0 Flow",
+          "code": "sequenceDiagram\n  actor User\n  participant App\n  participant IdP as Identity Provider\n  User->>App: Sign In\n  App-->>User: Redirect to IdP\n  User->>IdP: Approve Consent\n  IdP-->>App: Auth Code\n  App->>IdP: Exchange Code\n  IdP-->>App: Access Token"
+        },
+        "checkout": {
+          "label": "Payment Checkout",
+          "code": "sequenceDiagram\n  participant Web\n  participant API\n  participant Stripe\n  participant DB\n  Web->>API: POST /checkout\n  API->>Stripe: Create PaymentIntent\n  alt Approved\n    Stripe-->>API: succeeded\n    API->>DB: Mark Order Paid\n    API-->>Web: 200 Confirmed\n  else Declined\n    Stripe-->>API: card_declined\n    API-->>Web: 402 Payment Failed\n  end"
+        },
+        "webhook": {
+          "label": "Async Webhook",
+          "code": "sequenceDiagram\n  participant Provider\n  participant Ingest as Webhook API\n  participant Queue\n  participant Worker\n  Provider->>Ingest: POST /webhook (sig)\n  Ingest->>Queue: Enqueue event\n  Ingest-->>Provider: 202 Accepted\n  Queue->>Worker: Deliver job\n  Worker->>Worker: Process idempotently"
+        }
+      },
+      "howToUse": [
+        "Choose an OAuth, Payment Checkout, or Async Webhook example, or paste your own sequenceDiagram syntax.",
+        "Declare participants and actors in order, then add solid (->>), dashed (-->>), and alt/else branches.",
+        "Export SVG or PNG for API docs, PR descriptions, and incident postmortems."
+      ],
+      "useCases": [
+        "Documenting REST, GraphQL, and webhook call sequences across microservices",
+        "Explaining OAuth, SSO, and JWT authentication handshakes in engineering RFCs",
+        "Mapping retry, timeout, and fallback paths during incident postmortems",
+        "Exporting sequence diagrams as clean PNG or SVG for design reviews"
+      ],
+      "faq": [
+        {
+          "question": "What arrow types are used in Mermaid sequence diagrams?",
+          "answer": "Use ->> for solid request arrows with arrowheads, -->> for dashed response arrows, and -x for failed or dropped async calls."
+        },
+        {
+          "question": "How do I show conditional success and error paths in a sequence diagram?",
+          "answer": "Wrap branches in an alt ... else ... end block to visualize both the happy path and error responses clearly."
+        },
+        {
+          "question": "Can I generate a sequence diagram automatically from OpenAPI or HAR files?",
+          "answer": "Yes. Use our OpenAPI to Sequence Diagram or HAR File to Sequence Diagram tools to generate Mermaid sequence code automatically."
+        }
+      ],
+      "seoBody": [
+        "A Mermaid sequence diagram makes temporal interaction order unmistakable—showing exactly which service calls which endpoint, when async webhooks arrive, and how failures propagate.",
+        "Use this online Mermaid sequence diagram editor to draft lifelines, activation bars, alt/opt conditional blocks, and notes with instant visual feedback and zero account friction.",
+        "Starting from real API specs or network captures? Pair this workspace with OpenAPI to Sequence Diagram, Postman Collection Sequence Diagram, or PlantUML Preview."
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid sequenceDiagram syntax quick reference",
+          "body": "Declare participants explicitly at the top to lock left-to-right column order and keep complex diagrams easy to scan.",
+          "bullets": [
+            "participant API as Order API sets a clean display alias.",
+            "Client->>+API and API-->>-Client toggle activation bars automatically.",
+            "Use alt/else/end for error branches and Note over A,B: text for callouts."
+          ],
+          "code": "sequenceDiagram\n  participant A as Client\n  participant B as API\n  A->>+B: Request\n  B-->>-A: Response"
+        }
+      ]
+    },
+    "mermaid-class-diagram": {
+      "name": "Mermaid Class Diagram Editor",
+      "shortDescription": "Design and preview UML class diagrams using Mermaid classDiagram syntax with methods, inheritance, and composition.",
+      "seoTitle": "Mermaid Class Diagram Editor Online - UML Class Visualizer",
+      "seoDescription": "Create and preview UML class diagrams online with Mermaid classDiagram syntax. Model attributes, methods, inheritance, and composition, then export SVG or PNG.",
+      "keywords": [
+        "mermaid class diagram",
+        "mermaid class diagram online",
+        "uml class diagram mermaid",
+        "class diagram editor online",
+        "mermaid classDiagram"
+      ],
+      "h1": "Mermaid Class Diagram Editor",
+      "intro": "Author UML class diagrams in plain text with Mermaid classDiagram syntax. Model fields, visibility modifiers, inheritance, and interfaces with live preview and SVG/PNG export.",
+      "badges": [
+        "UML classDiagram",
+        "Inheritance & composition",
+        "SVG & PNG export"
+      ],
+      "inputLabel": "Mermaid classDiagram code",
+      "outputLabel": "Class diagram preview",
+      "placeholder": "classDiagram\n  class Order {\n    +UUID id\n    +confirm()\n  }",
+      "emptyPreview": "Enter Mermaid classDiagram syntax to render UML classes.",
+      "samples": {
+        "ecommerce": {
+          "label": "Domain Model",
+          "code": "classDiagram\n  class Order {\n    +UUID id\n    +Decimal total\n    +String status\n    +confirm() void\n    +cancel() void\n  }\n  class LineItem {\n    +String sku\n    +Int quantity\n    +Decimal unitPrice\n  }\n  class Customer {\n    +UUID id\n    +String email\n  }\n  Customer \"1\" --> \"0..*\" Order : places\n  Order \"1\" *-- \"1..*\" LineItem : contains"
+        },
+        "auth": {
+          "label": "Auth Strategy",
+          "code": "classDiagram\n  class AuthProvider {\n    <<interface>>\n    +verify(token) Principal\n  }\n  class JwtProvider {\n    -String publicKey\n    +verify(token) Principal\n  }\n  class ApiKeyProvider {\n    -KeyStore store\n    +verify(token) Principal\n  }\n  AuthProvider <|.. JwtProvider\n  AuthProvider <|.. ApiKeyProvider"
+        },
+        "plugin": {
+          "label": "Plugin Architecture",
+          "code": "classDiagram\n  class Engine {\n    +register(Plugin)\n    +run(Context)\n  }\n  class Plugin {\n    <<abstract>>\n    +String name\n    +execute(Context)*\n  }\n  class ExportPlugin {\n    +execute(Context)\n  }\n  Engine o-- Plugin\n  Plugin <|-- ExportPlugin"
+        }
+      },
+      "howToUse": [
+        "Load a Domain Model, Auth Strategy, or Plugin Architecture sample, or paste your classDiagram code.",
+        "Add visibility markers (+ public, - private, # protected) and UML relationships (<|-- inheritance, *-- composition, <|.. realization).",
+        "Export clean SVG or PNG images for technical design docs and code reviews."
+      ],
+      "useCases": [
+        "Documenting domain-driven design (DDD) aggregates and entities",
+        "Illustrating interfaces, abstract classes, and design patterns in RFCs",
+        "Onboarding developers to core TypeScript, Java, or Python class hierarchies",
+        "Exporting sharp UML class diagrams to SVG or PNG for wikis"
+      ],
+      "faq": [
+        {
+          "question": "What relationship arrows does Mermaid classDiagram support?",
+          "answer": "Use <|-- for inheritance, <|.. for interface implementation, *-- for composition, o-- for aggregation, and --> for association."
+        },
+        {
+          "question": "How do I mark interfaces and visibility in Mermaid class diagrams?",
+          "answer": "Add <<interface>> or <<abstract>> inside the class block, and prefix members with + (public), - (private), or # (protected)."
+        },
+        {
+          "question": "Should I use Mermaid classDiagram or PlantUML for UML class models?",
+          "answer": "Use Mermaid classDiagram when you want native GitHub Markdown rendering and fast browser previews; use PlantUML Preview when you need advanced UML stereotypes or package layouts."
+        }
+      ],
+      "seoBody": [
+        "Mermaid class diagrams let software engineers capture object-oriented models, interfaces, and domain aggregates directly inside Markdown documentation without bulky desktop UML tools.",
+        "With this online Mermaid class diagram editor, you can validate class syntax, inspect cardinality labels, and export crisp SVG or PNG diagrams locally in your browser.",
+        "Working with database tables instead of classes? Switch to Mermaid ER Diagram Editor or SQL to ER Diagram."
+      ],
+      "deepDives": [
+        {
+          "title": "UML relationship arrows in Mermaid classDiagram",
+          "body": "Pick the exact UML connector so reviewers immediately see ownership and coupling between classes.",
+          "bullets": [
+            "Parent <|-- Child : Inheritance (extends)",
+            "Interface <|.. Impl : Realization (implements)",
+            "Order *-- LineItem : Composition (strong lifecycle ownership)",
+            "Team o-- Member : Aggregation (shared reference)"
+          ],
+          "code": "classDiagram\n  Animal <|-- Dog\n  Flyable <|.. Bird"
+        }
+      ]
+    },
+    "mermaid-state-diagram": {
+      "name": "Mermaid State Diagram Editor",
+      "shortDescription": "Model and preview finite state machines using Mermaid stateDiagram-v2 syntax with live SVG and PNG export.",
+      "seoTitle": "Mermaid State Diagram Editor Online - State Machine Visualizer",
+      "seoDescription": "Build and preview Mermaid state diagrams (stateDiagram-v2) online for free. Visualize order lifecycles, UI states, and protocol transitions, then export SVG or PNG.",
+      "keywords": [
+        "mermaid state diagram",
+        "mermaid stateDiagram-v2",
+        "state machine diagram online",
+        "mermaid state machine",
+        "state transition diagram editor"
+      ],
+      "h1": "Mermaid State Diagram Editor",
+      "intro": "Map finite state machines, order lifecycles, and connection protocols with Mermaid stateDiagram-v2 syntax. Preview transitions live and export PNG or SVG.",
+      "badges": [
+        "stateDiagram-v2",
+        "Composite states",
+        "SVG & PNG export"
+      ],
+      "inputLabel": "Mermaid stateDiagram-v2 code",
+      "outputLabel": "State machine preview",
+      "placeholder": "stateDiagram-v2\n  [*] --> Idle\n  Idle --> Running : start\n  Running --> [*] : complete",
+      "emptyPreview": "Enter Mermaid stateDiagram-v2 code to visualize state transitions.",
+      "samples": {
+        "order": {
+          "label": "Order Lifecycle",
+          "code": "stateDiagram-v2\n  [*] --> Draft\n  Draft --> PendingPayment : checkout\n  PendingPayment --> Paid : payment_succeeded\n  PendingPayment --> Cancelled : timeout\n  Paid --> Shipped : fulfill\n  Shipped --> Delivered : confirm\n  Paid --> Refunded : refund\n  Delivered --> [*]"
+        },
+        "ticket": {
+          "label": "Support Ticket",
+          "code": "stateDiagram-v2\n  [*] --> Open\n  Open --> InProgress : assign\n  InProgress --> WaitingCustomer : ask_info\n  WaitingCustomer --> InProgress : customer_replied\n  InProgress --> Resolved : fix_verified\n  Resolved --> Closed : auto_close\n  Resolved --> Open : reopen\n  Closed --> [*]"
+        },
+        "connection": {
+          "label": "WebSocket Client",
+          "code": "stateDiagram-v2\n  [*] --> Disconnected\n  Disconnected --> Connecting : connect()\n  Connecting --> Connected : onopen\n  Connecting --> Reconnecting : onerror\n  Connected --> Reconnecting : onclose\n  Reconnecting --> Connecting : backoff_timer\n  Connected --> Disconnected : disconnect()"
+        }
+      },
+      "howToUse": [
+        "Load an Order Lifecycle, Support Ticket, or WebSocket state machine sample, or paste your stateDiagram-v2 code.",
+        "Define initial/terminal markers ([*]) and labeled transition triggers (StateA --> StateB : event).",
+        "Export SVG or PNG to verify edge cases and attach to product or backend specs."
+      ],
+      "useCases": [
+        "Auditing payment, subscription, and order status transitions before coding",
+        "Documenting UI component states and async loading/error lifecycles",
+        "Designing WebSocket, job queue, and distributed worker state machines",
+        "Preventing illegal state transitions during architecture reviews"
+      ],
+      "faq": [
+        {
+          "question": "Why should I use stateDiagram-v2 instead of stateDiagram?",
+          "answer": "stateDiagram-v2 is the modern Mermaid state renderer with cleaner layouts, composite states, notes, and choice nodes."
+        },
+        {
+          "question": "How do I represent start and end states in Mermaid state diagrams?",
+          "answer": "Use [*] as the start state ([*] --> Draft) and as the terminal state (Delivered --> [*])."
+        },
+        {
+          "question": "Can I add transition event labels between states?",
+          "answer": "Yes. Append a colon and event name after the arrow: Pending --> Paid : webhook_verified."
+        }
+      ],
+      "seoBody": [
+        "Finite state diagrams prevent subtle production bugs by forcing teams to write down every legal transition, timeout path, and terminal state before writing business logic.",
+        "This online Mermaid state diagram editor renders stateDiagram-v2 syntax instantly in your browser so you can review order lifecycles, ticket workflows, or protocol machines and export crisp SVG or PNG.",
+        "Need decision branching instead of state transitions? Switch directly to Mermaid Flowchart Editor or Mermaid to draw.io."
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid stateDiagram-v2 quick patterns",
+          "body": "Start with explicit [*] entry and exit markers, and label every arrow with the domain event that triggers the transition.",
+          "bullets": [
+            "[*] --> Initial marks the entry state; Final --> [*] marks completion.",
+            "Add transition events with StateA --> StateB : event_name.",
+            "Group nested sub-states with state Active { ... } blocks."
+          ],
+          "code": "stateDiagram-v2\n  [*] --> Idle\n  Idle --> Active : trigger\n  Active --> [*] : finish"
+        }
+      ]
     }
   },
   "hubs": {

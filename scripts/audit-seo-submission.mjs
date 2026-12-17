@@ -7,8 +7,8 @@ const EXPECTED_CORE_PATHS = [
   "/en/preview-tools",
   "/en/developer-diagrams",
   "/en/data-visualizers",
-  ...["text-to-mermaid", "mermaid-preview", "mermaid-to-drawio", "mermaid-to-png", "mermaid-to-svg", "mermaid-er-diagram", "mermaid-gantt-chart", "plantuml-preview", "plantuml-to-drawio", "plantuml-to-svg", "drawio-preview", "openapi-to-sequence", "api-error-flow-diagram", "json-schema-visualizer", "json-schema-form-preview"].map((slug) => `/en/${slug}`),
-  ...["text-to-mermaid", "mermaid-preview", "mermaid-to-drawio", "mermaid-to-png", "mermaid-to-svg", "mermaid-er-diagram", "mermaid-gantt-chart", "drawio-preview", "plantuml-preview", "plantuml-to-svg", "d2-preview", "openapi-to-sequence", "json-schema-visualizer"].map((slug) => `/zh-CN/${slug}`),
+  ...["text-to-mermaid", "mermaid-preview", "mermaid-to-drawio", "mermaid-to-png", "mermaid-to-svg", "mermaid-to-pdf", "drawio-to-png", "mermaid-flowchart-editor", "mermaid-sequence-diagram", "mermaid-class-diagram", "mermaid-state-diagram", "mermaid-er-diagram", "mermaid-gantt-chart", "plantuml-preview", "plantuml-to-drawio", "plantuml-to-svg", "drawio-preview", "openapi-to-sequence", "api-error-flow-diagram", "json-schema-visualizer", "json-schema-form-preview"].map((slug) => `/en/${slug}`),
+  ...["text-to-mermaid", "mermaid-preview", "mermaid-to-drawio", "mermaid-to-png", "mermaid-to-svg", "mermaid-to-pdf", "drawio-to-png", "mermaid-flowchart-editor", "mermaid-sequence-diagram", "mermaid-class-diagram", "mermaid-state-diagram", "mermaid-er-diagram", "mermaid-gantt-chart", "drawio-preview", "plantuml-preview", "plantuml-to-svg", "d2-preview", "openapi-to-sequence", "json-schema-visualizer"].map((slug) => `/zh-CN/${slug}`),
   "/es/protobuf-schema-visualizer",
   "/es/drawio-preview",
   "/fr/openapi-to-sequence",
@@ -21,7 +21,7 @@ const EXPECTED_CORE_PATHS = [
   "/en/blog/plantuml-to-drawio-editable-diagram"
 ];
 const EXPECTED_CORE_URLS = EXPECTED_CORE_PATHS.length;
-if (EXPECTED_CORE_URLS !== 49) throw new Error("The reviewed core search list must contain 49 URLs.");
+if (EXPECTED_CORE_URLS !== 61) throw new Error("The reviewed core search list must contain 61 URLs.");
 const baseUrl = normalizeBaseUrl(process.argv[2] || process.env.SITE_URL || DEFAULT_BASE_URL);
 const failures = [];
 const pageCache = new Map();

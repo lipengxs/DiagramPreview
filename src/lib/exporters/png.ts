@@ -1,4 +1,11 @@
-export async function downloadSvgAsPng(svg: string, filename: string) {
+export type PngExportOptions = {
+  scale?: 1 | 2 | 3;
+  transparent?: boolean;
+};
+
+export async function downloadSvgAsPng(svg: string, filename: string, options: PngExportOptions = {}) {
+  const requestedScale = options.scale ?? 2;
+  const transparent = options.transparent ?? false;
   const image = new Image();
   const parsedSvg = new DOMParser().parseFromString(svg, "image/svg+xml");
   const root = parsedSvg.documentElement;
@@ -22,20 +29,31 @@ export async function downloadSvgAsPng(svg: string, filename: string) {
       image.src = url;
     });
 
-    const canvas = document.createElement("canvas");
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
-    if (!canvas.width || !canvas.height || canvas.width > 8192 || canvas.height > 8192 || canvas.width * canvas.height > 16_777_216) {
+    const baseWidth = image.naturalWidth;
+    const baseHeight = image.naturalHeight;
+    if (!baseWidth || !baseHeight || baseWidth > 8192 || baseHeight > 8192 || baseWidth * baseHeight > 16_777_216) {
       throw new Error("The image is too large for PNG export. Download SVG or split the diagram.");
     }
+
+    let scale = requestedScale;
+    while (scale > 1 && (baseWidth * scale > 8192 || baseHeight * scale > 8192 || baseWidth * baseHeight * scale * scale > 16_777_216)) {
+      scale -= 1;
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(baseWidth * scale);
+    canvas.height = Math.round(baseHeight * scale);
     const context = canvas.getContext("2d");
 
     if (!context) {
       throw new Error("Canvas is not available.");
     }
 
-    context.fillStyle = "#ffffff";
-    context.fillRect(0, 0, canvas.width, canvas.height);
+    if (!transparent) {
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    context.scale(scale, scale);
     context.drawImage(image, 0, 0);
 
     const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob((value) => value ? resolve(value) : reject(new Error("Unable to create a PNG image.")), "image/png"));

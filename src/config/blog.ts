@@ -118,19 +118,19 @@ export const blogPosts: BlogPostConfig[] = [
     slug: "mermaid-preview-guide",
     image: "/blog/mermaid-preview-guide.png",
     date: "2026-06-06",
-    tools: ["mermaid-preview", "sequence-diagram-preview"]
+    tools: ["mermaid-preview", "mermaid-to-png", "mermaid-to-svg", "mermaid-flowchart-editor", "mermaid-sequence-diagram"]
   },
   {
     slug: "plantuml-online-preview-workflow",
     image: "/blog/plantuml-online-preview-workflow.png",
     date: "2026-06-06",
-    tools: ["plantuml-preview"]
+    tools: ["plantuml-preview", "plantuml-to-svg", "plantuml-to-drawio"]
   },
   {
     slug: "markdown-mermaid-documentation",
     image: "/blog/markdown-mermaid-documentation.png",
     date: "2026-06-06",
-    tools: ["markdown-preview", "mermaid-preview"]
+    tools: ["markdown-preview", "mermaid-preview", "mermaid-to-svg", "mermaid-to-pdf"]
   },
   {
     slug: "graphviz-dot-dependency-graphs",
@@ -148,26 +148,26 @@ export const blogPosts: BlogPostConfig[] = [
     slug: "drawio-file-preview-guide",
     image: "/blog/drawio-file-preview-guide.png",
     date: "2026-06-06",
-    tools: ["drawio-preview"]
+    tools: ["drawio-preview", "drawio-to-png", "drawio-to-svg"]
   },
   {
     slug: "chatgpt-mermaid-preview-workflow",
     image: "/blog/chatgpt-mermaid-preview-workflow.png",
     date: "2026-06-12",
-    tools: ["mermaid-preview", "mermaid-ai-fixer", "text-to-mermaid"]
+    tools: ["mermaid-preview", "mermaid-ai-fixer", "text-to-mermaid", "mermaid-to-png", "mermaid-to-drawio"]
   },
   {
     slug: "mermaid-vs-plantuml-technical-docs",
     image: "/blog/mermaid-vs-plantuml-technical-docs.png",
     date: "2026-06-12",
-    tools: ["mermaid-preview", "plantuml-preview", "ai-plantuml-generator"]
+    tools: ["mermaid-preview", "plantuml-preview", "plantuml-to-svg", "mermaid-class-diagram", "mermaid-sequence-diagram"]
   },
   {
     slug: "plantuml-to-drawio-editable-diagram",
     image: "/blog/plantuml-to-drawio-editable-diagram.png",
     date: "2026-06-12",
     updatedAt: "2026-10-25",
-    tools: ["plantuml-to-drawio", "drawio-preview", "drawio-to-svg"]
+    tools: ["plantuml-to-drawio", "plantuml-to-svg", "drawio-preview", "drawio-to-png"]
   },
   {
     slug: "ai-drawio-diagram-generator-guide",
@@ -211,7 +211,7 @@ export const blogPosts: BlogPostConfig[] = [
     slug: "sql-to-er-diagram-online-guide",
     image: "/blog/sql-to-er-diagram-online-guide.png",
     date: "2026-06-12",
-    tools: ["sql-to-er-diagram", "dbml-to-er-diagram", "prisma-schema-diagram"]
+    tools: ["sql-to-er-diagram", "mermaid-er-diagram", "dbml-to-er-diagram", "prisma-schema-diagram"]
   },
   {
     slug: "json-schema-visualizer-api-payloads",
@@ -313,7 +313,7 @@ export const blogPosts: BlogPostConfig[] = [
     slug: "architecture-documentation-checklist-ai-diagrams",
     image: "/blog/architecture-documentation-checklist-ai-diagrams.png",
     date: "2026-06-14",
-    tools: ["c4-model-diagram-generator", "ai-diagram-generator", "mermaid-preview"]
+    tools: ["c4-model-diagram-generator", "ai-diagram-generator", "mermaid-to-pdf", "mermaid-state-diagram", "mermaid-gantt-chart"]
   },
   {
     slug: "har-file-viewer-api-waterfall-debugging",

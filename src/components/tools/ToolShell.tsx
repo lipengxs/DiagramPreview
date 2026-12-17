@@ -139,6 +139,8 @@ export function ToolShell({tool, copy, relatedTools = []}: ToolShellProps) {
   const [drawioPageIndex, setDrawioPageIndex] = useState(0);
   const [drawioUploadError, setDrawioUploadError] = useState<string | null>(null);
   const [readingDrawio, setReadingDrawio] = useState(false);
+  const [pngScale, setPngScale] = useState<1 | 2 | 3>(2);
+  const [pngTransparent, setPngTransparent] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [favorite, setFavorite] = useState(false);
   const [draftToRestore, setDraftToRestore] = useState<WorkspaceHistoryEntry | null>(null);
@@ -392,11 +394,19 @@ export function ToolShell({tool, copy, relatedTools = []}: ToolShellProps) {
                 recordExport("svg");
               })
             }
+            pngScale={pngScale}
+            onPngScaleChange={setPngScale}
+            pngTransparent={pngTransparent}
+            onPngTransparentChange={setPngTransparent}
+            transparentLabel={uiCopy.locale.startsWith("zh") ? "透明底" : "Transparent"}
             onExportPng={() =>
               canExportPng && currentSvg &&
               void runAction(copy.actions.exportPng, "tool_export_png", async () => {
                 const origin = renderOriginRef.current;
-                await downloadSvgAsPng(currentSvg ?? "", `${exportBasename}.png`);
+                await downloadSvgAsPng(currentSvg ?? "", `${exportBasename}.png`, {
+                  scale: pngScale,
+                  transparent: pngTransparent
+                });
                 recordExport("png", origin);
               })
             }

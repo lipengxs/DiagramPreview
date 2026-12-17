@@ -29,6 +29,11 @@ type ExportToolbarProps = {
   onShareLink?: () => void;
   onExportSvg: () => void;
   onExportPng: () => void;
+  pngScale?: 1 | 2 | 3;
+  onPngScaleChange?: (scale: 1 | 2 | 3) => void;
+  pngTransparent?: boolean;
+  onPngTransparentChange?: (transparent: boolean) => void;
+  transparentLabel?: string;
   canDownloadFile?: boolean;
   onDownloadFile?: () => void;
   onPrint: () => void;
@@ -51,6 +56,11 @@ export function ExportToolbar({
   onShareLink,
   onExportSvg,
   onExportPng,
+  pngScale = 2,
+  onPngScaleChange,
+  pngTransparent = false,
+  onPngTransparentChange,
+  transparentLabel = "Transparent PNG",
   canDownloadFile,
   onDownloadFile,
   onPrint,
@@ -87,10 +97,39 @@ export function ExportToolbar({
         </Button>
       ) : null}
       {showExportPng ? (
-        <Button onClick={onExportPng} disabled={!canExportPng}>
-          <ImageDown className="h-4 w-4" />
-          {actions.exportPng}
-        </Button>
+        <div className="inline-flex flex-wrap items-center gap-1 rounded-md border border-slate-200 bg-surface p-0.5">
+          <Button onClick={onExportPng} disabled={!canExportPng} className="border-0 shadow-none">
+            <ImageDown className="h-4 w-4" />
+            {actions.exportPng}
+          </Button>
+          {onPngScaleChange ? (
+            <select
+              aria-label="PNG scale"
+              value={pngScale}
+              onChange={(event) => onPngScaleChange(Number(event.target.value) as 1 | 2 | 3)}
+              className="h-8 rounded border border-slate-200 bg-white px-1.5 text-xs font-semibold text-slate-700 outline-none focus:border-primary"
+            >
+              <option value={1}>1x</option>
+              <option value={2}>2x</option>
+              <option value={3}>3x</option>
+            </select>
+          ) : null}
+          {onPngTransparentChange ? (
+            <button
+              type="button"
+              onClick={() => onPngTransparentChange(!pngTransparent)}
+              aria-pressed={pngTransparent}
+              title={transparentLabel}
+              className={
+                pngTransparent
+                  ? "h-8 rounded border border-primary bg-blue-50 px-2 text-xs font-semibold text-primary"
+                  : "h-8 rounded border border-slate-200 bg-white px-2 text-xs font-medium text-slate-600 hover:border-slate-300"
+              }
+            >
+              {transparentLabel}
+            </button>
+          ) : null}
+        </div>
       ) : null}
       {actions.downloadFile && onDownloadFile ? (
         <Button onClick={onDownloadFile} disabled={!canDownloadFile}>

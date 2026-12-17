@@ -7,9 +7,10 @@ import {ToolShell, type ToolCopy} from "@/components/tools/ToolShell";
 import {ToolEvidence} from "@/components/tools/ToolEvidence";
 import {evidenceForPage} from "@/config/tool-evidence";
 import {type Locale} from "@/config/locales";
+import {toolHubs} from "@/config/navigation";
 import {getRelatedTools, getTool, type ToolSlug} from "@/config/tools";
-import {buildMetadata, faqJsonLd, softwareApplicationJsonLd} from "@/lib/seo";
-import {toolPath} from "@/lib/paths";
+import {breadcrumbJsonLd, buildMetadata, faqJsonLd, softwareApplicationJsonLd} from "@/lib/seo";
+import {absoluteUrl, toolPath} from "@/lib/paths";
 import {getToolMaturityCopy} from "@/lib/tool-maturity";
 
 export type ToolRouteProps = {
@@ -105,6 +106,12 @@ export async function ToolPage({params, slug}: ToolRouteProps & {slug: ToolSlug}
     description: t(`tools.${slug}.seoDescription`)
   });
   const faqLd = faqJsonLd(faq);
+  const hub = toolHubs.find((item) => item.navGroup === tool.navGroup);
+  const breadcrumbLd = breadcrumbJsonLd([
+    {name: "DiagramPreview", url: absoluteUrl(`/${locale}`)},
+    ...(hub ? [{name: t(hub.titleKey), url: absoluteUrl(`/${locale}${hub.href}`)}] : []),
+    {name: t(`tools.${slug}.name`), url: absoluteUrl(toolPath(locale, slug))}
+  ]);
 
   return (
     <>
@@ -146,6 +153,7 @@ export async function ToolPage({params, slug}: ToolRouteProps & {slug: ToolSlug}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(appJsonLd)}} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(faqLd)}} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(breadcrumbLd)}} />
     </>
   );
 }

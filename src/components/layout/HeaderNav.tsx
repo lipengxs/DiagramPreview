@@ -152,8 +152,10 @@ const toolMenuSections: ToolMenuSection[] = [
       "mermaid-to-drawio",
       "mermaid-to-png",
       "mermaid-to-svg",
-      "plantuml-to-drawio",
+      "mermaid-to-pdf",
+      "drawio-to-png",
       "plantuml-to-svg",
+      "plantuml-to-drawio",
       "drawio-to-svg"
     ]
   },
@@ -163,11 +165,15 @@ const toolMenuSections: ToolMenuSection[] = [
     href: "/preview-tools",
     slugs: [
       "mermaid-preview",
+      "mermaid-flowchart-editor",
+      "mermaid-sequence-diagram",
+      "mermaid-er-diagram",
+      "mermaid-gantt-chart",
+      "mermaid-class-diagram",
+      "mermaid-state-diagram",
       "plantuml-preview",
       "drawio-preview",
-      "d2-preview",
-      "mermaid-er-diagram",
-      "mermaid-gantt-chart"
+      "d2-preview"
     ]
   },
   {

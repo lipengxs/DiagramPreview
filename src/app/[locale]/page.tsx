@@ -74,6 +74,7 @@ export default async function HomePage({params}: HomePageProps) {
 
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 lg:px-8">
         <PrimaryTasks locale={locale} />
+        <DiagramShortcutStrip locale={locale} />
         <FavoriteTools
           tools={searchTools}
           title={locale.startsWith("zh") ? "收藏工具" : "Favorite tools"}
@@ -191,6 +192,59 @@ function HomeSection({title, children}: {title: string; children: ReactNode}) {
     <section>
       <h2 className="mb-4 text-xl font-bold text-ink">{title}</h2>
       {children}
+    </section>
+  );
+}
+
+function DiagramShortcutStrip({locale}: {locale: Locale}) {
+  const zh = locale.startsWith("zh");
+  const converters = [
+    {href: "/mermaid-to-drawio", label: zh ? "Mermaid 转 draw.io" : "Mermaid to Draw.io"},
+    {href: "/mermaid-to-png", label: zh ? "Mermaid 转 PNG" : "Mermaid to PNG"},
+    {href: "/mermaid-to-svg", label: zh ? "Mermaid 转 SVG" : "Mermaid to SVG"},
+    {href: "/mermaid-to-pdf", label: zh ? "Mermaid 转 PDF" : "Mermaid to PDF"},
+    {href: "/drawio-to-png", label: zh ? "Draw.io 转 PNG" : "Draw.io to PNG"},
+    {href: "/plantuml-to-svg", label: zh ? "PlantUML 转 SVG" : "PlantUML to SVG"}
+  ];
+  const diagramTypes = [
+    {href: "/mermaid-flowchart-editor", label: zh ? "Mermaid 流程图" : "Mermaid Flowchart"},
+    {href: "/mermaid-sequence-diagram", label: zh ? "Mermaid 时序图" : "Mermaid Sequence"},
+    {href: "/mermaid-er-diagram", label: zh ? "Mermaid ER 图" : "Mermaid ER Diagram"},
+    {href: "/mermaid-gantt-chart", label: zh ? "Mermaid 甘特图" : "Mermaid Gantt Chart"},
+    {href: "/mermaid-class-diagram", label: zh ? "Mermaid 类图" : "Mermaid Class Diagram"},
+    {href: "/mermaid-state-diagram", label: zh ? "Mermaid 状态图" : "Mermaid State Diagram"}
+  ];
+
+  return (
+    <section className="grid gap-4 rounded-lg border border-slate-200 bg-white p-5 shadow-sm md:grid-cols-2">
+      <div>
+        <h2 className="text-base font-bold text-ink">{zh ? "高频格式转换" : "Popular diagram converters"}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {converters.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-md border border-slate-200 bg-surface px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-primary hover:bg-blue-50 hover:text-primary"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      </div>
+      <div>
+        <h2 className="text-base font-bold text-ink">{zh ? "按图表类型直达" : "Browse by diagram type"}</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {diagramTypes.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-md border border-slate-200 bg-surface px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-primary hover:bg-blue-50 hover:text-primary"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

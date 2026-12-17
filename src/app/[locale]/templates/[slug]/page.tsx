@@ -1,6 +1,8 @@
 import type {Metadata} from "next";
 import {getTranslations, setRequestLocale} from "next-intl/server";
 import {notFound} from "next/navigation";
+import {CopySourceButton} from "@/components/templates/CopySourceButton";
+import {TemplateLivePreview} from "@/components/templates/TemplateLivePreview";
 import {TrackedToolLink} from "@/components/tools/TrackedToolLink";
 import {type Locale} from "@/config/locales";
 import {growthContentIndexableLocales} from "@/config/seo-focus";
@@ -114,10 +116,24 @@ export default async function TemplateDetailPage({params}: TemplateDetailPagePro
           </div>
         </header>
 
+        <TemplateLivePreview
+          slug={template.slug}
+          title={template.title}
+          source={template.source}
+          isChineseLocale={isChineseLocale}
+        />
+
         <section className="rounded-lg border border-slate-200 bg-white p-6">
-          <h2 className="text-lg font-semibold text-ink">
-            {isChineseLocale ? "可直接粘贴的模板源码" : "Paste-ready template source"}
-          </h2>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-lg font-semibold text-ink">
+              {isChineseLocale ? "可直接粘贴的模板源码" : "Paste-ready template source"}
+            </h2>
+            <CopySourceButton
+              source={template.source}
+              label={isChineseLocale ? "复制源码" : "Copy source"}
+              copiedLabel={isChineseLocale ? "已复制" : "Copied"}
+            />
+          </div>
           <p className="mt-2 text-sm leading-6 text-slate-600">
             {isChineseLocale
               ? "点击上方按钮自动载入在线编辑器，或直接复制下方源码粘贴到你的文档与代码库中。"

@@ -9,9 +9,21 @@ export type InputDetection = {
 export function acceptsDetectedInput(slug: ToolSlug, detected: InputDetection): boolean {
   if (slug === detected.slug) return true;
   const compatibleTools: Partial<Record<ToolSlug, ToolSlug[]>> = {
-    "mermaid-preview": ["mermaid-to-drawio", "mermaid-ai-fixer", "mermaid-to-png", "mermaid-to-svg", "mermaid-er-diagram", "mermaid-gantt-chart"],
+    "mermaid-preview": [
+      "mermaid-to-drawio",
+      "mermaid-ai-fixer",
+      "mermaid-to-png",
+      "mermaid-to-svg",
+      "mermaid-to-pdf",
+      "mermaid-flowchart-editor",
+      "mermaid-sequence-diagram",
+      "mermaid-class-diagram",
+      "mermaid-state-diagram",
+      "mermaid-er-diagram",
+      "mermaid-gantt-chart"
+    ],
     "plantuml-preview": ["plantuml-to-drawio", "plantuml-to-svg"],
-    "drawio-preview": ["drawio-to-svg"],
+    "drawio-preview": ["drawio-to-svg", "drawio-to-png"],
     "json-schema-visualizer": ["json-schema-form-preview"]
   };
   return compatibleTools[detected.slug]?.includes(slug) ?? false;
