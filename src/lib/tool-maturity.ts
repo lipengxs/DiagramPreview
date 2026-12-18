@@ -17,6 +17,7 @@ const stableRenderers: ToolConfig["renderer"][] = [
   "openapi",
   "sql",
   "plantuml-to-drawio",
+  "plantuml-to-mermaid",
   "mermaid-to-drawio",
   "drawio-svg",
   "svg-preview",

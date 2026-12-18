@@ -26,6 +26,7 @@ export type ToolSlug =
   | "mermaid-to-pdf"
   | "drawio-to-png"
   | "plantuml-to-svg"
+  | "plantuml-to-mermaid"
   | "mermaid-flowchart-editor"
   | "mermaid-sequence-diagram"
   | "mermaid-class-diagram"
@@ -146,6 +147,7 @@ export type ToolConfig = {
     | "package-json"
     | "regex"
     | "plantuml-to-drawio"
+    | "plantuml-to-mermaid"
     | "mermaid-to-drawio"
     | "drawio-svg"
     | "terraform"
@@ -314,6 +316,19 @@ export const tools: ToolConfig[] = [
     priority: 90,
     implemented: true,
     renderer: "plantuml",
+    sampleKeys: ["sequence", "class", "component"]
+  },
+  {
+    slug: "plantuml-to-mermaid",
+    category: "converter",
+    navGroup: "converters",
+    icon: Workflow,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-18",
+    priority: 91,
+    implemented: true,
+    renderer: "plantuml-to-mermaid",
     sampleKeys: ["sequence", "class", "component"]
   },
   {
@@ -1285,8 +1300,9 @@ const relatedToolMap: Partial<Record<ToolSlug, ToolSlug[]>> = {
   "mermaid-gantt-chart": ["mermaid-to-pdf", "mermaid-to-png", "mermaid-preview"],
   "mermaid-to-drawio": ["mermaid-preview", "mermaid-to-png", "drawio-preview"],
   "mermaid-ai-fixer": ["mermaid-preview", "mermaid-to-drawio", "text-to-mermaid"],
-  "plantuml-to-drawio": ["plantuml-preview", "plantuml-to-svg", "drawio-preview"],
-  "plantuml-to-svg": ["plantuml-preview", "plantuml-to-drawio", "mermaid-to-svg"],
+  "plantuml-to-drawio": ["plantuml-preview", "plantuml-to-mermaid", "drawio-preview"],
+  "plantuml-to-mermaid": ["mermaid-preview", "plantuml-preview", "mermaid-to-drawio"],
+  "plantuml-to-svg": ["plantuml-preview", "plantuml-to-mermaid", "plantuml-to-drawio"],
   "plantuml-preview": ["plantuml-to-svg", "plantuml-to-drawio", "ai-plantuml-generator"],
   "drawio-preview": ["mermaid-to-drawio", "plantuml-to-drawio", "drawio-to-svg"],
   "openapi-to-sequence": ["api-error-flow-diagram", "postman-collection-sequence-diagram", "har-file-sequence-diagram"],

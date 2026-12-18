@@ -306,6 +306,7 @@ export function ToolShell({tool, copy, relatedTools = []}: ToolShellProps) {
     "mermaid-to-drawio",
     "plantuml",
     "plantuml-to-drawio",
+    "plantuml-to-mermaid",
     "drawio",
     "drawio-svg",
     "d2",
@@ -854,6 +855,7 @@ function renderErrorMessage(error: unknown, fallback: string, renderer: ToolRunt
     "api-error-flow": "Use rows like 401 | Missing token | Return login required, or load one of the error-flow samples.",
     "mermaid-to-drawio": "Supported conversion focuses on Mermaid flowchart and sequence structures with explicit nodes, participants, and arrows.",
     "plantuml-to-drawio": "Supported conversion focuses on PlantUML actors, participants, components, classes, databases, and arrows.",
+    "plantuml-to-mermaid": "Supported conversion focuses on PlantUML sequence, class, and component diagrams with standard actors, classes, and arrows.",
     drawio: "Open .drawio or diagrams.net XML. This basic viewer supports flat pages with basic shapes and connectors.",
     "json-schema": "Paste a JSON Schema object with type, properties, required, enum, oneOf, anyOf, or allOf.",
     "json-schema-form": "Paste a JSON Schema object with non-empty properties so a form can be generated."
@@ -865,6 +867,7 @@ function renderErrorMessage(error: unknown, fallback: string, renderer: ToolRunt
     "api-error-flow": "请使用类似 401 | Missing token | Return login required 的行格式，或先加载错误流示例。",
     "mermaid-to-drawio": "当前转换优先支持 Mermaid flowchart 和 sequence 的显式节点、participant 与箭头。",
     "plantuml-to-drawio": "当前转换优先支持 PlantUML actor、participant、component、class、database 和箭头关系。",
+    "plantuml-to-mermaid": "当前转换优先支持 PlantUML 时序图、类图与组件图中的常见 actor、class 与箭头关系。",
     drawio: "请打开 .drawio 或 diagrams.net XML。基础版支持平面页面中的基础形状和连线。",
     "json-schema": "请粘贴包含 type、properties、required、enum、oneOf、anyOf 或 allOf 的 JSON Schema 对象。",
     "json-schema-form": "请粘贴包含非空 properties 的 JSON Schema 对象，才能生成表单。"
@@ -933,6 +936,7 @@ function getRendererCapabilities(renderer: ToolRuntimeConfig["renderer"]) {
     "package-json",
     "regex",
     "plantuml-to-drawio",
+    "plantuml-to-mermaid",
     "mermaid-to-drawio",
     "drawio-svg",
     "terraform",
@@ -1110,6 +1114,18 @@ async function renderSource(
         svg: result.svg,
         notices: conversionNotices(result.diagramType, result.stats, result.warnings, copy.locale || copy.inputLabel),
         artifact: {filename: `${copyFileName("plantuml-diagram")}.drawio`, mime: "application/xml;charset=utf-8", content: result.xml}
+      };
+    }
+    case "plantuml-to-mermaid": {
+      const {convertPlantUmlToMermaid} = await import("@/lib/renderers/plantuml-to-mermaid");
+      const {renderMermaid} = await import("@/lib/renderers/mermaid");
+      const result = convertPlantUmlToMermaid(source);
+      const svg = await renderMermaid(result.mermaid);
+      return {
+        html: svg,
+        svg,
+        notices: result.notices,
+        artifact: {filename: `${copyFileName("plantuml-converted")}.mmd`, mime: "text/plain;charset=utf-8", content: result.mermaid}
       };
     }
     case "mermaid-to-drawio": {

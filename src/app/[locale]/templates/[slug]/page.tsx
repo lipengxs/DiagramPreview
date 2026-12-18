@@ -5,7 +5,7 @@ import {CopySourceButton} from "@/components/templates/CopySourceButton";
 import {TemplateLivePreview} from "@/components/templates/TemplateLivePreview";
 import {TrackedToolLink} from "@/components/tools/TrackedToolLink";
 import {type Locale} from "@/config/locales";
-import {growthContentIndexableLocales} from "@/config/seo-focus";
+import {templateIndexableLocales} from "@/config/seo-focus";
 import {getLocalizedTemplate, getLocalizedTemplates, templateCategories, templates} from "@/config/templates";
 import {getTool} from "@/config/tools";
 import {Link} from "@/i18n/navigation";
@@ -28,16 +28,19 @@ export async function generateMetadata({params}: TemplateDetailPageProps): Promi
     return {};
   }
 
+  const isZh = locale.startsWith("zh");
   const metadata = buildMetadata({
     locale,
     path: `/${locale}/templates/${slug}`,
-    pageLocales: growthContentIndexableLocales,
-    title: `${template.title} - Diagram Template | DiagramPreview`,
-    description: `${template.description} Copy the source or open directly in DiagramPreview to edit and export SVG or PNG.`,
+    pageLocales: templateIndexableLocales,
+    title: isZh ? `${template.title} - 图表模板 | DiagramPreview` : `${template.title} - Diagram Template | DiagramPreview`,
+    description: isZh
+      ? `${template.description} 支持实时预览、一键复制源码或打开在线编辑器导出高清 SVG / PNG。`
+      : `${template.description} Copy the source or open directly in DiagramPreview to edit and export SVG or PNG.`,
     keywords: template.keywords ?? [template.title.toLowerCase(), "diagram template", template.tool]
   });
 
-  if (growthContentIndexableLocales.includes(locale)) {
+  if (templateIndexableLocales.includes(locale)) {
     return metadata;
   }
 

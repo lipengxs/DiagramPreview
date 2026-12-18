@@ -7,6 +7,8 @@ export const seoFocusLocales: Locale[] = ["en", "zh-CN", "es", "de", "fr"];
 
 export const growthContentIndexableLocales: Locale[] = ["en"];
 
+export const templateIndexableLocales: Locale[] = ["en", "zh-CN"];
+
 export const blogIndexableLocales: Locale[] = ["en", "zh-CN"];
 
 export const seoCoreToolSlugs: ToolSlug[] = [
@@ -23,6 +25,7 @@ export const seoCoreToolSlugs: ToolSlug[] = [
   "mermaid-gantt-chart",
   "plantuml-preview",
   "plantuml-to-svg",
+  "plantuml-to-mermaid",
   "text-to-mermaid",
   "mermaid-ai-fixer",
   "ai-diagram-generator",
@@ -75,6 +78,7 @@ export const seoSubmissionToolSlugsByLocale: SeoSubmissionTargets = {
     "plantuml-preview",
     "plantuml-to-drawio",
     "plantuml-to-svg",
+    "plantuml-to-mermaid",
     "drawio-preview",
     "openapi-to-sequence",
     "api-error-flow-diagram",
@@ -98,6 +102,7 @@ export const seoSubmissionToolSlugsByLocale: SeoSubmissionTargets = {
     "drawio-preview",
     "plantuml-preview",
     "plantuml-to-svg",
+    "plantuml-to-mermaid",
     "d2-preview",
     "openapi-to-sequence",
     "json-schema-visualizer"

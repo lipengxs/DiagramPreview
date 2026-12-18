@@ -155,6 +155,7 @@ const toolMenuSections: ToolMenuSection[] = [
       "mermaid-to-pdf",
       "drawio-to-png",
       "plantuml-to-svg",
+      "plantuml-to-mermaid",
       "plantuml-to-drawio",
       "drawio-to-svg"
     ]

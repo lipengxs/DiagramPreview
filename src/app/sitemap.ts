@@ -2,7 +2,7 @@ import type {MetadataRoute} from "next";
 import {sitemapBlogPosts, getBlogPostLocales} from "@/config/blog";
 import {indexableLocales} from "@/config/locales";
 import {toolHubs} from "@/config/navigation";
-import {blogIndexableLocales, growthContentIndexableLocales} from "@/config/seo-focus";
+import {blogIndexableLocales, growthContentIndexableLocales, templateIndexableLocales} from "@/config/seo-focus";
 import {siteConfig} from "@/config/site";
 import {staticPageSlugs} from "@/config/static-pages";
 import {templates} from "@/config/templates";
@@ -40,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       });
     }
 
-    if (growthContentIndexableLocales.includes(locale)) {
+    if (templateIndexableLocales.includes(locale)) {
       urls.push({
         url: `${siteConfig.url}/${locale}/templates`,
         lastModified: latestContentDate,
@@ -56,7 +56,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
           priority: 0.72
         });
       }
+    }
 
+    if (growthContentIndexableLocales.includes(locale)) {
       urls.push({
         url: `${siteConfig.url}/${locale}/workflows`,
         lastModified: latestContentDate,

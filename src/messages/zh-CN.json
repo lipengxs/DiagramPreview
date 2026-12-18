@@ -8235,6 +8235,85 @@
           "code": "stateDiagram-v2\n  [*] --> Idle\n  Idle --> Active : 触发\n  Active --> [*] : 完成"
         }
       ]
+    },
+    "plantuml-to-mermaid": {
+      "name": "PlantUML 转 Mermaid",
+      "shortDescription": "在浏览器本地将 PlantUML 时序图、类图和组件图转换为原生 Mermaid 源码，支持实时预览与 .mmd 下载。",
+      "seoTitle": "PlantUML 转 Mermaid 在线工具 - .puml 一键迁移 Mermaid",
+      "seoDescription": "免费在线将 PlantUML (.puml) 时序图、类图与组件图转换为 Mermaid 代码，浏览器本地解析不上传，实时预览并一键下载 .mmd、SVG 或高清 PNG。",
+      "keywords": [
+        "plantuml 转 mermaid",
+        "puml 转 mermaid",
+        "plantuml to mermaid",
+        "plantuml 迁移 mermaid",
+        "uml 转 mermaid 在线"
+      ],
+      "h1": "PlantUML 转 Mermaid 在线转换器",
+      "intro": "粘贴 PlantUML (@startuml) 时序图、类图或组件图源码，在浏览器本地自动转为标准 Mermaid 语法并实时预览渲染效果，一键下载 .mmd、SVG 或 2x PNG。",
+      "badges": [
+        "浏览器本地转换",
+        "支持时序 / 类 / 组件图",
+        "下载 .mmd / SVG / PNG"
+      ],
+      "inputLabel": "PlantUML 源码",
+      "outputLabel": "转换后的 Mermaid 预览",
+      "placeholder": "@startuml\nactor User\nparticipant API\nUser -> API : 请求\nAPI --> User : 响应\n@enduml",
+      "emptyPreview": "粘贴 PlantUML 代码即可自动转为 Mermaid 并预览。",
+      "samples": {
+        "sequence": {
+          "label": "Login Sequence",
+          "code": "@startuml\nactor User\nparticipant \"Web App\" as Web\nparticipant Auth\nUser -> Web : Submit login\nWeb -> Auth : Verify credentials\nalt Valid\n  Auth --> Web : JWT token\nelse Invalid\n  Auth --> Web : 401 Unauthorized\nend\nnote over Web,Auth: Session expires in 15m\n@enduml"
+        },
+        "class": {
+          "label": "Domain Class",
+          "code": "@startuml\ninterface PaymentGateway {\n  +charge(amount)\n}\nclass StripeGateway {\n  +charge(amount)\n}\nclass Order {\n  +id: UUID\n  +total: Decimal\n}\nPaymentGateway <|.. StripeGateway\nOrder \"1\" *-- \"1..*\" LineItem : contains\n@enduml"
+        },
+        "component": {
+          "label": "Service Components",
+          "code": "@startuml\n[Web App] --> [API Gateway] : HTTPS\n[API Gateway] --> [Order Service] : REST\n[Order Service] ..> [PostgreSQL] : SQL\n@enduml"
+        }
+      },
+      "howToUse": [
+        "粘贴你的 PlantUML（@startuml ... @enduml）时序图、类图或组件图，或一键载入示例。",
+        "在右侧实时核对转换后的 Mermaid 渲染效果，并查看顶部提示栏中跳过的样式指令。",
+        "点击下载文件保存 .mmd 源码，或直接导出 SVG 与 2x 高清 PNG。"
+      ],
+      "useCases": [
+        "将老项目中的 .puml 文档迁移到 GitHub、GitLab、飞书、Notion 原生支持的 Mermaid",
+        "摆脱本地与 CI 环境中的 Java / Graphviz 渲染依赖",
+        "把历史 UML 时序图与类图转为纯文本 Mermaid，方便 AI 辅助改图",
+        "转换后无缝衔接 Mermaid 转 draw.io 或导出高清 PNG 配图"
+      ],
+      "faq": [
+        {
+          "question": "支持哪些 PlantUML 图表转换为 Mermaid？",
+          "answer": "支持 PlantUML 时序图（actor、participant、实线/虚线箭头、alt/else/loop 与 note）、UML 类图（类、接口、继承、组合与基数）以及组件连线图。"
+        },
+        {
+          "question": "转换过程会上传我的 PlantUML 代码吗？",
+          "answer": "不会。语法解析、Mermaid 生成与实时渲染 100% 在你的浏览器本地运行，源码不离开本机。"
+        },
+        {
+          "question": "PlantUML 里的 skinparam 或主题指令怎么处理？",
+          "answer": "PlantUML 专属的 skinparam、!theme 等样式指令会被自动跳过并在提示栏列出，确保生成的 Mermaid 源码在 GitHub Markdown 中直接可用。"
+        }
+      ],
+      "seoBody": [
+        "将 PlantUML 迁移到 Mermaid 是研发团队升级技术文档的常见刚需——GitHub、GitLab、Notion 与 Obsidian 均原生渲染 Mermaid，无需再维护外部 PlantUML 渲染服务或 Java 环境。",
+        "本 PlantUML 转 Mermaid 在线转换器完全在浏览器本地解析 @startuml 源码，实时用 Mermaid 引擎验证并渲染结果，同时支持一键下载 .mmd 文件、矢量 SVG 与 2x PNG。",
+        "转换完成后，你可以继续在 Mermaid 预览中微调语法，或通过 Mermaid 转 draw.io 交付给团队可视化编辑。"
+      ],
+      "deepDives": [
+        {
+          "title": "PlantUML 与 Mermaid 常见语法映射速查",
+          "body": "了解核心语法的对应关系，可在迁移完成后快速复核复杂业务图表。",
+          "bullets": [
+            "时序图箭头：A -> B : msg 自动转为 A->>B: msg；虚线 A --> B 转为 A-->>B。",
+            "类图关系：<|--、<|..、*--、o-- 直接保留为标准 Mermaid classDiagram 关系。",
+            "组件图 [服务A] --> [服务B] 自动转为结构清晰的 Mermaid flowchart LR。"
+          ]
+        }
+      ]
     }
   },
   "hubs": {

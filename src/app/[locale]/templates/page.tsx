@@ -1,7 +1,7 @@
 import {getDesignSpecMessages} from "@/config/design-spec-messages";
 import type {Metadata} from "next";
 import {getTranslations, setRequestLocale} from "next-intl/server";
-import {growthContentIndexableLocales} from "@/config/seo-focus";
+import {templateIndexableLocales} from "@/config/seo-focus";
 import {templateCategories, getLocalizedTemplates} from "@/config/templates";
 import {TrackedToolLink} from "@/components/tools/TrackedToolLink";
 import {type Locale} from "@/config/locales";
@@ -17,16 +17,21 @@ type TemplatesPageProps = {
 
 export async function generateMetadata({params}: TemplatesPageProps): Promise<Metadata> {
   const {locale} = await params;
+  const isZh = locale.startsWith("zh");
   const metadata = buildMetadata({
     locale,
     path: `/${locale}/templates`,
-    pageLocales: growthContentIndexableLocales,
-    title: "Diagram Templates and Examples - DiagramPreview",
-    description: "Paste-ready Mermaid, draw.io, API, schema, and DevOps diagram templates that open directly in DiagramPreview tools.",
-    keywords: ["diagram templates", "mermaid templates", "drawio examples", "api sequence diagram examples"]
+    pageLocales: templateIndexableLocales,
+    title: isZh ? "图表模板库与开发者示例 - Mermaid / PlantUML / Draw.io | DiagramPreview" : "Diagram Templates and Examples - DiagramPreview",
+    description: isZh
+      ? "40 个可直接复制与在线预览的 Mermaid、PlantUML、draw.io、API、数据库 ER 与 DevOps 图表模板，一键打开编辑并导出 SVG/PNG。"
+      : "Paste-ready Mermaid, draw.io, API, schema, and DevOps diagram templates that open directly in DiagramPreview tools.",
+    keywords: isZh
+      ? ["图表模板", "mermaid 模板", "时序图模板", "架构图模板", "数据库 er 图模板"]
+      : ["diagram templates", "mermaid templates", "drawio examples", "api sequence diagram examples"]
   });
 
-  if (growthContentIndexableLocales.includes(locale)) {
+  if (templateIndexableLocales.includes(locale)) {
     return metadata;
   }
 

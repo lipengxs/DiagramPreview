@@ -160,7 +160,7 @@ export const blogPosts: BlogPostConfig[] = [
     slug: "mermaid-vs-plantuml-technical-docs",
     image: "/blog/mermaid-vs-plantuml-technical-docs.png",
     date: "2026-06-12",
-    tools: ["mermaid-preview", "plantuml-preview", "plantuml-to-svg", "mermaid-class-diagram", "mermaid-sequence-diagram"]
+    tools: ["mermaid-preview", "plantuml-preview", "plantuml-to-mermaid", "plantuml-to-svg", "mermaid-class-diagram"]
   },
   {
     slug: "plantuml-to-drawio-editable-diagram",

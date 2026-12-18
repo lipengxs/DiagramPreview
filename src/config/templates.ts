@@ -1,6 +1,7 @@
 import type {ToolSlug} from "./tools";
 import {designSpecSources} from "./design-spec-template";
 import {designSpecMessages} from "./design-spec-messages";
+import {zhTemplateCopy} from "./templates-zh";
 
 export type TemplateCategory = "documentation" | "mermaid" | "drawio" | "api" | "schema" | "devops";
 
@@ -411,11 +412,22 @@ export function getTemplate(slug: string) {
 }
 
 export function getLocalizedTemplates(locale: string) {
-  return templates.map((template) => ({...template, ...template.translations?.[locale]}));
+  return templates.map((template) => localizeTemplate(template, locale));
 }
 
 export function getLocalizedTemplate(slug: string, locale: string) {
   const template = getTemplate(slug);
   if (!template) return undefined;
-  return {...template, ...template.translations?.[locale]};
+  return localizeTemplate(template, locale);
+}
+
+function localizeTemplate(template: TemplateConfig, locale: string): TemplateConfig {
+  const translated = template.translations?.[locale];
+  if (translated) {
+    return {...template, ...translated};
+  }
+  if (locale.startsWith("zh") && zhTemplateCopy[template.slug]) {
+    return {...template, ...zhTemplateCopy[template.slug]};
+  }
+  return template;
 }

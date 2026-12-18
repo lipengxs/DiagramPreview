@@ -8303,6 +8303,85 @@
           "code": "stateDiagram-v2\n  [*] --> Idle\n  Idle --> Active : trigger\n  Active --> [*] : finish"
         }
       ]
+    },
+    "plantuml-to-mermaid": {
+      "name": "PlantUML to Mermaid",
+      "shortDescription": "Convert PlantUML sequence, class, and component diagrams into clean Mermaid syntax with live preview and .mmd download.",
+      "seoTitle": "PlantUML to Mermaid Converter Online - Migrate .puml to Mermaid",
+      "seoDescription": "Convert PlantUML (.puml) sequence, class, and component diagrams to Mermaid syntax online for free. Preview the rendered Mermaid diagram and download .mmd, SVG, or PNG.",
+      "keywords": [
+        "plantuml to mermaid",
+        "convert plantuml to mermaid",
+        "puml to mermaid converter",
+        "migrate plantuml to mermaid",
+        "plantuml mermaid converter online"
+      ],
+      "h1": "PlantUML to Mermaid Converter",
+      "intro": "Paste PlantUML (@startuml) sequence, class, or component source to convert it into native Mermaid syntax locally in your browser. Preview the rendered Mermaid output and download .mmd, SVG, or 2x PNG.",
+      "badges": [
+        "Local browser conversion",
+        "Sequence / Class / Flow",
+        "Download .mmd / SVG / PNG"
+      ],
+      "inputLabel": "PlantUML source",
+      "outputLabel": "Converted Mermaid preview",
+      "placeholder": "@startuml\nactor User\nparticipant API\nUser -> API : Request\nAPI --> User : Response\n@enduml",
+      "emptyPreview": "Paste PlantUML code to convert and preview as Mermaid.",
+      "samples": {
+        "sequence": {
+          "label": "Login Sequence",
+          "code": "@startuml\nactor User\nparticipant \"Web App\" as Web\nparticipant Auth\nUser -> Web : Submit login\nWeb -> Auth : Verify credentials\nalt Valid\n  Auth --> Web : JWT token\nelse Invalid\n  Auth --> Web : 401 Unauthorized\nend\nnote over Web,Auth: Session expires in 15m\n@enduml"
+        },
+        "class": {
+          "label": "Domain Class",
+          "code": "@startuml\ninterface PaymentGateway {\n  +charge(amount)\n}\nclass StripeGateway {\n  +charge(amount)\n}\nclass Order {\n  +id: UUID\n  +total: Decimal\n}\nPaymentGateway <|.. StripeGateway\nOrder \"1\" *-- \"1..*\" LineItem : contains\n@enduml"
+        },
+        "component": {
+          "label": "Service Components",
+          "code": "@startuml\n[Web App] --> [API Gateway] : HTTPS\n[API Gateway] --> [Order Service] : REST\n[Order Service] ..> [PostgreSQL] : SQL\n@enduml"
+        }
+      },
+      "howToUse": [
+        "Paste your PlantUML (@startuml ... @enduml) sequence, class, or component diagram, or load a starter sample.",
+        "Inspect the live converted Mermaid diagram on the right and check any skipped styling directives in the notices banner.",
+        "Click Download file to save the converted .mmd Mermaid source, or export SVG and 2x PNG directly."
+      ],
+      "useCases": [
+        "Migrating legacy PlantUML documentation to GitHub, GitLab, and Notion native Mermaid blocks",
+        "Removing Java and Graphviz CI dependencies by moving UML diagrams to Mermaid.js",
+        "Converting PlantUML sequence and class models for AI-assisted editing in Markdown",
+        "Exporting migrated diagrams to SVG, 2x PNG, or editable draw.io files"
+      ],
+      "faq": [
+        {
+          "question": "Which PlantUML diagram types can be converted to Mermaid?",
+          "answer": "This converter supports PlantUML sequence diagrams (actors, participants, arrows, alt/else/loop blocks, notes), UML class diagrams (classes, interfaces, inheritance, composition, cardinality), and component arrow flows."
+        },
+        {
+          "question": "Does PlantUML to Mermaid send my diagram to a remote server?",
+          "answer": "No. Parsing PlantUML, generating Mermaid syntax, and rendering the preview all happen 100% locally in your browser."
+        },
+        {
+          "question": "What happens to PlantUML skinparam or theme directives?",
+          "answer": "PlantUML-specific styling directives such as skinparam and !theme are skipped automatically and listed in the conversion notice so your Mermaid code stays clean and valid for GitHub Markdown."
+        }
+      ],
+      "seoBody": [
+        "Migrating from PlantUML to Mermaid is one of the highest-leverage documentation upgrades for engineering teams moving onto GitHub, GitLab, Obsidian, or Notion, where Mermaid renders natively without external image servers.",
+        "This free online PlantUML to Mermaid converter parses @startuml sequence, class, and component diagrams directly in your browser, renders the converted Mermaid diagram live to confirm valid syntax, and lets you download the .mmd source file in one click.",
+        "After downloading your Mermaid code, you can fine-tune layout in Mermaid Preview, export slides via Mermaid to PNG, or hand off editable diagrams with Mermaid to draw.io."
+      ],
+      "deepDives": [
+        {
+          "title": "PlantUML to Mermaid syntax mapping reference",
+          "body": "Knowing how core PlantUML constructs map to Mermaid helps you verify migrated diagrams quickly before committing them to README files.",
+          "bullets": [
+            "Sequence arrows: A -> B : msg becomes A->>B: msg; dashed A --> B becomes A-->>B.",
+            "Class relationships: <|--, <|.., *--, o-- map directly into Mermaid classDiagram syntax.",
+            "Component brackets [Service A] --> [Service B] convert into a clean Mermaid flowchart LR."
+          ]
+        }
+      ]
     }
   },
   "hubs": {

@@ -22,7 +22,7 @@ export function acceptsDetectedInput(slug: ToolSlug, detected: InputDetection): 
       "mermaid-er-diagram",
       "mermaid-gantt-chart"
     ],
-    "plantuml-preview": ["plantuml-to-drawio", "plantuml-to-svg"],
+    "plantuml-preview": ["plantuml-to-drawio", "plantuml-to-svg", "plantuml-to-mermaid"],
     "drawio-preview": ["drawio-to-svg", "drawio-to-png"],
     "json-schema-visualizer": ["json-schema-form-preview"]
   };

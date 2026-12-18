@@ -18,6 +18,7 @@ const submissionTargets = {
     "plantuml-preview",
     "plantuml-to-drawio",
     "plantuml-to-svg",
+    "plantuml-to-mermaid",
     "drawio-preview",
     "openapi-to-sequence",
     "api-error-flow-diagram",
@@ -41,6 +42,7 @@ const submissionTargets = {
     "drawio-preview",
     "plantuml-preview",
     "plantuml-to-svg",
+    "plantuml-to-mermaid",
     "d2-preview",
     "openapi-to-sequence",
     "json-schema-visualizer"
