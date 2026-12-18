@@ -345,7 +345,8 @@
         "PlantUML Preview 帮助团队直接在浏览器中复核 UML 风格图表，适合时序流程、类图、活动图和用例图。",
         "本站通过同源接口调用固定的公共 PlantUML 渲染服务。JSON 请求上限为 64 KiB，SVG 返回上限为 2 MiB。超时和语法错误会显示重试入口，失败时不能下载图片。",
         "因为输入是纯文本，图表可以自然进入代码评审、Wiki、Issue 和 SVG 资产流程。",
-        "预览和图片导出只保留静态 SVG，超链接、嵌入图片和外部资源会被移除。下载 .puml 可保留原始源码及其依赖声明；SVG/PNG 则对应预览中的清理后图像。"
+        "预览和图片导出只保留静态 SVG，超链接、嵌入图片和外部资源会被移除。下载 .puml 可保留原始源码及其依赖声明；SVG/PNG 则对应预览中的清理后图像。",
+        "如果你正在寻找免安装 Java 与 Graphviz 的 PlantUML 在线编辑器或轻量 PlantUML 渲染器，本页面支持实时 puml 在线预览，并可直接下载矢量 SVG、2x 高清 PNG 与原始 .puml 源码；需要迁移到 GitHub 原生文档时还可一键衔接 PlantUML 转 Mermaid。"
       ],
       "deepDives": [
         {
@@ -704,7 +705,8 @@
         "Draw.io Viewer 在浏览器内打开 .drawio 和 diagrams.net XML，支持 mxfile、diagram、mxGraphModel，以及未压缩 XML 和 raw-deflate 压缩页面。",
         "基础查看器保留节点坐标，支持基础形状、颜色、箭头、虚线和连线控制点。富文本会转为纯文本，字体、标签、箭头和路由可能与 diagrams.net 不同；不支持的结构按页提示。",
         "文件最多 2 MiB、20 页，每页最多 500 个 cell，全文件最多 5000 个 cell。解压 XML 每页最多 2 MiB，总计最多 8 MiB。PNG 过大时请下载 SVG。",
-        "文件内容不会上传，外部资源不会加载。SVG/PNG 导出当前页预览；.drawio 下载保留当前页的模型 XML。请另行保留原始多页文件供后续编辑。"
+        "文件内容不会上传，外部资源不会加载。SVG/PNG 导出当前页预览；.drawio 下载保留当前页的模型 XML。请另行保留原始多页文件供后续编辑。",
+        "当你临时需要一个无需安装客户端的 diagrams.net 网页版替代方案来进行 drawio 在线预览或 drawio 文件在线打开时，本工具支持 100% 浏览器本地读取压缩与多页 .drawio 文件，文件不上传服务器并可一键导出当前页高清 PNG 与 SVG。"
       ],
       "deepDives": [
         {
@@ -11265,6 +11267,47 @@
             "paragraphs": [
               "发布前依次检查：HTML sandbox、CSS gradient、box shadow、color palette、JSON diff、Base64 图片体积、cURL 解析、URL 参数编码。每一步都保留一个最小可复现输入。",
               "这篇文章适合作为脚本和视觉源码预览类工具的中心页，向 HTML Preview Sandbox、CSS Gradient Preview、JSON Diff Viewer、Base64 Image Preview、cURL Command Parser 和 URL Query Parser 分发流量。"
+            ]
+          }
+        ]
+      },
+      "d2-diagram-online-guide": {
+        "title": "D2 语言绘图入门指南：架构图语法速查与在线预览导出",
+        "seoTitle": "D2 绘图在线教程 - D2 语言架构图语法速查与导出指南",
+        "description": "快速掌握 D2 文本绘图语法，免安装 CLI 在浏览器在线预览服务拓扑与架构图，一键导出高清 SVG 与 2x PNG 图片。",
+        "excerpt": "用最简纯文本语法画出清晰的系统架构图：整理 D2 绘图高频语法、在线预览支持边界，以及一键导出高清 SVG/PNG 的实战流程。",
+        "readingTime": "5 分钟阅读",
+        "keywords": [
+          "d2 绘图",
+          "d2画图",
+          "d2 语言教程",
+          "d2 在线预览",
+          "文本架构图 d2"
+        ],
+        "sections": [
+          {
+            "heading": "为什么越来越多后端和架构师选择 D2 绘图",
+            "paragraphs": [
+              "D2 是一门专为软件架构图设计的声明式文本绘图语言。相比 Graphviz DOT，D2 的节点命名与箭头关系更符合直觉，写入 Git 仓库后 Diff 极其清爽。",
+              "在方案评审或写技术文档前，直接打开在线 D2 预览工具就能实时核对节点文案和调用链路，无需在本地先安装 Go 或 D2 CLI 工具链。"
+            ]
+          },
+          {
+            "heading": "5 分钟上手的 D2 核心语法速查",
+            "paragraphs": [
+              "使用冒号为节点定义清晰的中文或英文显示名，使用 -> 串联有向调用关系并标注协议名称，即可快速生成专业级服务拓扑图。"
+            ],
+            "code": {
+              "language": "d2",
+              "caption": "典型微服务调用链 D2 示例（可直接复制进 D2 预览工具）",
+              "content": "web: Web 前端\napi: 订单网关\ndb: PostgreSQL 数据库\nqueue: 消息队列\nworker: 异步计费 Worker\n\nweb -> api: HTTPS\napi -> db: SQL 查询\napi -> queue: 投递事件\nqueue -> worker: 异步消费"
+            }
+          },
+          {
+            "heading": "浏览器在线预览支持边界与工具衔接",
+            "paragraphs": [
+              "DiagramPreview 的 D2 在线预览专注基础平面节点、标签与 -> 连续关系（最高支持 100 节点 / 200 连线），支持一键导出矢量 SVG 与 2x/3x 高清 PNG。如需嵌套容器、自定义样式或官方高级布局，建议在本地搭配官方 D2 CLI 使用。",
+              "如果你还需要绘制时序图、数据库 ER 图或导出给同事拖拽编辑的文件，可直接在站内衔接 Mermaid 预览、PlantUML 在线编辑器或 Mermaid 转 draw.io。"
             ]
           }
         ]

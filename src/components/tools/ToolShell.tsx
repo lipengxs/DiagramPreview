@@ -521,6 +521,23 @@ export function ToolShell({tool, copy, relatedTools = []}: ToolShellProps) {
               setRenderAttempt((attempt) => attempt + 1);
             } : undefined}
             retryLabel={uiCopy.locale.startsWith("zh") ? "重试渲染" : "Retry rendering"}
+            errorAction={
+              (tool.renderer === "mermaid" || tool.renderer === "mermaid-to-drawio") && renderState.error && source.trim() ? (
+                <Link
+                  href={boundedSourceUrl("/mermaid-ai-fixer", source).href}
+                  onClick={() =>
+                    trackEvent("tool_entry_click", {
+                      tool_slug: tool.slug,
+                      target_tool_slug: "mermaid-ai-fixer",
+                      entry_surface: "render_error_fix"
+                    })
+                  }
+                  className="inline-flex items-center rounded-md border border-red-300 bg-white px-3 py-2 font-semibold text-red-700 hover:bg-red-100"
+                >
+                  {uiCopy.locale.startsWith("zh") ? "用 AI 修复此语法 →" : "Fix syntax with AI →"}
+                </Link>
+              ) : undefined
+            }
             html={renderState.html}
             imageUrl={renderState.imageUrl}
             onImageLoad={() => {

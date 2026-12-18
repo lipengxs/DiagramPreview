@@ -718,7 +718,8 @@
         "The basic viewer preserves node coordinates and supports common shapes, basic colors, arrows, dashed connectors and control points. Rich text becomes plain text; fonts, labels, arrowheads and connector routing may differ from diagrams.net. Unsupported structures are reported per page.",
         "The file limit is 2 MiB and 20 pages, with at most 500 cells per page and 5000 cells overall. Decoded XML is limited to 2 MiB per page and 8 MiB total. Large PNGs may require SVG instead.",
         "File content is not uploaded and external resources are not loaded. SVG/PNG export the selected preview; .drawio download preserves the selected page’s model XML. Keep the original multi-page document for future editing.",
-        "When you need to open drawio file online or inspect diagrams in a fast diagrams.net viewer without launching the full desktop app, load compressed or multi-page .drawio XML locally and export the active page."
+        "When you need to open drawio file online or inspect diagrams in a fast diagrams.net viewer without launching the full desktop app, load compressed or multi-page .drawio XML locally and export the active page.",
+        "Built as a lightweight drawio file viewer for teams who need to open drawio file attachments or perform a fast draw.io file open check in the browser, it decompresses multi-page diagrams.net XML locally and exports crisp 2x PNG or SVG without uploading your diagram."
       ],
       "deepDives": [
         {
@@ -11397,6 +11398,47 @@
             "paragraphs": [
               "Preview HTML structure first, inspect CSS gradient output, diff JSON payload changes, then check embedded Base64 images.",
               "If the snippet came from AI, put both the source and the preview screenshot in the PR or documentation draft so teammates can review and reproduce the result."
+            ]
+          }
+        ]
+      },
+      "d2-diagram-online-guide": {
+        "title": "D2 Diagram Online Guide: Syntax Cheatsheet and Fast Architecture Preview",
+        "seoTitle": "D2 Diagram Online Guide - Syntax Cheatsheet & Architecture Preview",
+        "description": "Learn D2 diagramming syntax for service architecture maps, flat node labels, and directed arrows, then preview and export SVG or 2x PNG online.",
+        "excerpt": "Write clean D2 architecture diagrams in plain text, understand what basic browser preview supports, and export crisp SVG or 2x PNG without installing CLI tools.",
+        "readingTime": "5 min read",
+        "keywords": [
+          "d2 diagram online",
+          "d2 lang guide",
+          "d2 architecture diagram",
+          "d2 preview online",
+          "text to diagram d2"
+        ],
+        "sections": [
+          {
+            "heading": "Why developers choose D2 for architecture diagrams",
+            "paragraphs": [
+              "D2 is a modern declarative diagramming language built specifically for software architecture maps. Compared to raw DOT syntax, D2 keeps node labels and directed relationships readable in plain text and clean in Git pull requests.",
+              "When you only need a fast architecture review before committing code, opening a browser-based D2 preview lets you validate node labels and arrow chains immediately without installing the D2 CLI locally."
+            ]
+          },
+          {
+            "heading": "Core D2 syntax you can preview immediately",
+            "paragraphs": [
+              "Define readable labels with colons and chain directed relationships with -> arrows. Keep labels concise so exported SVG and 2x PNG images stay sharp in technical docs and slide decks."
+            ],
+            "code": {
+              "language": "d2",
+              "caption": "Basic flat service topology in D2",
+              "content": "web: Web App\napi: Order API\ndb: PostgreSQL\nqueue: Event Queue\nworker: Billing Worker\n\nweb -> api: HTTPS\napi -> db: SQL\napi -> queue: publish\nqueue -> worker: consume"
+            }
+          },
+          {
+            "heading": "Know the browser preview boundaries",
+            "paragraphs": [
+              "DiagramPreview supports flat D2 nodes, readable labels, and directed -> chains up to 100 nodes and 200 edges. Advanced D2 containers, custom styles, and sequence shapes require the official D2 CLI renderer.",
+              "If you need rich flowcharts, sequence diagrams, or editable draw.io handoffs, pair D2 Preview with Mermaid Preview or Mermaid to draw.io."
             ]
           }
         ]

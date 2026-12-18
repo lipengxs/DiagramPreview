@@ -16,6 +16,7 @@ type PreviewPaneProps = {
   onImageError?: () => void;
   onRetry?: () => void;
   retryLabel?: string;
+  errorAction?: ReactNode;
   tree?: TreeNode;
   fallback?: {
     title: string;
@@ -37,6 +38,7 @@ export function PreviewPane({
   onImageError,
   onRetry,
   retryLabel = "Retry rendering",
+  errorAction,
   tree,
   fallback,
   normalizePreviewHeadings,
@@ -71,7 +73,12 @@ export function PreviewPane({
       <AlertCircle className="mt-0.5 h-5 w-5 flex-none" />
       <div>
         <p>{error}</p>
-        {onRetry ? <button type="button" onClick={onRetry} className="mt-3 rounded-md border border-red-300 bg-white px-3 py-2 font-semibold hover:bg-red-100">{retryLabel}</button> : null}
+        {onRetry || errorAction ? (
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {onRetry ? <button type="button" onClick={onRetry} className="rounded-md border border-red-300 bg-white px-3 py-2 font-semibold hover:bg-red-100">{retryLabel}</button> : null}
+            {errorAction}
+          </div>
+        ) : null}
       </div>
     </div>
   ) : fallback ? (

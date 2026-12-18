@@ -204,9 +204,12 @@ function DiagramShortcutStrip({locale}: {locale: Locale}) {
     {href: "/mermaid-to-svg", label: zh ? "Mermaid 转 SVG" : "Mermaid to SVG"},
     {href: "/mermaid-to-pdf", label: zh ? "Mermaid 转 PDF" : "Mermaid to PDF"},
     {href: "/drawio-to-png", label: zh ? "Draw.io 转 PNG" : "Draw.io to PNG"},
+    {href: "/plantuml-to-mermaid", label: zh ? "PlantUML 转 Mermaid" : "PlantUML to Mermaid"},
     {href: "/plantuml-to-svg", label: zh ? "PlantUML 转 SVG" : "PlantUML to SVG"}
   ];
   const diagramTypes = [
+    {href: "/plantuml-preview", label: zh ? "PlantUML 在线编辑器" : "PlantUML Online Editor"},
+    {href: "/drawio-preview", label: zh ? "Draw.io 文件在线打开" : "Draw.io File Viewer"},
     {href: "/mermaid-flowchart-editor", label: zh ? "Mermaid 流程图" : "Mermaid Flowchart"},
     {href: "/mermaid-sequence-diagram", label: zh ? "Mermaid 时序图" : "Mermaid Sequence"},
     {href: "/mermaid-er-diagram", label: zh ? "Mermaid ER 图" : "Mermaid ER Diagram"},

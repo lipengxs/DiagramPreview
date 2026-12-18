@@ -2,6 +2,7 @@ import {locales, type Locale} from "./locales";
 import {blogIndexableLocales} from "./seo-focus";
 
 export type BlogSlug =
+  | "d2-diagram-online-guide"
   | "figma-specs-guide"
   | "figma-code-layers-guide"
   | "design-spec-markdown-template"
@@ -84,6 +85,15 @@ export type BlogSection = {
 };
 
 export const blogPosts: BlogPostConfig[] = [
+  {
+    slug: "d2-diagram-online-guide",
+    image: "/blog/mermaid-vs-plantuml-technical-docs.png",
+    date: "2026-12-18",
+    updatedAt: "2026-12-18",
+    tools: ["d2-preview", "mermaid-preview", "mermaid-to-drawio", "plantuml-preview"],
+    tier: "supporting",
+    relatedPosts: ["mermaid-vs-plantuml-technical-docs", "mermaid-preview-guide", "plantuml-online-preview-workflow"]
+  },
   {
     slug: "figma-specs-guide",
     pageLocales: locales,
@@ -462,6 +472,7 @@ export const blogTopics: {slug: BlogTopic; title: string; description: string}[]
 ];
 
 export const blogPostTopics = {
+  "d2-diagram-online-guide": "diagram-authoring",
   "figma-specs-guide": "publishing-preview",
   "figma-code-layers-guide": "publishing-preview",
   "design-spec-markdown-template": "publishing-preview",
