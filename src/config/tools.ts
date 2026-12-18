@@ -25,12 +25,18 @@ export type ToolSlug =
   | "mermaid-to-svg"
   | "mermaid-to-pdf"
   | "drawio-to-png"
+  | "drawio-to-mermaid"
+  | "drawio-xml-decoder"
   | "plantuml-to-svg"
+  | "plantuml-to-png"
   | "plantuml-to-mermaid"
+  | "sql-to-mermaid-er"
   | "mermaid-flowchart-editor"
   | "mermaid-sequence-diagram"
   | "mermaid-class-diagram"
   | "mermaid-state-diagram"
+  | "mermaid-mindmap-editor"
+  | "mermaid-gitgraph-editor"
   | "mermaid-er-diagram"
   | "mermaid-gantt-chart"
   | "design-spec-generator"
@@ -149,6 +155,9 @@ export type ToolConfig = {
     | "plantuml-to-drawio"
     | "plantuml-to-mermaid"
     | "mermaid-to-drawio"
+    | "drawio-to-mermaid"
+    | "drawio-xml-decoder"
+    | "sql-to-mermaid-er"
     | "drawio-svg"
     | "terraform"
     | "github-actions"
@@ -252,6 +261,84 @@ export const tools: ToolConfig[] = [
     implemented: true,
     renderer: "drawio",
     sampleKeys: ["architecture", "compressed", "multipage"]
+  },
+  {
+    slug: "drawio-to-mermaid",
+    category: "converter",
+    navGroup: "converters",
+    icon: Workflow,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-18",
+    priority: 92,
+    implemented: true,
+    renderer: "drawio-to-mermaid",
+    sampleKeys: ["architecture", "compressed", "multipage"]
+  },
+  {
+    slug: "drawio-xml-decoder",
+    category: "converter",
+    navGroup: "converters",
+    icon: FileCode2,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-18",
+    priority: 87,
+    implemented: true,
+    renderer: "drawio-xml-decoder",
+    sampleKeys: ["compressed", "architecture", "multipage"]
+  },
+  {
+    slug: "plantuml-to-png",
+    category: "converter",
+    navGroup: "converters",
+    icon: Image,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-18",
+    priority: 91,
+    implemented: true,
+    renderer: "plantuml",
+    sampleKeys: ["sequence", "class", "component"]
+  },
+  {
+    slug: "sql-to-mermaid-er",
+    category: "converter",
+    navGroup: "converters",
+    icon: Database,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-18",
+    priority: 90,
+    implemented: true,
+    renderer: "sql-to-mermaid-er",
+    sampleKeys: ["commerce", "saas", "billing"]
+  },
+  {
+    slug: "mermaid-mindmap-editor",
+    category: "preview",
+    navGroup: "preview-tools",
+    icon: Network,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-18",
+    priority: 87,
+    implemented: true,
+    renderer: "mermaid",
+    sampleKeys: ["product", "architecture", "study"]
+  },
+  {
+    slug: "mermaid-gitgraph-editor",
+    category: "preview",
+    navGroup: "preview-tools",
+    icon: GitBranch,
+    popular: true,
+    recentlyAdded: true,
+    updatedAt: "2026-12-18",
+    priority: 86,
+    implemented: true,
+    renderer: "mermaid",
+    sampleKeys: ["gitflow", "release", "hotfix"]
   },
   {
     slug: "mermaid-flowchart-editor",
@@ -1291,7 +1378,13 @@ const relatedToolMap: Partial<Record<ToolSlug, ToolSlug[]>> = {
   "mermaid-to-png": ["mermaid-to-svg", "mermaid-to-pdf", "mermaid-to-drawio"],
   "mermaid-to-svg": ["mermaid-to-png", "mermaid-to-pdf", "mermaid-to-drawio"],
   "mermaid-to-pdf": ["mermaid-to-png", "mermaid-to-svg", "mermaid-preview"],
-  "drawio-to-png": ["drawio-preview", "drawio-to-svg", "mermaid-to-drawio"],
+  "drawio-to-png": ["drawio-preview", "drawio-to-mermaid", "drawio-xml-decoder"],
+  "drawio-to-mermaid": ["mermaid-to-drawio", "drawio-preview", "drawio-xml-decoder"],
+  "drawio-xml-decoder": ["drawio-preview", "drawio-to-mermaid", "drawio-to-png"],
+  "plantuml-to-png": ["plantuml-to-svg", "plantuml-preview", "plantuml-to-mermaid"],
+  "sql-to-mermaid-er": ["sql-to-er-diagram", "mermaid-er-diagram", "dbml-to-er-diagram"],
+  "mermaid-mindmap-editor": ["mermaid-preview", "mind-map-preview", "mermaid-to-png"],
+  "mermaid-gitgraph-editor": ["mermaid-preview", "mermaid-flowchart-editor", "mermaid-to-svg"],
   "mermaid-flowchart-editor": ["mermaid-to-png", "mermaid-to-drawio", "mermaid-sequence-diagram"],
   "mermaid-sequence-diagram": ["mermaid-to-png", "openapi-to-sequence", "plantuml-preview"],
   "mermaid-class-diagram": ["mermaid-er-diagram", "mermaid-to-svg", "plantuml-preview"],

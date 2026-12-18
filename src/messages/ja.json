@@ -7995,6 +7995,482 @@
           ]
         }
       ]
+    },
+    "drawio-to-mermaid": {
+      "name": "Draw.io to Mermaid",
+      "shortDescription": "Convert .drawio and diagrams.net XML diagrams into clean Mermaid flowchart code locally in your browser.",
+      "seoTitle": "Draw.io to Mermaid Converter Online - Export .drawio XML to Mermaid",
+      "seoDescription": "Convert .drawio and diagrams.net XML files into Mermaid flowchart code online with zero server upload. Supports compressed XML, live Mermaid preview, and .mmd download.",
+      "keywords": [
+        "drawio to mermaid",
+        "convert draw.io to mermaid",
+        "diagrams.net to mermaid",
+        "drawio xml to mermaid online",
+        "reverse mermaid from drawio"
+      ],
+      "h1": "Draw.io to Mermaid Converter",
+      "intro": "Paste compressed or uncompressed .drawio XML to extract nodes, shapes, and connectors into clean Mermaid flowchart syntax locally in your browser. Preview the live Mermaid diagram and download .mmd, SVG, or 2x PNG.",
+      "badges": [
+        "100% local conversion",
+        "Compressed XML support",
+        "Download .mmd / SVG / PNG"
+      ],
+      "inputLabel": "draw.io XML source",
+      "outputLabel": "Converted Mermaid preview",
+      "placeholder": "Paste <mxfile> or <mxGraphModel> XML to convert to Mermaid flowchart...",
+      "emptyPreview": "Paste .drawio XML to convert and preview as Mermaid.",
+      "samples": {
+        "architecture": {
+          "label": "Minimal XML",
+          "code": "<mxfile><diagram id=\"quick-start\" name=\"Quick start\"><mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"start\" value=\"Start\" style=\"rounded=1;fillColor=#dbeafe;strokeColor=#2563eb;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"40\" y=\"60\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"check\" value=\"Ready?\" style=\"rhombus;fillColor=#fef3c7;strokeColor=#d97706;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"240\" y=\"50\" width=\"120\" height=\"80\" as=\"geometry\"/></mxCell><mxCell id=\"done\" value=\"Done\" style=\"ellipse;fillColor=#dcfce7;strokeColor=#16a34a;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"440\" y=\"60\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" edge=\"1\" parent=\"1\" source=\"start\" target=\"check\" style=\"endArrow=block;\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"Yes\" edge=\"1\" parent=\"1\" source=\"check\" target=\"done\" style=\"endArrow=block;dashed=1;\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel></diagram></mxfile>"
+        },
+        "compressed": {
+          "label": "Compressed",
+          "code": "<mxfile><diagram id=\"compressed\" name=\"Quick start\">xZQ9b4MwEIZ/jXfACWnHhjSZurRTR4MPjGIwOpt8/Pu62EpITaqoTdUB6T7h3kfHEZo1hw2yTrwoDpLQZ0IzVMo4qzlkICVJopoTuiJJEtmHJOsr2XjIRh1DaM0tDdowNK5px2QPLvp2jmpzlD6Kqm85fDbGhC7LWspMSYVDkvIcWGkLl9qg2sIok8xTCrnN+M8AGjhcHXcI+Vk3oBoweLQlvmHm1ERH56be3dfcCN/vBUcC6kqYyzqmnV+dXnxGYw1PZ5pUIaDYBqRegXE7zDqEJVST9zoEVUJJi8UUKP64WETpfUB9JTW/kdTDHUhx1UIAanUKjiDZvrrTMLFNRVnAJKQ4ZXTG7rRN/7hOEAeIXAB4Bd/rsQhVjwUEf7C1KjDBuo6Bt/wJUe2tl0tlCxzHkBCCZKbeXU7yK71JoPcd9M8kj7SNJfPJFQsVc6bF6Yz9jXzrnm/4kLs48R8=</diagram></mxfile>"
+        },
+        "multipage": {
+          "label": "Service map",
+          "code": "<mxfile host=\"DiagramPreview\"><diagram name=\"Service Map\"><mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"web\" value=\"Web app\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"80\" y=\"100\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"worker\" value=\"Worker\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"40\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"db\" value=\"Database\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"160\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"edge_web_worker\" edge=\"1\" parent=\"1\" source=\"web\" target=\"worker\" value=\"queue job\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"edge_web_db\" edge=\"1\" parent=\"1\" source=\"web\" target=\"db\" value=\"read/write\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel></diagram></mxfile>"
+        }
+      },
+      "howToUse": [
+        "Paste raw or compressed .drawio / diagrams.net XML, or load a starter sample.",
+        "Review the live Mermaid diagram rendered on the right and check node/edge counts in the notices bar.",
+        "Click Download file to save the converted .mmd Mermaid code for GitHub, GitLab, or Notion."
+      ],
+      "useCases": [
+        "Migrating legacy .drawio architecture files into Git-versioned Mermaid Markdown",
+        "Extracting clean text-based flowcharts from diagrams.net XML for AI review",
+        "Completing round-trip workflows between visual draw.io editing and docs-as-code",
+        "Converting compressed .drawio pages locally without uploading internal diagrams"
+      ],
+      "faq": [
+        {
+          "question": "Can Draw.io to Mermaid handle compressed .drawio files?",
+          "answer": "Yes. Compressed diagrams.net XML pages are decompressed locally in your browser using native raw-deflate before extracting shapes and edges into Mermaid."
+        },
+        {
+          "question": "Which draw.io shapes map to Mermaid syntax?",
+          "answer": "Rectangles, rounded rectangles, diamonds, and ellipses map to [Rectangle], (Rounded), {Diamond}, and ([Ellipse]) Mermaid nodes, preserving solid and dashed connector labels."
+        },
+        {
+          "question": "What happens if my .drawio file has multiple pages?",
+          "answer": "The converter extracts the first supported page with shapes and notes the total page count. For page-by-page inspection, open the file in Draw.io Viewer first."
+        }
+      ],
+      "seoBody": [
+        "Moving legacy diagrams from binary-feeling .drawio XML into clean Mermaid code unlocks native GitHub README rendering, readable pull-request diffs, and instant AI editing.",
+        "This free Draw.io to Mermaid converter decompresses diagrams.net XML locally in your browser, maps standard shapes and connectors into flowchart LR syntax, renders the Mermaid preview live, and exports a ready-to-commit .mmd file.",
+        "Need the reverse direction or raw readable XML? Switch directly to Mermaid to draw.io or Draw.io XML Decoder."
+      ],
+      "deepDives": [
+        {
+          "title": "Draw.io to Mermaid conversion scope & best practices",
+          "body": "Flat flowcharts and service maps convert cleanly into readable Mermaid code. Complex swimlanes or custom icon libraries should be simplified before migrating to docs-as-code.",
+          "bullets": [
+            "Standard rectangles, rounded boxes, diamonds, and ellipses preserve shape semantics.",
+            "Dashed connectors automatically emit -.-> dashed Mermaid arrows.",
+            "Files stay 100% on your device with zero server upload."
+          ]
+        }
+      ]
+    },
+    "drawio-xml-decoder": {
+      "name": "Draw.io XML Decoder",
+      "shortDescription": "Decompress and pretty-print compressed .drawio / diagrams.net XML into readable plain XML locally.",
+      "seoTitle": "Draw.io XML Decoder Online - Decompress diagrams.net XML Locally",
+      "seoDescription": "Decode and decompress compressed .drawio files into formatted, readable plain XML in your browser. Inspect mxGraphModel cells and download clean XML with zero upload.",
+      "keywords": [
+        "drawio xml decoder",
+        "decompress drawio xml",
+        "decode drawio file online",
+        "diagrams.net xml formatter",
+        "uncompress drawio xml"
+      ],
+      "h1": "Draw.io XML Decoder & Decompressor",
+      "intro": "Paste compressed diagrams.net / .drawio XML to inflate raw-deflate pages into indented, human-readable plain XML directly in your browser. Zero upload, instant download.",
+      "badges": [
+        "Raw-deflate inflate",
+        "Pretty-printed XML",
+        "100% local in browser"
+      ],
+      "inputLabel": "Compressed or raw .drawio XML",
+      "outputLabel": "Decoded plain XML",
+      "placeholder": "Paste compressed <mxfile><diagram>...</diagram></mxfile> XML...",
+      "emptyPreview": "Paste .drawio XML to decompress and format locally.",
+      "samples": {
+        "compressed": {
+          "label": "Compressed",
+          "code": "<mxfile><diagram id=\"compressed\" name=\"Quick start\">xZQ9b4MwEIZ/jXfACWnHhjSZurRTR4MPjGIwOpt8/Pu62EpITaqoTdUB6T7h3kfHEZo1hw2yTrwoDpLQZ0IzVMo4qzlkICVJopoTuiJJEtmHJOsr2XjIRh1DaM0tDdowNK5px2QPLvp2jmpzlD6Kqm85fDbGhC7LWspMSYVDkvIcWGkLl9qg2sIok8xTCrnN+M8AGjhcHXcI+Vk3oBoweLQlvmHm1ERH56be3dfcCN/vBUcC6kqYyzqmnV+dXnxGYw1PZ5pUIaDYBqRegXE7zDqEJVST9zoEVUJJi8UUKP64WETpfUB9JTW/kdTDHUhx1UIAanUKjiDZvrrTMLFNRVnAJKQ4ZXTG7rRN/7hOEAeIXAB4Bd/rsQhVjwUEf7C1KjDBuo6Bt/wJUe2tl0tlCxzHkBCCZKbeXU7yK71JoPcd9M8kj7SNJfPJFQsVc6bF6Yz9jXzrnm/4kLs48R8=</diagram></mxfile>"
+        },
+        "architecture": {
+          "label": "Minimal XML",
+          "code": "<mxfile><diagram id=\"quick-start\" name=\"Quick start\"><mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"start\" value=\"Start\" style=\"rounded=1;fillColor=#dbeafe;strokeColor=#2563eb;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"40\" y=\"60\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"check\" value=\"Ready?\" style=\"rhombus;fillColor=#fef3c7;strokeColor=#d97706;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"240\" y=\"50\" width=\"120\" height=\"80\" as=\"geometry\"/></mxCell><mxCell id=\"done\" value=\"Done\" style=\"ellipse;fillColor=#dcfce7;strokeColor=#16a34a;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"440\" y=\"60\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" edge=\"1\" parent=\"1\" source=\"start\" target=\"check\" style=\"endArrow=block;\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"Yes\" edge=\"1\" parent=\"1\" source=\"check\" target=\"done\" style=\"endArrow=block;dashed=1;\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel></diagram></mxfile>"
+        },
+        "multipage": {
+          "label": "Service map",
+          "code": "<mxfile host=\"DiagramPreview\"><diagram name=\"Service Map\"><mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"web\" value=\"Web app\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"80\" y=\"100\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"worker\" value=\"Worker\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"40\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"db\" value=\"Database\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"160\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"edge_web_worker\" edge=\"1\" parent=\"1\" source=\"web\" target=\"worker\" value=\"queue job\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"edge_web_db\" edge=\"1\" parent=\"1\" source=\"web\" target=\"db\" value=\"read/write\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel></diagram></mxfile>"
+        }
+      },
+      "howToUse": [
+        "Paste compressed .drawio XML (where <diagram> contains base64-encoded deflate text).",
+        "Inspect the decoded, pretty-printed mxGraphModel XML in the right pane.",
+        "Click Download file to save the uncompressed, Git-diff-friendly .xml file."
+      ],
+      "useCases": [
+        "Making compressed .drawio files readable and diffable in Git pull requests",
+        "Debugging broken mxCell IDs, styles, or hidden pages inside diagrams.net XML",
+        "Auditing external image links or metadata before sharing .drawio files externally",
+        "Preparing clean uncompressed XML for scripts or automated diagram parsers"
+      ],
+      "faq": [
+        {
+          "question": "Why are .drawio files unreadable by default?",
+          "answer": "By default, diagrams.net compresses each <diagram> page using base64 + URL-encoded raw deflate to save disk space. This decoder inflates every page back into readable XML."
+        },
+        {
+          "question": "Is my .drawio XML uploaded to any server?",
+          "answer": "No. Decompression runs locally in your browser using native DecompressionStream, so proprietary diagrams never leave your machine."
+        },
+        {
+          "question": "Can I also render the decoded .drawio file as PNG or Mermaid?",
+          "answer": "Yes. Switch directly to Draw.io to PNG, Draw.io Viewer, or Draw.io to Mermaid."
+        }
+      ],
+      "seoBody": [
+        "Compressed .drawio files look like opaque base64 blobs in Git diffs and code editors. Decompressing them into formatted plain XML lets engineers inspect mxCell attributes, audit links, and track diagram changes cleanly.",
+        "This online Draw.io XML Decoder inflates multi-page compressed diagrams.net files locally in your browser, pretty-prints the full XML tree, and provides one-click download.",
+        "Pair it with Draw.io Viewer to inspect visual layout or Draw.io to Mermaid to migrate simple flowcharts into Markdown."
+      ],
+      "deepDives": [
+        {
+          "title": "How diagrams.net XML compression works",
+          "body": "Each compressed <diagram> element stores URI-encoded XML compressed with raw deflate and encoded as base64. Decoding reverses base64 -> raw inflate -> decodeURIComponent.",
+          "bullets": [
+            "Safe against XML External Entities (DOCTYPE / ENTITY declarations are rejected).",
+            "Supports multi-page documents up to 20 pages and 2 MiB file size.",
+            "Outputs indented XML that re-opens cleanly in diagrams.net."
+          ]
+        }
+      ]
+    },
+    "plantuml-to-png": {
+      "name": "PlantUML to PNG",
+      "shortDescription": "Convert PlantUML (.puml) sequence, class, and component diagrams into crisp 2x/3x PNG images online.",
+      "seoTitle": "PlantUML to PNG Converter Online - Export High-Res UML Images",
+      "seoDescription": "Convert PlantUML (@startuml) code to high-resolution 2x/3x PNG images online with optional transparent background. No Java or Graphviz install required.",
+      "keywords": [
+        "plantuml to png",
+        "convert plantuml to png",
+        "puml to png online",
+        "plantuml image exporter",
+        "plantuml png transparent"
+      ],
+      "h1": "PlantUML to PNG Converter",
+      "intro": "Paste PlantUML (@startuml) source, preview your UML diagram live, and export crisp 1x/2x/3x PNG images with white or transparent background—no Java or Graphviz setup needed.",
+      "badges": [
+        "2x / 3x Retina PNG",
+        "Transparent background",
+        "No Java required"
+      ],
+      "inputLabel": "PlantUML source",
+      "outputLabel": "PNG preview",
+      "placeholder": "@startuml\nAlice -> Bob: Request\nBob --> Alice: Response\n@enduml",
+      "emptyPreview": "Paste @startuml code to render and download PNG.",
+      "samples": {
+        "sequence": {
+          "label": "API Sequence",
+          "code": "@startuml\nactor Client\nparticipant Gateway\nparticipant Auth\nClient -> Gateway: POST /login\nGateway -> Auth: Verify credentials\nAuth --> Gateway: JWT token\nGateway --> Client: 200 OK\n@enduml"
+        },
+        "class": {
+          "label": "Domain Class",
+          "code": "@startuml\nclass Order {\n  +id: UUID\n  +total: Decimal\n  +confirm()\n}\nclass LineItem {\n  +sku: String\n  +qty: Int\n}\nOrder \"1\" *-- \"many\" LineItem\n@enduml"
+        },
+        "component": {
+          "label": "Service Component",
+          "code": "@startuml\n[Web App] --> [API Gateway]\n[API Gateway] --> [Order Service]\n[Order Service] --> [PostgreSQL]\n@enduml"
+        }
+      },
+      "howToUse": [
+        "Paste your @startuml ... @enduml diagram or pick a sequence, class, or component sample.",
+        "Choose 1x, 2x, or 3x resolution and optional Transparent background in the toolbar.",
+        "Click Export PNG to download a sharp image for slides, PRs, or wikis."
+      ],
+      "useCases": [
+        "Exporting UML sequence and class diagrams to crisp 2x PNG for slide decks",
+        "Generating transparent-background PlantUML images for dark-mode presentations",
+        "Converting .puml files without installing local Java or Graphviz runtimes",
+        "Sharing UML architecture snapshots in Slack, Jira, Confluence, and PRs"
+      ],
+      "faq": [
+        {
+          "question": "Can I export high-resolution 2x or 3x PNG from PlantUML?",
+          "answer": "Yes. Use the PNG scale selector next to Export PNG (default 2x Retina) and optionally toggle Transparent background before downloading."
+        },
+        {
+          "question": "Do I need Java or Graphviz installed to convert PlantUML to PNG?",
+          "answer": "No. DiagramPreview renders your diagram through its same-origin PlantUML endpoint, sanitizes the SVG, and rasterizes crisp PNG locally in your browser."
+        },
+        {
+          "question": "Can I also migrate PlantUML to Mermaid or draw.io?",
+          "answer": "Yes. Use PlantUML to Mermaid for GitHub Markdown or PlantUML to draw.io for visual editing."
+        }
+      ],
+      "seoBody": [
+        "Exporting PlantUML to PNG is the fastest way to place UML sequence, class, and component diagrams into slide decks, Confluence pages, and issue trackers where .puml rendering is not available.",
+        "Unlike low-res screenshots, this PlantUML to PNG converter renders clean vector SVG first and rasterizes at 2x or 3x scale with optional transparency directly in your browser.",
+        "Need scalable vectors or text migration? Jump directly to PlantUML to SVG or PlantUML to Mermaid."
+      ],
+      "deepDives": [
+        {
+          "title": "Choosing 2x PNG vs SVG for PlantUML diagrams",
+          "body": "Use 2x or 3x PNG for PowerPoint, Google Slides, Slack, and Jira attachments; use PlantUML to SVG for web docs and Figma.",
+          "bullets": [
+            "Default 2x scale keeps dense UML class labels sharp on Retina screens.",
+            "Toggle Transparent background when placing diagrams on colored slide templates.",
+            "Always keep raw .puml source checked into Git for future edits."
+          ]
+        }
+      ]
+    },
+    "sql-to-mermaid-er": {
+      "name": "SQL to Mermaid ER",
+      "shortDescription": "Convert SQL CREATE TABLE statements into paste-ready Mermaid erDiagram code with live ERD preview.",
+      "seoTitle": "SQL to Mermaid ER Diagram Converter Online - DDL to erDiagram Code",
+      "seoDescription": "Convert SQL CREATE TABLE DDL and foreign keys into Mermaid erDiagram code online. Preview the live ER diagram and download .mmd, SVG, or 2x PNG.",
+      "keywords": [
+        "sql to mermaid er diagram",
+        "sql to mermaid",
+        "create table to mermaid erDiagram",
+        "ddl to mermaid erd",
+        "generate mermaid er diagram from sql"
+      ],
+      "h1": "SQL to Mermaid ER Converter",
+      "intro": "Paste PostgreSQL, MySQL, or SQLite CREATE TABLE statements to generate clean Mermaid erDiagram code locally in your browser. Preview the live ERD and download .mmd, SVG, or 2x PNG.",
+      "badges": [
+        "SQL DDL to .mmd",
+        "PK / FK auto-detect",
+        "Live ERD preview"
+      ],
+      "inputLabel": "SQL CREATE TABLE DDL",
+      "outputLabel": "Mermaid erDiagram preview",
+      "placeholder": "CREATE TABLE users (id INT PRIMARY KEY, email TEXT);\nCREATE TABLE orders (id INT PRIMARY KEY, user_id INT REFERENCES users(id));",
+      "emptyPreview": "Paste SQL CREATE TABLE statements to generate Mermaid erDiagram code.",
+      "samples": {
+        "commerce": {
+          "label": "Commerce",
+          "code": "CREATE TABLE customers (\n  id INT PRIMARY KEY,\n  email VARCHAR(255) NOT NULL UNIQUE,\n  name VARCHAR(120)\n);\n\nCREATE TABLE orders (\n  id INT PRIMARY KEY,\n  customer_id INT NOT NULL REFERENCES customers(id),\n  status VARCHAR(40) NOT NULL,\n  total DECIMAL(10,2)\n);\n\nCREATE TABLE order_items (\n  id INT PRIMARY KEY,\n  order_id INT NOT NULL REFERENCES orders(id),\n  sku VARCHAR(80) NOT NULL,\n  quantity INT NOT NULL\n);"
+        },
+        "saas": {
+          "label": "Blog",
+          "code": "CREATE TABLE authors (\n  id INTEGER PRIMARY KEY,\n  display_name TEXT NOT NULL\n);\n\nCREATE TABLE posts (\n  id INTEGER PRIMARY KEY,\n  author_id INTEGER REFERENCES authors(id),\n  slug TEXT NOT NULL UNIQUE,\n  title TEXT NOT NULL\n);\n\nCREATE TABLE comments (\n  id INTEGER PRIMARY KEY,\n  post_id INTEGER REFERENCES posts(id),\n  body TEXT NOT NULL\n);"
+        },
+        "billing": {
+          "label": "Billing",
+          "code": "CREATE TABLE accounts (\n  id BIGINT PRIMARY KEY,\n  plan VARCHAR(40) NOT NULL\n);\n\nCREATE TABLE invoices (\n  id BIGINT PRIMARY KEY,\n  account_id BIGINT NOT NULL,\n  amount_cents INT NOT NULL,\n  FOREIGN KEY (account_id) REFERENCES accounts(id)\n);\n\nCREATE TABLE payments (\n  id BIGINT PRIMARY KEY,\n  invoice_id BIGINT NOT NULL REFERENCES invoices(id),\n  provider VARCHAR(40) NOT NULL\n);"
+        }
+      },
+      "howToUse": [
+        "Paste your SQL CREATE TABLE statements (with PRIMARY KEY and REFERENCES foreign keys).",
+        "Inspect the rendered Mermaid ER diagram on the right to verify table columns and cardinality.",
+        "Click Download file to get the generated .mmd Mermaid erDiagram code for GitHub or Notion."
+      ],
+      "useCases": [
+        "Generating GitHub-ready Mermaid erDiagram blocks directly from SQL migrations",
+        "Documenting PostgreSQL, MySQL, or SQLite table relationships in README files",
+        "Auditing foreign keys and primary keys visually before schema reviews",
+        "Exporting clean 2x PNG or SVG database diagrams from raw DDL"
+      ],
+      "faq": [
+        {
+          "question": "How does SQL to Mermaid ER detect table relationships?",
+          "answer": "It parses both inline REFERENCES table(col) constraints and table-level FOREIGN KEY (col) REFERENCES table(col) clauses, emitting Mermaid crow-foot ||--o{ relationships."
+        },
+        {
+          "question": "Can I copy or download the generated Mermaid erDiagram code?",
+          "answer": "Yes. Click Download file to save the .mmd Mermaid code, which pastes directly into GitHub Markdown, GitLab, Notion, or our Mermaid ER Diagram Editor."
+        },
+        {
+          "question": "Is my SQL schema uploaded to a server?",
+          "answer": "No. SQL parsing and Mermaid rendering run 100% locally inside your browser."
+        }
+      ],
+      "seoBody": [
+        "Turning SQL DDL into Mermaid erDiagram syntax bridges the gap between production database migrations and readable Markdown documentation.",
+        "Instead of hand-typing every table and foreign key, paste your CREATE TABLE statements into this SQL to Mermaid ER converter to generate valid erDiagram code, verify it visually in real time, and download .mmd, SVG, or 2x PNG.",
+        "Working with DBML or Prisma schemas instead of raw SQL? Use DBML to ER Diagram or Prisma Schema Diagram."
+      ],
+      "deepDives": [
+        {
+          "title": "Supported SQL DDL patterns for Mermaid erDiagram generation",
+          "body": "Standard CREATE TABLE blocks with inline or table-level foreign keys convert cleanly into Mermaid entity blocks and crow-foot relations.",
+          "bullets": [
+            "Detects PRIMARY KEY, NOT NULL, UNIQUE, and REFERENCES foreign keys.",
+            "Supports PostgreSQL, MySQL backticks, and SQLite schema syntax.",
+            "Generates valid .mmd code ready for GitHub and Mermaid ER Diagram Editor."
+          ]
+        }
+      ]
+    },
+    "mermaid-mindmap-editor": {
+      "name": "Mermaid Mindmap Editor",
+      "shortDescription": "Create, preview, and export Mermaid mindmaps using clean indented text syntax directly in your browser.",
+      "seoTitle": "Mermaid Mindmap Editor Online - Text to Mind Map Generator",
+      "seoDescription": "Build and preview Mermaid mindmaps online for free. Structure product roadmaps, architecture brainstorming, and study notes with indented syntax and export SVG or 2x PNG.",
+      "keywords": [
+        "mermaid mindmap",
+        "mermaid mindmap online",
+        "mermaid mindmap editor",
+        "text to mind map mermaid",
+        "markdown mindmap generator"
+      ],
+      "h1": "Mermaid Mindmap Editor",
+      "intro": "Draft structured mind maps using simple indented Mermaid mindmap syntax. Preview live side-by-side and export crisp SVG or 2x PNG for docs and brainstorming.",
+      "badges": [
+        "Indented mindmap syntax",
+        "Shapes & hierarchy",
+        "SVG & 2x PNG export"
+      ],
+      "inputLabel": "Mermaid mindmap code",
+      "outputLabel": "Mindmap preview",
+      "placeholder": "mindmap\n  root((Product Roadmap))\n    Core\n      Search\n      Export",
+      "emptyPreview": "Enter indented Mermaid mindmap syntax to render live.",
+      "samples": {
+        "product": {
+          "label": "Product Roadmap",
+          "code": "mindmap\n  root((DiagramPreview))\n    Converters\n      Mermaid to draw.io\n      Draw.io to Mermaid\n      PlantUML to Mermaid\n    Exports\n      2x Retina PNG\n      Clean Vector SVG\n      Print PDF\n    Templates\n      OAuth & Auth\n      Microservices\n      Database ERD"
+        },
+        "architecture": {
+          "label": "System Design",
+          "code": "mindmap\n  root((Backend Platform))\n    Edge\n      CDN Cache\n      Rate Limiter\n    Services\n      Auth API\n      Order API\n      Billing Worker\n    Data\n      PostgreSQL\n      Redis\n      Kafka"
+        },
+        "study": {
+          "label": "RFC Checklist",
+          "code": "mindmap\n  root((Architecture RFC))\n    Context\n      Problem Statement\n      Goals\n    Design\n      Data Model\n      API Contract\n    Operations\n      Alerts\n      Rollback Plan"
+        }
+      },
+      "howToUse": [
+        "Load a Product Roadmap, System Design, or RFC Checklist template, or paste your Mermaid mindmap code.",
+        "Use two-space indentation to build parent-child branches and wrap labels with ((circle)), (rounded), or [square].",
+        "Export crisp SVG or 2x PNG for slide decks, Notion, or GitHub docs."
+      ],
+      "useCases": [
+        "Brainstorming product roadmaps and feature trees in plain Markdown",
+        "Mapping system architecture components and RFC review checklists",
+        "Organizing technical study notes and onboarding knowledge trees",
+        "Exporting clean mind maps to 2x PNG or SVG without account walls"
+      ],
+      "faq": [
+        {
+          "question": "How does indentation work in Mermaid mindmap syntax?",
+          "answer": "Mermaid mindmap uses consistent indentation (such as 2 spaces per level) under a single root node to define parent and child branches."
+        },
+        {
+          "question": "How do I change node shapes in a Mermaid mindmap?",
+          "answer": "Wrap node text in ((Double parens)) for a circle root, (Parens) for rounded boxes, [Brackets] for rectangles, or {{Hexagon}}."
+        },
+        {
+          "question": "Can I export my Mermaid mindmap with a transparent background?",
+          "answer": "Yes. Toggle Transparent next to Export PNG in the toolbar and pick 2x or 3x scale for razor-sharp slide graphics."
+        }
+      ],
+      "seoBody": [
+        "Mermaid mindmaps turn simple indented bullet lists into clean visual hierarchy maps that live right alongside your Markdown specs and Git repositories.",
+        "Use this online Mermaid mindmap editor to test hierarchy indentation, node shapes, and layout balance in real time, then download lossless SVG or 2x Retina PNG with zero login.",
+        "Need directional workflows or timelines instead? Switch to Mermaid Flowchart Editor or Mermaid Gantt Chart Editor."
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid mindmap syntax quick reference",
+          "body": "Start with the mindmap keyword, define exactly one root node, and indent child topics consistently.",
+          "bullets": [
+            "Keep indentation uniform (2 spaces per nesting level) to avoid parse errors.",
+            "Use root((Title)) for a circular center node.",
+            "Export 2x PNG with Transparent background for presentation slides."
+          ],
+          "code": "mindmap\n  root((Topic))\n    Branch A\n      Leaf 1\n    Branch B"
+        }
+      ]
+    },
+    "mermaid-gitgraph-editor": {
+      "name": "Mermaid GitGraph Editor",
+      "shortDescription": "Visualize Git branches, commits, merges, cherry-picks, and release tags using Mermaid gitGraph syntax online.",
+      "seoTitle": "Mermaid GitGraph Editor Online - Git Branching Diagram Generator",
+      "seoDescription": "Build and preview Git branching diagrams online with Mermaid gitGraph syntax. Visualize GitFlow, release branches, merges, and hotfixes, then export SVG or 2x PNG.",
+      "keywords": [
+        "mermaid gitgraph",
+        "mermaid git graph online",
+        "git branching diagram generator",
+        "mermaid gitGraph editor",
+        "gitflow diagram mermaid"
+      ],
+      "h1": "Mermaid GitGraph Editor",
+      "intro": "Document GitFlow, trunk-based development, release branches, and hotfix merges with Mermaid gitGraph syntax. Preview live side-by-side and export SVG or 2x PNG.",
+      "badges": [
+        "gitGraph syntax",
+        "Branches, merges & tags",
+        "SVG & 2x PNG export"
+      ],
+      "inputLabel": "Mermaid gitGraph code",
+      "outputLabel": "GitGraph preview",
+      "placeholder": "gitGraph\n  commit\n  branch feature\n  checkout feature\n  commit\n  checkout main\n  merge feature",
+      "emptyPreview": "Enter Mermaid gitGraph syntax to visualize commits and branches.",
+      "samples": {
+        "gitflow": {
+          "label": "GitFlow Feature",
+          "code": "gitGraph\n  commit id: \"init\"\n  branch develop\n  checkout develop\n  commit id: \"setup\"\n  branch feature/auth\n  checkout feature/auth\n  commit id: \"oauth\"\n  commit id: \"tests\"\n  checkout develop\n  merge feature/auth\n  checkout main\n  merge develop tag: \"v1.0.0\""
+        },
+        "release": {
+          "label": "Trunk + Release",
+          "code": "gitGraph\n  commit id: \"c1\"\n  commit id: \"c2\"\n  branch release/2.0\n  checkout release/2.0\n  commit id: \"rc1\" tag: \"v2.0-rc1\"\n  checkout main\n  commit id: \"next\"\n  checkout release/2.0\n  commit id: \"fix\" tag: \"v2.0.0\"\n  checkout main\n  merge release/2.0"
+        },
+        "hotfix": {
+          "label": "Production Hotfix",
+          "code": "gitGraph\n  commit id: \"v1.2\" tag: \"v1.2.0\"\n  branch hotfix/login\n  checkout hotfix/login\n  commit id: \"patch\" type: HIGHLIGHT\n  checkout main\n  merge hotfix/login tag: \"v1.2.1\"\n  commit id: \"verify\""
+        }
+      },
+      "howToUse": [
+        "Load a GitFlow, Trunk + Release, or Production Hotfix template, or paste your gitGraph syntax.",
+        "Use commit, branch, checkout, merge, cherry-pick, and tag commands to model your team workflow.",
+        "Export SVG or 2x PNG for CONTRIBUTING.md, engineering handbooks, and onboarding docs."
+      ],
+      "useCases": [
+        "Documenting team Git branching and release conventions in CONTRIBUTING.md",
+        "Explaining hotfix, cherry-pick, and release-cut procedures during onboarding",
+        "Illustrating trunk-based vs GitFlow strategies in engineering blog posts",
+        "Exporting crisp Git history diagrams to SVG or 2x PNG"
+      ],
+      "faq": [
+        {
+          "question": "How do I add release tags and commit IDs in Mermaid gitGraph?",
+          "answer": "Write commit id: \"v1.0\" tag: \"v1.0.0\" or append tag: \"v1.0.0\" right onto a merge statement."
+        },
+        {
+          "question": "How do I highlight a critical hotfix or reverted commit?",
+          "answer": "Use type: HIGHLIGHT or type: REVERSE on a commit line, such as commit id: \"patch\" type: HIGHLIGHT."
+        },
+        {
+          "question": "Can I embed Mermaid gitGraph directly in GitHub README files?",
+          "answer": "Yes. GitHub renders ```mermaid gitGraph blocks natively—use this editor to verify syntax first before pushing."
+        }
+      ],
+      "seoBody": [
+        "Mermaid gitGraph turns branching policies and release workflows into unmistakable commit timelines directly inside your Markdown documentation.",
+        "Use this online Mermaid GitGraph editor to draft feature branches, merges, tags, and hotfix flows with live visual validation, then export clean SVG or 2x PNG with zero login.",
+        "Pair this tool with Mermaid Flowchart Editor for CI/CD pipelines or Mermaid Gantt Chart Editor for release dates."
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid gitGraph commands cheatsheet",
+          "body": "Combine five simple Git-like statements to express almost any team branching model cleanly.",
+          "bullets": [
+            "commit id: \"msg\" tag: \"v1.0\" adds a labeled commit with a release tag.",
+            "branch name and checkout name create and switch branches.",
+            "merge name joins the branch back into the active branch."
+          ],
+          "code": "gitGraph\n  commit id: \"init\"\n  branch feat\n  checkout feat\n  commit id: \"work\"\n  checkout main\n  merge feat tag: \"v1.0\""
+        }
+      ]
     }
   },
   "hubs": {

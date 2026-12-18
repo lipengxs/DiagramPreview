@@ -522,7 +522,8 @@
       "seoBody": [
         "Graphviz DOT Preview 让开发者快速把 DOT 源码转换成可视化图表，适合依赖结构、有向流程、状态机和生成式图输出。",
         "渲染器只在 Graphviz 工具页加载，并在浏览器端返回 SVG。这样首页保持轻量，工具页又能提供真实 DOT 渲染。",
-        "适合检查构建图、包关系、状态转换和更容易用文本维护的架构草图。"
+        "适合检查构建图、包关系、状态转换和更容易用文本维护的架构草图。",
+        "Graphviz DOT 是依赖关系图、构建 DAG 与状态流转图领域的经典语言。无需本地安装 Graphviz 客户端，粘贴 digraph 或 graph 源码即可在浏览器实时渲染并导出高清 2x PNG 与无损 SVG。"
       ],
       "deepDives": [
         {
@@ -613,7 +614,8 @@
       "seoBody": [
         "本页适合小型服务依赖草图，源码在当前浏览器解析。",
         "基础布局会重新安排节点，不能作为官方 D2 输出的逐像素替代。",
-        "先核对标签和箭头，再下载 SVG/PNG；超限或不支持语法时会阻止图片导出。"
+        "先核对标签和箭头，再下载 SVG/PNG；超限或不支持语法时会阻止图片导出。",
+        "相比传统的 Graphviz DOT 或复杂 XML，D2 绘图语法更贴近开发者阅读习惯，非常适合在技术方案与 Git 仓库中维护服务拓扑图。本页面支持免安装 CLI 在线预览基础平面节点、标签与有向关系，并一键导出矢量 SVG 与 2x 高清 PNG。"
       ],
       "deepDives": [
         {
@@ -4222,7 +4224,8 @@
       ],
       "seoBody": [
         "Prisma Schema 图 面向开发者文档、AI 生成图表校验和工程配置可视化场景。",
-        "它可以帮助你把文本源、配置或 AI 输出转换成更容易检查和导出的结果。"
+        "它可以帮助你把文本源、配置或 AI 输出转换成更容易检查和导出的结果。",
+        "在执行 prisma migrate 之前，粘贴 schema.prisma 即可在线可视化全部 Model 与 @relation 关联关系，提前发现遗漏的外键约束、多对多中间表与级联删除风险。"
       ],
       "deepDives": [
         {
@@ -5256,7 +5259,8 @@
       "seoBody": [
         "这个工具可以把已有开发者源码转成更容易评审的可视化说明，适合文档、工单和架构讨论。",
         "建议先用小样例确认关系，再粘贴更大的源码，避免一次性输入太复杂。",
-        "导出 SVG 或 PNG 后，也建议把源文本和图片一起保留，方便后续修改。"
+        "导出 SVG 或 PNG 后，也建议把源文本和图片一起保留，方便后续修改。",
+        "通过 C4 模型的 Context（上下文）、Container（容器）与 Component（组件）分层视角，团队可以在不同粒度上清晰对齐系统边界与外部依赖，避免把所有细节塞进一张混乱的大图。"
       ],
       "deepDives": [
         {
@@ -8314,6 +8318,482 @@
             "类图关系：<|--、<|..、*--、o-- 直接保留为标准 Mermaid classDiagram 关系。",
             "组件图 [服务A] --> [服务B] 自动转为结构清晰的 Mermaid flowchart LR。"
           ]
+        }
+      ]
+    },
+    "drawio-to-mermaid": {
+      "name": "Draw.io 转 Mermaid",
+      "shortDescription": "在浏览器本地将 .drawio / diagrams.net XML 图表转换为干净的 Mermaid 流程图代码，文件不上传。",
+      "seoTitle": "Draw.io 转 Mermaid 在线工具 - .drawio XML 一键转代码",
+      "seoDescription": "免费在线将 .drawio 与 diagrams.net XML 转为 Mermaid 流程图代码，支持压缩 XML 本地解压、实时预览并一键下载 .mmd、SVG 或 2x PNG。",
+      "keywords": [
+        "drawio 转 mermaid",
+        "draw.io 转 mermaid 代码",
+        "drawio to mermaid",
+        "diagrams.net 转 mermaid",
+        "xml 转 mermaid 流程图"
+      ],
+      "h1": "Draw.io 转 Mermaid 在线转换器",
+      "intro": "粘贴压缩或未压缩的 .drawio XML，在浏览器本地自动提取节点形状与连线并生成标准 Mermaid 流程图源码，实时预览并一键下载 .mmd、SVG 或 2x PNG。",
+      "badges": [
+        "100% 本地转换",
+        "支持压缩 XML",
+        "下载 .mmd / SVG / PNG"
+      ],
+      "inputLabel": "draw.io XML 源码",
+      "outputLabel": "转换后的 Mermaid 预览",
+      "placeholder": "粘贴 <mxfile> 或 <mxGraphModel> XML 以生成 Mermaid 流程图...",
+      "emptyPreview": "粘贴 .drawio XML 即可自动转为 Mermaid 并预览。",
+      "samples": {
+        "architecture": {
+          "label": "Minimal XML",
+          "code": "<mxfile><diagram id=\"quick-start\" name=\"Quick start\"><mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"start\" value=\"Start\" style=\"rounded=1;fillColor=#dbeafe;strokeColor=#2563eb;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"40\" y=\"60\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"check\" value=\"Ready?\" style=\"rhombus;fillColor=#fef3c7;strokeColor=#d97706;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"240\" y=\"50\" width=\"120\" height=\"80\" as=\"geometry\"/></mxCell><mxCell id=\"done\" value=\"Done\" style=\"ellipse;fillColor=#dcfce7;strokeColor=#16a34a;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"440\" y=\"60\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" edge=\"1\" parent=\"1\" source=\"start\" target=\"check\" style=\"endArrow=block;\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"Yes\" edge=\"1\" parent=\"1\" source=\"check\" target=\"done\" style=\"endArrow=block;dashed=1;\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel></diagram></mxfile>"
+        },
+        "compressed": {
+          "label": "Compressed",
+          "code": "<mxfile><diagram id=\"compressed\" name=\"Quick start\">xZQ9b4MwEIZ/jXfACWnHhjSZurRTR4MPjGIwOpt8/Pu62EpITaqoTdUB6T7h3kfHEZo1hw2yTrwoDpLQZ0IzVMo4qzlkICVJopoTuiJJEtmHJOsr2XjIRh1DaM0tDdowNK5px2QPLvp2jmpzlD6Kqm85fDbGhC7LWspMSYVDkvIcWGkLl9qg2sIok8xTCrnN+M8AGjhcHXcI+Vk3oBoweLQlvmHm1ERH56be3dfcCN/vBUcC6kqYyzqmnV+dXnxGYw1PZ5pUIaDYBqRegXE7zDqEJVST9zoEVUJJi8UUKP64WETpfUB9JTW/kdTDHUhx1UIAanUKjiDZvrrTMLFNRVnAJKQ4ZXTG7rRN/7hOEAeIXAB4Bd/rsQhVjwUEf7C1KjDBuo6Bt/wJUe2tl0tlCxzHkBCCZKbeXU7yK71JoPcd9M8kj7SNJfPJFQsVc6bF6Yz9jXzrnm/4kLs48R8=</diagram></mxfile>"
+        },
+        "multipage": {
+          "label": "Service map",
+          "code": "<mxfile host=\"DiagramPreview\"><diagram name=\"Service Map\"><mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"web\" value=\"Web app\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"80\" y=\"100\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"worker\" value=\"Worker\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"40\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"db\" value=\"Database\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"160\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"edge_web_worker\" edge=\"1\" parent=\"1\" source=\"web\" target=\"worker\" value=\"queue job\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"edge_web_db\" edge=\"1\" parent=\"1\" source=\"web\" target=\"db\" value=\"read/write\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel></diagram></mxfile>"
+        }
+      },
+      "howToUse": [
+        "粘贴未压缩或压缩格式的 .drawio / diagrams.net XML，或一键载入示例。",
+        "在右侧实时预览生成的 Mermaid 流程图，并核对顶部提示栏中的节点与连线数量。",
+        "点击下载文件保存 .mmd 源码，直接粘贴进 GitHub、飞书或 Notion。"
+      ],
+      "useCases": [
+        "将历史 .drawio 架构图迁移为可 Git Diff 评审的 Mermaid 文档代码",
+        "与 Mermaid 转 draw.io 形成双向闭环，兼顾代码维护与可视化协作",
+        "把 draw.io 流程图转成纯文本 Mermaid，方便交给 AI 进一步改写",
+        "全程在浏览器本地解压转换，保护企业内部架构图隐私"
+      ],
+      "faq": [
+        {
+          "question": "Draw.io 转 Mermaid 支持压缩格式的 .drawio 文件吗？",
+          "answer": "支持。工具会在浏览器本地自动用原生 raw-deflate 解压压缩页 XML，再提取节点与连线生成 Mermaid。"
+        },
+        {
+          "question": "支持哪些 draw.io 图形映射到 Mermaid？",
+          "answer": "支持标准矩形、圆角框、菱形与椭圆节点，分别映射为 [矩形]、(圆角)、{菱形} 和 ([椭圆])，并保留实线/虚线箭头及连线标签。"
+        },
+        {
+          "question": "如果 .drawio 文件有多个页面怎么处理？",
+          "answer": "工具默认转换首个包含有效图形的页面并在提示栏注明总页数；如需逐页查看和导出图片，可先用 Draw.io 查看器打开。"
+        }
+      ],
+      "seoBody": [
+        "将传统 .drawio 文件反向转换为 Mermaid 源码，可以让架构图直接享受 GitHub/GitLab 原生渲染、清晰的 Git Diff 评审以及 AI 辅助改图能力。",
+        "本工具 100% 在浏览器本地解压并解析 diagrams.net XML，自动映射常见图形和实虚线箭头为 flowchart LR 语法，实时渲染验证后支持一键下载 .mmd 文件。",
+        "需要正向转换或查看解压后的明文 XML 时，可无缝切换到 Mermaid 转 draw.io 或 Draw.io XML 解压器。"
+      ],
+      "deepDives": [
+        {
+          "title": "Draw.io 转 Mermaid 支持范围与最佳实践",
+          "body": "标准平面流程图与服务拓扑图转换效果最佳；包含复杂泳道或自定义图标库的图表建议先简化结构。",
+          "bullets": [
+            "矩形、圆角框、菱形、椭圆自动保留 Mermaid 对应形状语法。",
+            "虚线连线自动转换为 -.-> 虚线箭头并保留标签。",
+            "文件全程不上传服务器，保障内网架构安全。"
+          ]
+        }
+      ]
+    },
+    "drawio-xml-decoder": {
+      "name": "Draw.io XML 解压器",
+      "shortDescription": "在浏览器本地将压缩的 .drawio / diagrams.net XML 解压并格式化为可读明文 XML，不上传文件。",
+      "seoTitle": "Draw.io XML 解压与格式化工具 - 在线解码 diagrams.net XML",
+      "seoDescription": "免费在线解压压缩格式的 .drawio 文件为缩进清晰的明文 XML，100% 浏览器本地运行不上传，方便 Git Diff、排查节点与下载。",
+      "keywords": [
+        "drawio xml 解压",
+        "drawio 解码",
+        "drawio xml decoder",
+        "diagrams.net xml 格式化",
+        "drawio 压缩 xml 转明文"
+      ],
+      "h1": "Draw.io XML 解压与解码工具",
+      "intro": "粘贴压缩格式的 diagrams.net / .drawio XML，在浏览器本地自动执行 raw-deflate 解压并缩进格式化为可读明文 XML，一键下载。",
+      "badges": [
+        "原生 Deflate 解压",
+        "缩进格式化 XML",
+        "100% 浏览器本地"
+      ],
+      "inputLabel": "压缩或原始 .drawio XML",
+      "outputLabel": "解压后的明文 XML",
+      "placeholder": "粘贴压缩的 <mxfile><diagram>...</diagram></mxfile> XML...",
+      "emptyPreview": "粘贴 .drawio XML 即可在本地解压并格式化。",
+      "samples": {
+        "compressed": {
+          "label": "Compressed",
+          "code": "<mxfile><diagram id=\"compressed\" name=\"Quick start\">xZQ9b4MwEIZ/jXfACWnHhjSZurRTR4MPjGIwOpt8/Pu62EpITaqoTdUB6T7h3kfHEZo1hw2yTrwoDpLQZ0IzVMo4qzlkICVJopoTuiJJEtmHJOsr2XjIRh1DaM0tDdowNK5px2QPLvp2jmpzlD6Kqm85fDbGhC7LWspMSYVDkvIcWGkLl9qg2sIok8xTCrnN+M8AGjhcHXcI+Vk3oBoweLQlvmHm1ERH56be3dfcCN/vBUcC6kqYyzqmnV+dXnxGYw1PZ5pUIaDYBqRegXE7zDqEJVST9zoEVUJJi8UUKP64WETpfUB9JTW/kdTDHUhx1UIAanUKjiDZvrrTMLFNRVnAJKQ4ZXTG7rRN/7hOEAeIXAB4Bd/rsQhVjwUEf7C1KjDBuo6Bt/wJUe2tl0tlCxzHkBCCZKbeXU7yK71JoPcd9M8kj7SNJfPJFQsVc6bF6Yz9jXzrnm/4kLs48R8=</diagram></mxfile>"
+        },
+        "architecture": {
+          "label": "Minimal XML",
+          "code": "<mxfile><diagram id=\"quick-start\" name=\"Quick start\"><mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"start\" value=\"Start\" style=\"rounded=1;fillColor=#dbeafe;strokeColor=#2563eb;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"40\" y=\"60\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"check\" value=\"Ready?\" style=\"rhombus;fillColor=#fef3c7;strokeColor=#d97706;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"240\" y=\"50\" width=\"120\" height=\"80\" as=\"geometry\"/></mxCell><mxCell id=\"done\" value=\"Done\" style=\"ellipse;fillColor=#dcfce7;strokeColor=#16a34a;\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"440\" y=\"60\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"e1\" value=\"\" edge=\"1\" parent=\"1\" source=\"start\" target=\"check\" style=\"endArrow=block;\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"e2\" value=\"Yes\" edge=\"1\" parent=\"1\" source=\"check\" target=\"done\" style=\"endArrow=block;dashed=1;\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel></diagram></mxfile>"
+        },
+        "multipage": {
+          "label": "Service map",
+          "code": "<mxfile host=\"DiagramPreview\"><diagram name=\"Service Map\"><mxGraphModel><root><mxCell id=\"0\"/><mxCell id=\"1\" parent=\"0\"/><mxCell id=\"web\" value=\"Web app\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"80\" y=\"100\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"worker\" value=\"Worker\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"40\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"db\" value=\"Database\" vertex=\"1\" parent=\"1\"><mxGeometry x=\"280\" y=\"160\" width=\"120\" height=\"60\" as=\"geometry\"/></mxCell><mxCell id=\"edge_web_worker\" edge=\"1\" parent=\"1\" source=\"web\" target=\"worker\" value=\"queue job\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell><mxCell id=\"edge_web_db\" edge=\"1\" parent=\"1\" source=\"web\" target=\"db\" value=\"read/write\"><mxGeometry relative=\"1\" as=\"geometry\"/></mxCell></root></mxGraphModel></diagram></mxfile>"
+        }
+      },
+      "howToUse": [
+        "粘贴压缩的 .drawio XML（<diagram> 标签内为 base64 压缩串），或载入压缩示例。",
+        "在右侧查看解压并自动缩进后的完整 mxGraphModel 明文 XML。",
+        "点击下载文件保存明文 .xml，方便提交 Git 或二次脚本处理。"
+      ],
+      "useCases": [
+        "把 Git 仓库里不可读的压缩 .drawio 转为可 Diff 评审的明文 XML",
+        "排查 diagrams.net 文件中损坏的 mxCell ID、隐藏页面或异常样式",
+        "对外分享 .drawio 前审计文件中是否残留外部链接或敏感元数据",
+        "为自动化脚本或解析器准备干净的未压缩 XML 输入"
+      ],
+      "faq": [
+        {
+          "question": "为什么很多 .drawio 文件用编辑器打开是一堆乱码字符？",
+          "answer": "diagrams.net 默认把每个页面用 raw deflate 压缩后再做 base64 编码以减小体积。本工具在浏览器本地逆向解压还原为标准 XML。"
+        },
+        {
+          "question": "解压过程会把我的文件传到后端服务器吗？",
+          "answer": "不会。全部解压和格式化均通过浏览器原生 DecompressionStream 在本地执行，无任何文件上传。"
+        },
+        {
+          "question": "解压后可以直接转成 PNG 或 Mermaid 吗？",
+          "answer": "可以，直接切换到 Draw.io 转 PNG、Draw.io 查看器或 Draw.io 转 Mermaid 即可。"
+        }
+      ],
+      "seoBody": [
+        "在 Git 仓库里审查压缩格式的 .drawio 文件非常痛苦，单行 base64 字符串完全看不出改动细节。将其解压为缩进清晰的明文 XML 后，节点文案、属性与连线变更一目了然。",
+        "本 Draw.io XML 解压工具支持多页压缩文件本地一键解压、格式化预览与 .xml 下载，同时自动拦截不安全的 DOCTYPE/ENTITY 声明。",
+        "如需可视化看图或迁移代码图表，可配合使用 Draw.io 查看器与 Draw.io 转 Mermaid。"
+      ],
+      "deepDives": [
+        {
+          "title": "diagrams.net 压缩格式原理与安全说明",
+          "body": "每个压缩 <diagram> 节点内存储的是 URI 编码 + raw deflate 压缩 + base64 编码后的 mxGraphModel。",
+          "bullets": [
+            "拒绝 DOCTYPE 与 ENTITY 声明，防范 XXE 风险。",
+            "支持单文件最多 20 页、2 MiB 体积限制。",
+            "输出的明文 XML 可直接被 diagrams.net 重新无损打开。"
+          ]
+        }
+      ]
+    },
+    "plantuml-to-png": {
+      "name": "PlantUML 转 PNG",
+      "shortDescription": "在线将 PlantUML (.puml) 时序图、类图与组件图导出为高清 2x/3x PNG 图片，支持透明底。",
+      "seoTitle": "PlantUML 转 PNG 在线工具 - 2x/3x 高清透明底 UML 图片导出",
+      "seoDescription": "免费在线将 PlantUML (@startuml) 代码转为高清 2x/3x PNG 图片，支持透明背景与免装 Java/Graphviz，一键下载用于 PPT 与文档。",
+      "keywords": [
+        "plantuml 转 png",
+        "puml 转 png",
+        "plantuml to png",
+        "plantuml 导出高清图片",
+        "plantuml 透明底 png"
+      ],
+      "h1": "PlantUML 转 PNG 高清转换器",
+      "intro": "粘贴 PlantUML (@startuml) 源码，无需安装 Java 或 Graphviz，实时预览并一键导出 1x/2x/3x 高清 PNG（支持透明背景），适配 PPT、PR 与团队文档。",
+      "badges": [
+        "2x / 3x 高清 PNG",
+        "支持透明背景",
+        "免装 Java"
+      ],
+      "inputLabel": "PlantUML 源码",
+      "outputLabel": "PNG 实时预览",
+      "placeholder": "@startuml\nAlice -> Bob: 请求\nBob --> Alice: 响应\n@enduml",
+      "emptyPreview": "输入 @startuml 代码即可渲染并导出 PNG。",
+      "samples": {
+        "sequence": {
+          "label": "API Sequence",
+          "code": "@startuml\nactor Client\nparticipant Gateway\nparticipant Auth\nClient -> Gateway: POST /login\nGateway -> Auth: Verify credentials\nAuth --> Gateway: JWT token\nGateway --> Client: 200 OK\n@enduml"
+        },
+        "class": {
+          "label": "Domain Class",
+          "code": "@startuml\nclass Order {\n  +id: UUID\n  +total: Decimal\n  +confirm()\n}\nclass LineItem {\n  +sku: String\n  +qty: Int\n}\nOrder \"1\" *-- \"many\" LineItem\n@enduml"
+        },
+        "component": {
+          "label": "Service Component",
+          "code": "@startuml\n[Web App] --> [API Gateway]\n[API Gateway] --> [Order Service]\n[Order Service] --> [PostgreSQL]\n@enduml"
+        }
+      },
+      "howToUse": [
+        "粘贴 @startuml ... @enduml 代码，或载入时序图、类图、组件图示例。",
+        "在工具栏选择 1x/2x/3x 分辨率倍率，按需开启“透明底”开关。",
+        "点击导出 PNG，立即下载高清无水印图片。"
+      ],
+      "useCases": [
+        "免安装本地 Java / Graphviz 环境，快速把 .puml 导出为高清 PPT 配图",
+        "开启透明背景导出 UML 图表，无缝融入深色主题汇报胶片",
+        "在钉钉、飞书、Jira、GitHub PR 中插入清晰接口时序图",
+        "配合 PlantUML 转 Mermaid 完成老文档现代化迁移"
+      ],
+      "faq": [
+        {
+          "question": "PlantUML 转 PNG 支持 2 倍高清和透明背景吗？",
+          "answer": "支持。导出 PNG 按钮旁默认提供 2x Retina 倍率（可切 1x/3x）以及“透明底”切换开关。"
+        },
+        {
+          "question": "需要自己搭建 PlantUML 服务器或安装 Java 吗？",
+          "answer": "不需要。打开网页粘贴源码即可通过同源接口渲染并安全清理 SVG，再在浏览器本地生成高清 PNG。"
+        },
+        {
+          "question": "还能导出矢量图或转成 Mermaid 吗？",
+          "answer": "可以，同页可直接导出 SVG，也可一键切换到 PlantUML 转 Mermaid 或 PlantUML 转 draw.io。"
+        }
+      ],
+      "seoBody": [
+        "在写周报、做技术汇报或提交工单时，把 PlantUML 直接导出为高清 PNG 是最通用的交付方式，避免了直接截图发虚和本地配置 Java/Graphviz 的麻烦。",
+        "本工具先通过同源接口获取安全清理后的矢量 SVG，再在浏览器本地按 2x/3x 倍率光栅化为清晰 PNG，并支持一键切换透明背景。",
+        "如果需要无损矢量图或迁移到 GitHub 原生 Markdown，可直接切换 PlantUML 转 SVG 或 PlantUML 转 Mermaid。"
+      ],
+      "deepDives": [
+        {
+          "title": "PlantUML 导出 2x PNG 与 SVG 的使用建议",
+          "body": "汇报胶片与群聊分享优先选 2x PNG；技术文档库与 Figma 二次美化优先选 SVG。",
+          "bullets": [
+            "默认 2x 倍率确保密集的类图字段在高清屏上依旧锐利。",
+            "深色 PPT 建议开启“透明底”开关导出。",
+            "保留 .puml 源码在 Git 仓库中以便后续协作修改。"
+          ]
+        }
+      ]
+    },
+    "sql-to-mermaid-er": {
+      "name": "SQL 转 Mermaid ER 代码",
+      "shortDescription": "将 SQL CREATE TABLE 建表语句一键转换为可直接粘贴的 Mermaid erDiagram 代码并实时预览 ER 图。",
+      "seoTitle": "SQL 转 Mermaid ER 图代码在线工具 - DDL 自动生成 erDiagram",
+      "seoDescription": "免费在线将 MySQL/PostgreSQL/SQLite CREATE TABLE 语句转为标准 Mermaid erDiagram 代码，自动识别主外键并支持下载 .mmd、SVG 与 2x PNG。",
+      "keywords": [
+        "sql 转 mermaid",
+        "sql 转 mermaid er 图",
+        "建表语句生成 mermaid",
+        "sql to mermaid er diagram",
+        "ddl 转 erDiagram 代码"
+      ],
+      "h1": "SQL 转 Mermaid ER 代码转换器",
+      "intro": "粘贴 PostgreSQL、MySQL 或 SQLite 的 CREATE TABLE 建表语句，在浏览器本地自动生成标准 Mermaid erDiagram 代码并实时预览 ER 图，一键下载 .mmd、SVG 或 2x PNG。",
+      "badges": [
+        "SQL DDL 转 .mmd",
+        "自动识别 PK / FK",
+        "实时 ER 预览"
+      ],
+      "inputLabel": "SQL CREATE TABLE 建表语句",
+      "outputLabel": "Mermaid erDiagram 预览",
+      "placeholder": "CREATE TABLE users (id INT PRIMARY KEY, email TEXT);\nCREATE TABLE orders (id INT PRIMARY KEY, user_id INT REFERENCES users(id));",
+      "emptyPreview": "粘贴 SQL CREATE TABLE 语句以自动生成 Mermaid erDiagram 代码。",
+      "samples": {
+        "commerce": {
+          "label": "Commerce",
+          "code": "CREATE TABLE customers (\n  id INT PRIMARY KEY,\n  email VARCHAR(255) NOT NULL UNIQUE,\n  name VARCHAR(120)\n);\n\nCREATE TABLE orders (\n  id INT PRIMARY KEY,\n  customer_id INT NOT NULL REFERENCES customers(id),\n  status VARCHAR(40) NOT NULL,\n  total DECIMAL(10,2)\n);\n\nCREATE TABLE order_items (\n  id INT PRIMARY KEY,\n  order_id INT NOT NULL REFERENCES orders(id),\n  sku VARCHAR(80) NOT NULL,\n  quantity INT NOT NULL\n);"
+        },
+        "saas": {
+          "label": "Blog",
+          "code": "CREATE TABLE authors (\n  id INTEGER PRIMARY KEY,\n  display_name TEXT NOT NULL\n);\n\nCREATE TABLE posts (\n  id INTEGER PRIMARY KEY,\n  author_id INTEGER REFERENCES authors(id),\n  slug TEXT NOT NULL UNIQUE,\n  title TEXT NOT NULL\n);\n\nCREATE TABLE comments (\n  id INTEGER PRIMARY KEY,\n  post_id INTEGER REFERENCES posts(id),\n  body TEXT NOT NULL\n);"
+        },
+        "billing": {
+          "label": "Billing",
+          "code": "CREATE TABLE accounts (\n  id BIGINT PRIMARY KEY,\n  plan VARCHAR(40) NOT NULL\n);\n\nCREATE TABLE invoices (\n  id BIGINT PRIMARY KEY,\n  account_id BIGINT NOT NULL,\n  amount_cents INT NOT NULL,\n  FOREIGN KEY (account_id) REFERENCES accounts(id)\n);\n\nCREATE TABLE payments (\n  id BIGINT PRIMARY KEY,\n  invoice_id BIGINT NOT NULL REFERENCES invoices(id),\n  provider VARCHAR(40) NOT NULL\n);"
+        }
+      },
+      "howToUse": [
+        "粘贴包含 PRIMARY KEY 和 REFERENCES 外键定义的 SQL 建表语句。",
+        "在右侧实时预览生成的 Mermaid ER 图，确认表字段与一对多连线无误。",
+        "点击下载文件获取 .mmd 源码，直接粘贴进 GitHub README、Notion 或语雀。"
+      ],
+      "useCases": [
+        "从数据库 SQL 迁移脚本一键生成 GitHub 原生渲染的 Mermaid erDiagram 代码",
+        "无需手写冗长实体字段，快速输出 PostgreSQL / MySQL / SQLite ER 图",
+        "在数据库评审前直观检查表间外键关系与主键约束",
+        "同步导出 2x 高清 PNG 或矢量 SVG 插入架构设计文档"
+      ],
+      "faq": [
+        {
+          "question": "如何自动识别 SQL 里的外键关系？",
+          "answer": "支持识别列内 REFERENCES table(col) 与表级 FOREIGN KEY (col) REFERENCES table(col) 两种写法，并自动输出 Mermaid ||--o{ 乌鸦脚关系。"
+        },
+        {
+          "question": "生成的 Mermaid 代码可以直接下载吗？",
+          "answer": "可以。点击工具栏“下载文件”即可保存 .mmd 文件，或直接复制到 Mermaid ER 图编辑器继续精修。"
+        },
+        {
+          "question": "我的 SQL 表结构会上传到服务器吗？",
+          "answer": "不会。SQL 解析与 Mermaid 渲染 100% 在你的浏览器本地运行。"
+        }
+      ],
+      "seoBody": [
+        "把生产环境的 SQL DDL 一键转为 Mermaid erDiagram 代码，是保持数据库设计文档与真实表结构同步的最高效方法。",
+        "只需粘贴 CREATE TABLE 语句，本工具即可在本地解析字段类型、PK/FK 标记与外键连线，生成合法的 .mmd 代码并实时渲染预览，同时支持导出 2x PNG 与 SVG。",
+        "如果团队使用 DBML 或 Prisma，也可以搭配 DBML 转 ER 图与 Prisma Schema 可视化工具使用。"
+      ],
+      "deepDives": [
+        {
+          "title": "支持自动转换的 SQL 语法说明",
+          "body": "常见关系型数据库建表语句均可在本地快速解析为干净的 Mermaid erDiagram 代码。",
+          "bullets": [
+            "自动提取 PRIMARY KEY、NOT NULL、UNIQUE 与 REFERENCES 外键。",
+            "兼容 PostgreSQL、MySQL 反引号及 SQLite 标准 DDL。",
+            "输出的 .mmd 代码可直接贴进 GitHub Markdown 渲染。"
+          ]
+        }
+      ]
+    },
+    "mermaid-mindmap-editor": {
+      "name": "Mermaid 思维导图编辑器",
+      "shortDescription": "用简洁缩进语法在线编写与预览 Mermaid 思维导图（mindmap），一键导出 SVG 与 2x PNG。",
+      "seoTitle": "Mermaid 思维导图在线编辑器 - 纯文本生成 Mindmap 导图",
+      "seoDescription": "免费在线 Mermaid 思维导图（mindmap）编辑器，支持缩进层级与多种节点形状，实时预览并一键导出矢量 SVG 与 2x 透明底 PNG。",
+      "keywords": [
+        "mermaid 思维导图",
+        "mermaid mindmap 在线",
+        "代码画思维导图",
+        "markdown 思维导图工具",
+        "在线 mindmap 编辑器"
+      ],
+      "h1": "Mermaid 思维导图在线编辑器",
+      "intro": "用极简的两空格缩进 Mermaid mindmap 语法快速绘制产品路线图、技术知识树与架构脑图，左右分屏实时预览，一键导出 SVG 或 2x PNG。",
+      "badges": [
+        "缩进式 mindmap 语法",
+        "多种节点形状",
+        "SVG & 2x PNG 导出"
+      ],
+      "inputLabel": "Mermaid mindmap 源码",
+      "outputLabel": "思维导图预览",
+      "placeholder": "mindmap\n  root((产品规划))\n    核心功能\n      搜索\n      导出",
+      "emptyPreview": "输入缩进格式的 Mermaid mindmap 代码即可实时预览。",
+      "samples": {
+        "product": {
+          "label": "Product Roadmap",
+          "code": "mindmap\n  root((DiagramPreview))\n    Converters\n      Mermaid to draw.io\n      Draw.io to Mermaid\n      PlantUML to Mermaid\n    Exports\n      2x Retina PNG\n      Clean Vector SVG\n      Print PDF\n    Templates\n      OAuth & Auth\n      Microservices\n      Database ERD"
+        },
+        "architecture": {
+          "label": "System Design",
+          "code": "mindmap\n  root((Backend Platform))\n    Edge\n      CDN Cache\n      Rate Limiter\n    Services\n      Auth API\n      Order API\n      Billing Worker\n    Data\n      PostgreSQL\n      Redis\n      Kafka"
+        },
+        "study": {
+          "label": "RFC Checklist",
+          "code": "mindmap\n  root((Architecture RFC))\n    Context\n      Problem Statement\n      Goals\n    Design\n      Data Model\n      API Contract\n    Operations\n      Alerts\n      Rollback Plan"
+        }
+      },
+      "howToUse": [
+        "载入产品路线图、系统设计或 RFC 检查清单模板，或粘贴你的 mindmap 代码。",
+        "使用统一的两空格缩进组织父子分支，用 ((圆形))、(圆角)、[矩形] 区分节点样式。",
+        "点击导出 SVG 或 2x PNG（可开透明底）放入文档或 PPT。"
+      ],
+      "useCases": [
+        "在 Markdown 文档中用纯文本维护产品规划与功能脑图",
+        "快速梳理系统架构模块拆分与技术评审检查清单",
+        "整理学习笔记、面试知识树与新人入职导图",
+        "免登录无水印导出高清思维导图配图"
+      ],
+      "faq": [
+        {
+          "question": "Mermaid 思维导图的层级缩进有什么要求？",
+          "answer": "在唯一根节点下方保持统一缩进（推荐每级 2 个空格）即可清晰表达父子层级，避免混用 Tab 和空格。"
+        },
+        {
+          "question": "怎么给思维导图节点换形状？",
+          "answer": "用 ((文字)) 画圆形中心节点，(文字) 画圆角矩形，[文字] 画方框，{{文字}} 画六边形。"
+        },
+        {
+          "question": "可以导出透明背景的高清 PNG 吗？",
+          "answer": "可以，在工具栏开启“透明底”并选择 2x 或 3x 倍率即可。"
+        }
+      ],
+      "seoBody": [
+        "Mermaid 思维导图（mindmap）让开发者可以直接把缩进大纲秒变清晰脑图，天然支持 Git 版本控制与 Markdown 协作。",
+        "在本在线编辑器中，你可以实时预览缩进层级与节点形状，免登录一键导出无损 SVG 或 2x 高清 PNG。",
+        "需要画有向流程或项目排期时，可随时切换 Mermaid 流程图编辑器或 Mermaid 甘特图编辑器。"
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid mindmap 常用语法速查",
+          "body": "以 mindmap 开头，只保留一个根节点，并保持子层级缩进一致即可快速成图。",
+          "bullets": [
+            "推荐每级缩进固定 2 个空格，避免解析错层。",
+            "使用 root((主题)) 突出中心根节点。",
+            "导出 PPT 配图建议选 2x PNG + 透明底。"
+          ],
+          "code": "mindmap\n  root((核心主题))\n    分支 A\n      子节点 1\n    分支 B"
+        }
+      ]
+    },
+    "mermaid-gitgraph-editor": {
+      "name": "Mermaid Git 分支图编辑器",
+      "shortDescription": "在线编写与预览 Mermaid gitGraph，清晰可视化 GitFlow、发布分支、合并与 Hotfix 标签。",
+      "seoTitle": "Mermaid Git 分支图在线编辑器 - gitGraph 提交历史可视化",
+      "seoDescription": "免费在线 Mermaid gitGraph 编辑器，用类 Git 命令快速绘制 GitFlow、主干发布、合并与热修复分支图，一键导出 SVG 与 2x PNG。",
+      "keywords": [
+        "mermaid gitgraph",
+        "git 分支图在线绘制",
+        "gitflow 流程图",
+        "mermaid git 图",
+        "git 分支策略可视化"
+      ],
+      "h1": "Mermaid Git 分支图在线编辑器",
+      "intro": "使用 Mermaid gitGraph 语法直观绘制 GitFlow、主干发布与线上 Hotfix 分支演进图，左右分屏实时预览，一键导出 SVG 或 2x PNG。",
+      "badges": [
+        "gitGraph 语法",
+        "分支 / 合并 / Tag",
+        "SVG & 2x PNG 导出"
+      ],
+      "inputLabel": "Mermaid gitGraph 源码",
+      "outputLabel": "Git 分支图预览",
+      "placeholder": "gitGraph\n  commit\n  branch feature\n  checkout feature\n  commit\n  checkout main\n  merge feature",
+      "emptyPreview": "输入 Mermaid gitGraph 代码即可渲染 Git 分支演进图。",
+      "samples": {
+        "gitflow": {
+          "label": "GitFlow Feature",
+          "code": "gitGraph\n  commit id: \"init\"\n  branch develop\n  checkout develop\n  commit id: \"setup\"\n  branch feature/auth\n  checkout feature/auth\n  commit id: \"oauth\"\n  commit id: \"tests\"\n  checkout develop\n  merge feature/auth\n  checkout main\n  merge develop tag: \"v1.0.0\""
+        },
+        "release": {
+          "label": "Trunk + Release",
+          "code": "gitGraph\n  commit id: \"c1\"\n  commit id: \"c2\"\n  branch release/2.0\n  checkout release/2.0\n  commit id: \"rc1\" tag: \"v2.0-rc1\"\n  checkout main\n  commit id: \"next\"\n  checkout release/2.0\n  commit id: \"fix\" tag: \"v2.0.0\"\n  checkout main\n  merge release/2.0"
+        },
+        "hotfix": {
+          "label": "Production Hotfix",
+          "code": "gitGraph\n  commit id: \"v1.2\" tag: \"v1.2.0\"\n  branch hotfix/login\n  checkout hotfix/login\n  commit id: \"patch\" type: HIGHLIGHT\n  checkout main\n  merge hotfix/login tag: \"v1.2.1\"\n  commit id: \"verify\""
+        }
+      },
+      "howToUse": [
+        "载入 GitFlow、主干发布或线上 Hotfix 示例，或粘贴自己的 gitGraph 代码。",
+        "使用 commit、branch、checkout、merge 与 tag 语句描绘团队真实分支流转。",
+        "一键导出 SVG 或 2x PNG 放入 CONTRIBUTING.md 与研发规范手册。"
+      ],
+      "useCases": [
+        "在仓库 CONTRIBUTING.md 中图解团队 Git 分支与发版规范",
+        "演示线上紧急 Hotfix、cherry-pick 与版本号 Tag 流程",
+        "在技术博客中对比 GitFlow 与 Trunk-Based 开发模式",
+        "免登录在线导出高清分支演进图用于培训 PPT"
+      ],
+      "faq": [
+        {
+          "question": "如何在 Mermaid gitGraph 中添加提交 ID 和版本 Tag？",
+          "answer": "写成 commit id: \"v1.0\" tag: \"v1.0.0\"，或在 merge 语句末尾加上 tag: \"v1.0.0\" 即可。"
+        },
+        {
+          "question": "怎么高亮关键热修复提交？",
+          "answer": "在 commit 行后添加 type: HIGHLIGHT（高亮）或 type: REVERSE（回滚样式）。"
+        },
+        {
+          "question": "画好的 gitGraph 可以直接贴进 GitHub README 吗？",
+          "answer": "可以。GitHub 原生支持 ```mermaid gitGraph 渲染，先在这里验证语法无误再提交即可。"
+        }
+      ],
+      "seoBody": [
+        "Mermaid gitGraph 用贴近真实 Git 操作的简短语句，把团队分支规范、发布切分支与紧急热修复流程清晰呈现在文档中。",
+        "在本在线编辑器中，你可以实时验证分支合并与 Tag 位置，免登录一键导出矢量 SVG 或 2x 高清 PNG。",
+        "如需搭配发布流水线或排期甘特图，可衔接使用 Mermaid 流程图编辑器与 Mermaid 甘特图编辑器。"
+      ],
+      "deepDives": [
+        {
+          "title": "Mermaid gitGraph 核心指令速查",
+          "body": "掌握 5 条类 Git 语句即可绘制绝大多数团队分支协作模型。",
+          "bullets": [
+            "commit id: \"说明\" tag: \"v1.0\" 添加带标签的提交节点。",
+            "branch 分支名 与 checkout 分支名 创建并切换分支。",
+            "merge 分支名 将目标分支合入当前所在分支。"
+          ],
+          "code": "gitGraph\n  commit id: \"init\"\n  branch feat\n  checkout feat\n  commit id: \"work\"\n  checkout main\n  merge feat tag: \"v1.0\""
         }
       ]
     }

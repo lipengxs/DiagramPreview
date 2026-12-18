@@ -6,18 +6,19 @@ type SqlTable = {
   relations: Array<{column: string; targetTable: string; targetColumn: string}>;
 };
 
-export async function renderSqlErDiagram(source: string) {
+export function convertSqlToMermaidEr(source: string) {
   const tables = parseTables(source);
   if (!tables.length) {
     throw new Error("Add at least one CREATE TABLE statement.");
   }
 
   const lines = ["erDiagram"];
+  let relationCount = 0;
 
   for (const table of tables) {
     lines.push(`  ${safeId(table.name)} {`);
     for (const column of table.columns) {
-      const flags = column.flags.length ? ` \"${column.flags.join(" ")}\"` : "";
+      const flags = column.flags.length ? ` "${column.flags.join(" ")}"` : "";
       lines.push(`    ${safeType(column.type)} ${safeId(column.name)}${flags}`);
     }
     lines.push("  }");
@@ -28,10 +29,20 @@ export async function renderSqlErDiagram(source: string) {
       lines.push(
         `  ${safeId(relation.targetTable)} ||--o{ ${safeId(table.name)} : ${safeId(relation.column)}`
       );
+      relationCount++;
     }
   }
 
-  return renderMermaid(lines.join("\n"));
+  return {
+    mermaid: lines.join("\n"),
+    tableCount: tables.length,
+    relationCount
+  };
+}
+
+export async function renderSqlErDiagram(source: string) {
+  const {mermaid} = convertSqlToMermaidEr(source);
+  return renderMermaid(mermaid);
 }
 
 function parseTables(source: string): SqlTable[] {

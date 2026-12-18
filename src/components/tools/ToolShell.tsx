@@ -308,6 +308,9 @@ export function ToolShell({tool, copy, relatedTools = []}: ToolShellProps) {
     "plantuml-to-drawio",
     "plantuml-to-mermaid",
     "drawio",
+    "drawio-to-mermaid",
+    "drawio-xml-decoder",
+    "sql-to-mermaid-er",
     "drawio-svg",
     "d2",
     "graphviz",
@@ -873,6 +876,9 @@ function renderErrorMessage(error: unknown, fallback: string, renderer: ToolRunt
     "mermaid-to-drawio": "Supported conversion focuses on Mermaid flowchart and sequence structures with explicit nodes, participants, and arrows.",
     "plantuml-to-drawio": "Supported conversion focuses on PlantUML actors, participants, components, classes, databases, and arrows.",
     "plantuml-to-mermaid": "Supported conversion focuses on PlantUML sequence, class, and component diagrams with standard actors, classes, and arrows.",
+    "drawio-to-mermaid": "Open or paste standard .drawio XML with basic shapes and connectors to generate Mermaid flowchart code.",
+    "drawio-xml-decoder": "Paste or upload compressed or uncompressed .drawio XML to decompress it into readable plain XML locally.",
+    "sql-to-mermaid-er": "Paste one or more SQL CREATE TABLE statements with PRIMARY KEY and REFERENCES foreign keys.",
     drawio: "Open .drawio or diagrams.net XML. This basic viewer supports flat pages with basic shapes and connectors.",
     "json-schema": "Paste a JSON Schema object with type, properties, required, enum, oneOf, anyOf, or allOf.",
     "json-schema-form": "Paste a JSON Schema object with non-empty properties so a form can be generated."
@@ -885,6 +891,9 @@ function renderErrorMessage(error: unknown, fallback: string, renderer: ToolRunt
     "mermaid-to-drawio": "当前转换优先支持 Mermaid flowchart 和 sequence 的显式节点、participant 与箭头。",
     "plantuml-to-drawio": "当前转换优先支持 PlantUML actor、participant、component、class、database 和箭头关系。",
     "plantuml-to-mermaid": "当前转换优先支持 PlantUML 时序图、类图与组件图中的常见 actor、class 与箭头关系。",
+    "drawio-to-mermaid": "请粘贴或打开包含基础图形与连线的 .drawio XML，以生成标准 Mermaid 流程图代码。",
+    "drawio-xml-decoder": "请粘贴压缩或未压缩的 .drawio XML，本地解压并格式化为可读明文 XML。",
+    "sql-to-mermaid-er": "请粘贴包含 PRIMARY KEY 与 REFERENCES 外键的 SQL CREATE TABLE 建表语句。",
     drawio: "请打开 .drawio 或 diagrams.net XML。基础版支持平面页面中的基础形状和连线。",
     "json-schema": "请粘贴包含 type、properties、required、enum、oneOf、anyOf 或 allOf 的 JSON Schema 对象。",
     "json-schema-form": "请粘贴包含非空 properties 的 JSON Schema 对象，才能生成表单。"
@@ -955,6 +964,8 @@ function getRendererCapabilities(renderer: ToolRuntimeConfig["renderer"]) {
     "plantuml-to-drawio",
     "plantuml-to-mermaid",
     "mermaid-to-drawio",
+    "drawio-to-mermaid",
+    "sql-to-mermaid-er",
     "drawio-svg",
     "terraform",
     "github-actions",
@@ -1143,6 +1154,39 @@ async function renderSource(
         svg,
         notices: result.notices,
         artifact: {filename: `${copyFileName("plantuml-converted")}.mmd`, mime: "text/plain;charset=utf-8", content: result.mermaid}
+      };
+    }
+    case "drawio-to-mermaid": {
+      const {convertDrawioXmlToMermaid} = await import("@/lib/renderers/drawio-to-mermaid");
+      const {renderMermaid} = await import("@/lib/renderers/mermaid");
+      const result = await convertDrawioXmlToMermaid(source);
+      const svg = await renderMermaid(result.mermaid);
+      return {
+        html: svg,
+        svg,
+        notices: result.notices,
+        artifact: {filename: `${copyFileName("drawio-converted")}.mmd`, mime: "text/plain;charset=utf-8", content: result.mermaid}
+      };
+    }
+    case "drawio-xml-decoder": {
+      const {decodeDrawioXml} = await import("@/lib/renderers/drawio-xml-decoder");
+      const result = await decodeDrawioXml(source);
+      return {
+        html: result.html,
+        notices: result.notices,
+        artifact: {filename: `${copyFileName("drawio-decoded")}.xml`, mime: "application/xml;charset=utf-8", content: result.xml}
+      };
+    }
+    case "sql-to-mermaid-er": {
+      const {convertSqlToMermaidEr} = await import("@/lib/renderers/sql");
+      const {renderMermaid} = await import("@/lib/renderers/mermaid");
+      const result = convertSqlToMermaidEr(source);
+      const svg = await renderMermaid(result.mermaid);
+      return {
+        html: svg,
+        svg,
+        notices: [`Converted ${result.tableCount} SQL table(s) and ${result.relationCount} relationship(s) into Mermaid erDiagram syntax.`],
+        artifact: {filename: `${copyFileName("sql-er-diagram")}.mmd`, mime: "text/plain;charset=utf-8", content: result.mermaid}
       };
     }
     case "mermaid-to-drawio": {

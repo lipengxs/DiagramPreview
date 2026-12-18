@@ -241,6 +241,367 @@ const toolIntent: Partial<Record<ToolSlug, SeoToolIntent>> = {
       workflow: "Documentación visual de contratos Protobuf",
       workflowBody: "Visualiza messages y services juntos, revisa el riesgo de cambios incompatibles y enlaza el resultado desde la documentación de la API o del SDK."
     }
+  },
+  "mermaid-to-png": {
+    workflowSlug: "technical-publishing-preview-workflow",
+    en: {
+      intent: "Turn Mermaid diagrams into crisp 2x/3x PNG images with white or transparent backgrounds for slides, PRs, and wikis.",
+      bestFor: ["PowerPoint & Google Slides", "Jira, Slack, and Confluence attachments", "ChatGPT/Claude Mermaid snapshots"],
+      notFor: ["Vector editing in Figma (use Mermaid to SVG)", "Interactive drag-and-drop editing (use Mermaid to draw.io)"],
+      failureModes: ["Unquoted special characters in node labels", "Markdown ```mermaid fences pasted verbatim", "Extremely wide graphs exceeding 8192px"],
+      workflow: "Publishing Mermaid images cleanly",
+      workflowBody: "Validate Mermaid syntax live, choose 2x/3x scale and optional transparent background, then export crisp PNG."
+    },
+    zh: {
+      intent: "将 Mermaid 代码在浏览器本地导出为 2x/3x 高清 PNG（支持透明底），直接用于 PPT、PR 和团队文档。",
+      bestFor: ["PPT 与汇报胶片", "飞书/钉钉/Jira/Confluence 配图", "AI 生成 Mermaid 的快速出图"],
+      notFor: ["需要导入 Figma 改矢量路径（改用 Mermaid 转 SVG）", "需要同事拖拽改排版（改用 Mermaid 转 draw.io）"],
+      failureModes: ["节点文案含特殊符号未加引号", "复制时带入了 ```mermaid 代码围栏", "超大图单边超过 8192px 需拆分"],
+      workflow: "技术文档配图发布流程",
+      workflowBody: "先实时核对 Mermaid 排版，选择 2x/3x 倍率与透明底开关，再一键导出高清 PNG。"
+    }
+  },
+  "mermaid-to-svg": {
+    workflowSlug: "technical-publishing-preview-workflow",
+    en: {
+      intent: "Export Mermaid diagrams as resolution-independent SVG vectors for documentation sites, Git repos, and Figma.",
+      bestFor: ["VitePress / Docusaurus / Mintlify docs", "Importing diagrams into Figma or Illustrator", "Retina & print-sharp vector diagrams"],
+      notFor: ["Chat apps that block SVG uploads (use Mermaid to PNG)", "Editable diagrams.net files (use Mermaid to draw.io)"],
+      failureModes: ["Long unwrapped labels overflowing boxes", "Missing diagram type header on line 1"],
+      workflow: "Vector documentation publishing",
+      workflowBody: "Keep .mmd source in Git, preview layout here, and commit clean SVG assets alongside documentation."
+    },
+    zh: {
+      intent: "将 Mermaid 图表导出为无损缩放的 SVG 矢量文件，适合文档站、Git 仓库和 Figma 二次精修。",
+      bestFor: ["VitePress / Docusaurus / 语雀文档站", "拖入 Figma 或 Illustrator 做品牌配色", "高分屏与打印场景"],
+      notFor: ["不支持上传 SVG 的聊天软件（改用 Mermaid 转 PNG）", "需要非研发拖拽修改（改用 Mermaid 转 draw.io）"],
+      failureModes: ["长文本未换行导致文字溢出节点框", "首行遗漏图表类型声明"],
+      workflow: "矢量技术文档发布流程",
+      workflowBody: "在 Git 中保留 .mmd 源码，预览确认排版后导出干净的 SVG 矢量文件。"
+    }
+  },
+  "mermaid-to-pdf": {
+    workflowSlug: "technical-publishing-preview-workflow",
+    en: {
+      intent: "Convert Mermaid flowcharts, sequence diagrams, and Gantt charts into clean printable PDF handouts.",
+      bestFor: ["Formal RFCs and vendor proposals", "Printable sprint Gantt schedules", "Compliance & audit archives"],
+      notFor: ["Web embeds (use SVG or PNG)", "Collaborative diagram editing (use draw.io)"],
+      failureModes: ["Using Portrait mode for wide LR flowcharts", "Leaving browser print headers/footers enabled"],
+      workflow: "Print-ready technical publishing",
+      workflowBody: "Verify diagram readability, match Landscape/Portrait orientation, and save clean vector PDF."
+    },
+    zh: {
+      intent: "将 Mermaid 流程图、时序图与甘特图导出为高清可打印 PDF，适合正式评审与归档。",
+      bestFor: ["正式技术方案与招投标附件", "线下评审会打印甘特图", "合规与审计文档归档"],
+      notFor: ["网页嵌入（改用 SVG/PNG）", "多人在线拖拽编辑（改用 draw.io）"],
+      failureModes: ["宽幅横向流程图误选纵向纸张", "未在浏览器打印面板关闭页眉页脚"],
+      workflow: "正式文档打印与发布流程",
+      workflowBody: "先核对图表布局，按宽高比匹配横向/纵向纸张，再导出清晰矢量 PDF。"
+    }
+  },
+  "drawio-to-png": {
+    workflowSlug: "open-drawio-file-online",
+    en: {
+      intent: "Open compressed or multi-page .drawio files locally in the browser and export the selected page to 2x/3x PNG.",
+      bestFor: ["Exporting .drawio attachments without desktop apps", "Extracting one tab from multi-page files", "Private local rendering with zero upload"],
+      notFor: ["Complex custom icon libraries or swimlanes", "Full visual editing (use diagrams.net)"],
+      failureModes: ["Unsupported custom stencil libraries block image export", "Files above 2 MiB or 20 pages exceed browser limits"],
+      workflow: "Local draw.io inspection and export",
+      workflowBody: "Open .drawio locally, pick the target page, choose 2x/3x PNG scale, and download without uploading."
+    },
+    zh: {
+      intent: "在浏览器本地打开压缩或多页 .drawio 文件，直接将当前页导出为 2x/3x 高清 PNG，全程零上传。",
+      bestFor: ["免装客户端导出 .drawio 配图", "从多页架构文件中单页导出 PNG", "保护内网架构隐私的本地转换"],
+      notFor: ["包含复杂自定义图标库或泳道图的文件", "完整可视化拖拽编辑（使用 diagrams.net）"],
+      failureModes: ["暂不支持的自定义图形会提示并阻止导出残缺图", "超过 2 MiB 或 20 页的文件超限"],
+      workflow: "本地 draw.io 检查与导出流程",
+      workflowBody: "本地选择 .drawio 文件，切换目标页面，选择 2x/3x 与透明底开关一键下载。"
+    }
+  },
+  "drawio-to-mermaid": {
+    workflowSlug: "mermaid-to-drawio-documentation-workflow",
+    en: {
+      intent: "Convert standard .drawio XML flowcharts back into clean, Git-diffable Mermaid flowchart syntax locally.",
+      bestFor: ["Migrating legacy .drawio diagrams into GitHub Markdown", "Turning visual boxes into AI-editable Mermaid code", "Completing Mermaid <-> draw.io workflows"],
+      notFor: ["Freeform illustrations, custom icons, or swimlanes", "Exact pixel-position preservation"],
+      failureModes: ["Unconnected floating text labels are skipped", "Multi-page files convert the first supported page only"],
+      workflow: "Bidirectional Mermaid and draw.io workflow",
+      workflowBody: "Decompress and convert .drawio shapes to Mermaid, review the rendered preview, and commit .mmd to Git."
+    },
+    zh: {
+      intent: "在浏览器本地将标准 .drawio XML 流程图转换为干净、可 Git Diff 评审的 Mermaid 源码。",
+      bestFor: ["历史 .drawio 迁移至 GitHub Markdown", "将可视化方框转为可供 AI 修改的 Mermaid 代码", "打通 Mermaid ↔ draw.io 双向工作流"],
+      notFor: ["自由插画、自定义图标库或复杂泳道图", "要求逐像素还原原始坐标排版"],
+      failureModes: ["未连接端点的游离连线会被提示跳过", "多页文件默认转换首个包含有效图形的页面"],
+      workflow: "Mermaid 与 draw.io 双向文档工作流",
+      workflowBody: "本地解析 .drawio 生成 Mermaid，预览验证后下载 .mmd 纳入代码仓库维护。"
+    }
+  },
+  "drawio-xml-decoder": {
+    workflowSlug: "open-drawio-file-online",
+    en: {
+      intent: "Decompress base64 raw-deflate .drawio pages into pretty-printed plain XML locally for Git diffs and auditing.",
+      bestFor: ["Making compressed .drawio files readable in Git PRs", "Auditing mxCell IDs and external links", "Preparing plain XML for scripts"],
+      notFor: ["Visual diagram editing", "Files containing unsafe DOCTYPE/ENTITY declarations"],
+      failureModes: ["Truncated base64 payloads fail raw-deflate inflation", "Invalid XML tags outside <mxfile>"],
+      workflow: "Draw.io XML inspection workflow",
+      workflowBody: "Decode compressed XML locally, inspect structure, and download clean indented XML."
+    },
+    zh: {
+      intent: "在浏览器本地将压缩的 .drawio 页面解压并缩进格式化为可读明文 XML，方便 Git Diff 与安全审计。",
+      bestFor: ["把压缩 .drawio 转为可代码评审的明文 XML", "排查 mxCell 节点与外部图片链接", "为自动化脚本准备明文 XML"],
+      notFor: ["可视化拖拽画图", "包含 DOCTYPE/ENTITY 的非安全 XML"],
+      failureModes: ["截断的 base64 压缩串会导致解压报错", "缺少合法 <mxfile> 或 <mxGraphModel> 根节点"],
+      workflow: "Draw.io XML 本地检查工作流",
+      workflowBody: "本地解压压缩页面，查看明文结构并一键下载格式化后的 XML。"
+    }
+  },
+  "plantuml-to-svg": {
+    workflowSlug: "technical-publishing-preview-workflow",
+    en: {
+      intent: "Render PlantUML (.puml) diagrams into sanitized, scalable SVG vectors without local Java or Graphviz.",
+      bestFor: ["UML sequence, class, and component docs", "Web wikis and Figma imports", "Validating .puml syntax online"],
+      notFor: ["Secrets or private credentials (uses public PlantUML service)", "Offline air-gapped environments"],
+      failureModes: ["Missing @startuml / @enduml delimiters", "Remote !include URLs not reachable by the public server"],
+      workflow: "PlantUML documentation export workflow",
+      workflowBody: "Preview .puml online, export sanitized SVG or 2x PNG, and keep raw .puml in version control."
+    },
+    zh: {
+      intent: "免装 Java 与 Graphviz，在线将 PlantUML (.puml) 渲染并导出为经过安全清理的矢量 SVG。",
+      bestFor: ["UML 时序图、类图与组件图文档", "文档站嵌入与 Figma 导入", "在线校验 .puml 语法"],
+      notFor: ["包含真实密钥或机密信息的图（依赖公共 PlantUML 服务）", "纯内网断网环境"],
+      failureModes: ["缺少 @startuml / @enduml 起止标记", "依赖不可达远程 !include 文件"],
+      workflow: "PlantUML 文档导出工作流",
+      workflowBody: "在线预览并核对 .puml，导出安全清理后的 SVG 或 2x PNG，并保留源码在 Git 中。"
+    }
+  },
+  "plantuml-to-png": {
+    workflowSlug: "technical-publishing-preview-workflow",
+    en: {
+      intent: "Convert PlantUML (.puml) diagrams directly into 2x/3x high-resolution PNG images with optional transparent background.",
+      bestFor: ["Slide decks and stakeholder reviews", "Slack, Jira, and Confluence attachments", "Dark-mode slides using transparent PNG"],
+      notFor: ["Private secrets (uses public PlantUML render service)", "Vector editing (use PlantUML to SVG)"],
+      failureModes: ["Missing @startuml / @enduml boundaries", "Syntax errors block PNG download until fixed"],
+      workflow: "High-res UML image publishing",
+      workflowBody: "Paste .puml, select 2x/3x scale and transparent option, and download crisp PNG instantly."
+    },
+    zh: {
+      intent: "在线将 PlantUML (.puml) 一键导出为 2x/3x 高清 PNG 图片，支持透明背景，免装 Java。",
+      bestFor: ["汇报 PPT 与架构评审", "飞书、钉钉、Jira、Confluence 配图", "深色胶片透明底配图"],
+      notFor: ["包含敏感密钥的内容（使用公共 PlantUML 服务）", "矢量二次编辑（改用 PlantUML 转 SVG）"],
+      failureModes: ["漏写 @startuml / @enduml 边界", "存在语法错误时会禁用图片导出直至修复"],
+      workflow: "高清 UML 配图发布工作流",
+      workflowBody: "粘贴 .puml，选择 2x/3x 倍率与透明底开关，一键导出高清无水印 PNG。"
+    }
+  },
+  "plantuml-to-mermaid": {
+    workflowSlug: "ai-generated-mermaid-workflow",
+    en: {
+      intent: "Migrate legacy PlantUML sequence, class, and component diagrams into GitHub-native Mermaid syntax locally.",
+      bestFor: ["Moving .puml docs to GitHub, GitLab, or Notion", "Dropping Java/Graphviz CI build steps", "Making UML editable in Mermaid"],
+      notFor: ["Heavily styled skinparam diagrams needing identical visual themes", "Unsupported PlantUML mindmap/salt wireframes"],
+      failureModes: ["Styling directives (skinparam, !theme) are skipped with notices", "Complex macros/includes should be expanded first"],
+      workflow: "PlantUML to Mermaid migration workflow",
+      workflowBody: "Convert .puml locally, verify the live Mermaid preview, download .mmd, and embed natively in Markdown."
+    },
+    zh: {
+      intent: "在浏览器本地将历史 PlantUML 时序图、类图与组件图迁移为 GitHub 原生支持的 Mermaid 源码。",
+      bestFor: ["将 .puml 文档迁移到 GitHub/GitLab/Notion", "去掉 CI 中的 Java/Graphviz 依赖", "让历史 UML 支持 AI 改图"],
+      notFor: ["要求严格保留 skinparam 自定义配色的图", "非标准 PlantUML 线框图（salt）"],
+      failureModes: ["skinparam / !theme 等样式指令会被自动跳过并在提示栏列出", "复杂宏或 !include 需先展开"],
+      workflow: "PlantUML 迁移 Mermaid 工作流",
+      workflowBody: "本地转换 .puml 并实时验证 Mermaid 渲染效果，下载 .mmd 直接嵌入 Markdown。"
+    }
+  },
+  "sql-to-mermaid-er": {
+    workflowSlug: "schema-visualization-workflow",
+    en: {
+      intent: "Generate paste-ready Mermaid erDiagram code directly from SQL CREATE TABLE statements and foreign keys.",
+      bestFor: ["Documenting PostgreSQL/MySQL/SQLite migrations in READMEs", "Checking PK/FK links visually before deploy", "Exporting .mmd + 2x PNG ERDs"],
+      notFor: ["ALTER TABLE-only scripts without CREATE TABLE", "Stored procedures or triggers"],
+      failureModes: ["Missing semicolons after CREATE TABLE blocks", "Foreign keys defined only in separate ALTER statements"],
+      workflow: "Database schema documentation workflow",
+      workflowBody: "Paste SQL DDL, verify table relations visually, and download .mmd Mermaid erDiagram code for docs."
+    },
+    zh: {
+      intent: "从 SQL CREATE TABLE 建表语句与外键自动生成可直接粘贴的 Mermaid erDiagram 代码并实时预览。",
+      bestFor: ["把 PostgreSQL/MySQL/SQLite 迁移脚本生成 README ER 图", "上线前直观核对主外键", "同步导出 .mmd 与 2x PNG"],
+      notFor: ["仅含 ALTER TABLE 缺少 CREATE TABLE 的脚本", "存储过程或触发器解析"],
+      failureModes: ["建表语句末尾缺少分号", "外键写在独立 ALTER TABLE 中未被内联识别"],
+      workflow: "数据库 Schema 文档化工作流",
+      workflowBody: "粘贴 SQL DDL，可视化核对表关系后下载 .mmd 代码直接放入 Git 文档。"
+    }
+  },
+  "d2-preview": {
+    workflowSlug: "devops-config-visualization-workflow",
+    en: {
+      intent: "Preview flat D2 architecture diagrams with readable node labels and directed -> arrows directly in the browser.",
+      bestFor: ["Fast D2 topology checks without CLI install", "Clean service maps in docs and RFCs", "Exporting SVG or 2x PNG"],
+      notFor: ["Nested D2 containers, custom themes, or sequence_diagram shapes (use official D2 CLI)", "Graphs over 100 nodes or 200 edges"],
+      failureModes: ["Container braces { } or .style.* directives trigger explicit subset errors", "Bidirectional <-> arrows are outside the flat subset"],
+      workflow: "Declarative architecture diagram workflow",
+      workflowBody: "Draft flat service topologies in D2, preview live, and export SVG or 2x PNG for architecture reviews."
+    },
+    zh: {
+      intent: "免装 D2 CLI，在浏览器在线预览基础平面 D2 架构图的节点、标签与 -> 有向调用关系。",
+      bestFor: ["快速核对 D2 服务拓扑", "技术方案与 RFC 架构配图", "一键导出 SVG 与 2x PNG"],
+      notFor: ["嵌套容器、自定义样式或 D2 时序图（需官方 D2 CLI）", "超过 100 节点或 200 连线的超大图"],
+      failureModes: ["包含花括号容器或 .style.* 属性会明确提示不支持", "双向 <-> 箭头超出当前基础子集"],
+      workflow: "声明式架构图评审工作流",
+      workflowBody: "用简洁 D2 文本编写服务拓扑，实时预览确认后导出 SVG 或 2x PNG。"
+    }
+  },
+  "mermaid-flowchart-editor": {
+    workflowSlug: "ai-generated-mermaid-workflow",
+    en: {
+      intent: "Author and validate Mermaid flowchart TD/LR decision trees, approval workflows, and CI/CD pipelines live.",
+      bestFor: ["Backend decision & retry logic", "Approval and escalation flows", "Exporting to PNG, SVG, or draw.io"],
+      notFor: ["Pixel-perfect custom graphic design"],
+      failureModes: ["Unescaped parentheses or quotes inside [labels]", "Mixing TD and LR syntax inconsistently"],
+      workflow: "Flowchart authoring to export",
+      workflowBody: "Draft flowchart syntax live, fix any syntax errors with AI Fixer, and export PNG/SVG or draw.io."
+    },
+    zh: {
+      intent: "在线编写与验证 Mermaid flowchart TD/LR 决策树、审批流与 CI/CD 流水线并一键导出。",
+      bestFor: ["后端鉴权与异常处理分支", "审批与故障升级流程", "导出 PNG、SVG 或 draw.io"],
+      notFor: ["像素级自定义平面插画设计"],
+      failureModes: ["节点标签内含未转义括号或引号", "忘记在首行声明 flowchart LR / TD"],
+      workflow: "流程图编写与导出工作流",
+      workflowBody: "实时编写流程图，遇报错可一键跳转 AI 修复，完成后导出 PNG/SVG 或转 draw.io。"
+    }
+  },
+  "mermaid-sequence-diagram": {
+    workflowSlug: "api-debugging-sequence-diagram",
+    en: {
+      intent: "Model API request lifelines, OAuth handshakes, async webhooks, and alt/else error branches in Mermaid.",
+      bestFor: ["REST/RPC/Webhook call ordering", "Auth & payment sequence RFCs", "Incident timeline postmortems"],
+      notFor: ["Static entity-relationship modeling (use Mermaid ER Diagram)"],
+      failureModes: ["Unclosed alt/else/loop blocks missing end", "Wrong arrow syntax instead of ->> or -->>"],
+      workflow: "API sequence documentation workflow",
+      workflowBody: "Declare participants cleanly, map happy and failure branches, and export crisp SVG or 2x PNG."
+    },
+    zh: {
+      intent: "使用 Mermaid sequenceDiagram 清晰呈现 API 调用链、OAuth 握手、异步 Webhook 与异常分支。",
+      bestFor: ["微服务接口调用时序对齐", "支付与鉴权方案 RFC", "线上故障时间线复盘"],
+      notFor: ["静态数据库表建模（改用 Mermaid ER 图）"],
+      failureModes: ["alt/else/loop 代码块漏写 end", "箭头误写而非标准的 ->> / -->>"],
+      workflow: "API 时序文档工作流",
+      workflowBody: "顶部显式声明参与者顺序，补齐正常与异常分支，一键导出高清 SVG 或 2x PNG。"
+    }
+  },
+  "mermaid-er-diagram": {
+    workflowSlug: "schema-visualization-workflow",
+    en: {
+      intent: "Design relational database entities, PK/FK columns, and crow-foot cardinality using Mermaid erDiagram.",
+      bestFor: ["Relational schema design reviews", "SaaS multi-tenant & RBAC data models", "Markdown-native ERDs"],
+      notFor: ["Generating live SQL migrations directly"],
+      failureModes: ["Invalid cardinality connectors", "Spaces inside entity or column names"],
+      workflow: "Database ERD review workflow",
+      workflowBody: "Model tables and foreign keys in erDiagram, verify cardinality visually, and export SVG or 2x PNG."
+    },
+    zh: {
+      intent: "使用 Mermaid erDiagram 语法设计关系型数据库表结构、主外键约束与乌鸦脚基数关系。",
+      bestFor: ["数据库表结构评审", "SaaS 多租户与 RBAC 权限建模", "Git 原生 Markdown ER 图"],
+      notFor: ["直接替代数据库迁移脚本执行"],
+      failureModes: ["基数符号拼写错误", "实体名或字段名中包含非法空格"],
+      workflow: "数据库 ER 图评审工作流",
+      workflowBody: "用 erDiagram 梳理表与外键，实时预览确认关系后导出 SVG 或 2x PNG。"
+    }
+  },
+  "mermaid-gantt-chart": {
+    workflowSlug: "technical-publishing-preview-workflow",
+    en: {
+      intent: "Plan software releases, sprints, and migration cutovers in plain-text Mermaid gantt syntax.",
+      bestFor: ["Engineering RFC timelines", "Critical-path & milestone tracking", "Exporting PDF/PNG schedules"],
+      notFor: ["Interactive resource-leveling spreadsheets"],
+      failureModes: ["Mismatched dateFormat vs task date strings", "Referencing an undefined task ID in after <id>"],
+      workflow: "Release schedule publishing",
+      workflowBody: "Define sections, dependencies, and milestones, preview live, and export PDF or 2x PNG."
+    },
+    zh: {
+      intent: "使用纯文本 Mermaid gantt 语法规划软件版本发布、双周迭代与数据库迁移排期。",
+      bestFor: ["技术 RFC 排期时间线", "关键路径与里程碑跟踪", "导出 PDF/PNG 汇报排期"],
+      notFor: ["复杂工时与资源负载电子表格"],
+      failureModes: ["任务日期格式与 dateFormat 不一致", "after <id> 引用了未定义的任务 ID"],
+      workflow: "发布排期文档化工作流",
+      workflowBody: "按阶段划分 section、串联任务依赖与里程碑，实时预览后导出 PDF 或 2x PNG。"
+    }
+  },
+  "mermaid-class-diagram": {
+    workflowSlug: "schema-visualization-workflow",
+    en: {
+      intent: "Author UML class models, interfaces, inheritance, and composition relationships in Mermaid classDiagram.",
+      bestFor: ["DDD aggregates & domain models", "Interface & design pattern RFCs", "Codebase onboarding docs"],
+      notFor: ["Relational SQL tables (use Mermaid ER Diagram)"],
+      failureModes: ["Confusing inheritance (<|--) with realization (<|..)", "Unclosed class braces"],
+      workflow: "Domain model documentation",
+      workflowBody: "Draft classes and UML relations, preview live, and export SVG or 2x PNG."
+    },
+    zh: {
+      intent: "使用 Mermaid classDiagram 编写 UML 类图，清晰表达接口、继承、组合与领域聚合关系。",
+      bestFor: ["DDD 聚合根与领域模型设计", "接口抽象与设计模式 RFC", "新人代码库架构导览"],
+      notFor: ["关系型数据库表建模（改用 Mermaid ER 图）"],
+      failureModes: ["混淆继承（<|--）与接口实现（<|..）箭头", "类定义花括号未闭合"],
+      workflow: "领域模型文档化工作流",
+      workflowBody: "编写类与 UML 关系，实时预览核对后导出矢量 SVG 或 2x PNG。"
+    }
+  },
+  "mermaid-state-diagram": {
+    workflowSlug: "ai-generated-mermaid-workflow",
+    en: {
+      intent: "Model finite state machines, order lifecycles, and connection states using Mermaid stateDiagram-v2.",
+      bestFor: ["Order & payment status audits", "UI async state machines", "Protocol & worker lifecycle specs"],
+      notFor: ["Multi-actor message sequences (use Mermaid Sequence Diagram)"],
+      failureModes: ["Missing [*] start or terminal markers", "Illegal state names with spaces instead of aliases"],
+      workflow: "State machine review workflow",
+      workflowBody: "Map every valid transition and trigger event, check dead-end states visually, and export SVG/PNG."
+    },
+    zh: {
+      intent: "使用 Mermaid stateDiagram-v2 梳理有限状态机、订单生命周期与连接协议状态流转。",
+      bestFor: ["支付与订单状态机评审", "前端复杂交互状态设计", "协议与异步任务状态规范"],
+      notFor: ["多角色消息调用时序（改用 Mermaid 时序图）"],
+      failureModes: ["漏标 [*] 起止状态", "状态名含空格未定义别名"],
+      workflow: "状态机评审工作流",
+      workflowBody: "完整列出状态流转边与触发事件，提前排查死状态并导出 SVG/PNG。"
+    }
+  },
+  "mermaid-mindmap-editor": {
+    workflowSlug: "technical-publishing-preview-workflow",
+    en: {
+      intent: "Turn indented outlines into clean Mermaid mindmaps for roadmaps, architecture trees, and study notes.",
+      bestFor: ["Product roadmaps in Markdown", "System decomposition brainstorming", "RFC review checklists"],
+      notFor: ["Directed process flows with arrows (use Mermaid Flowchart)"],
+      failureModes: ["Inconsistent indentation or mixing tabs and spaces", "Defining more than one root node"],
+      workflow: "Mindmap authoring and export",
+      workflowBody: "Keep uniform 2-space indentation under one root, preview live, and export transparent 2x PNG or SVG."
+    },
+    zh: {
+      intent: "将缩进大纲秒变清晰 Mermaid 思维导图，适合产品路线图、系统模块拆解与知识整理。",
+      bestFor: ["Markdown 维护产品规划脑图", "系统架构头脑风暴", "RFC 评审检查树"],
+      notFor: ["带条件分支的有向流程（改用 Mermaid 流程图）"],
+      failureModes: ["缩进不一致或混用 Tab 与空格", "定义了多个根节点"],
+      workflow: "思维导图编写与导出流程",
+      workflowBody: "在唯一根节点下保持 2 空格一致缩进，实时预览并导出透明底 2x PNG 或 SVG。"
+    }
+  },
+  "mermaid-gitgraph-editor": {
+    workflowSlug: "devops-config-visualization-workflow",
+    en: {
+      intent: "Visualize Git branches, commits, merges, hotfixes, and release tags using Mermaid gitGraph syntax.",
+      bestFor: ["CONTRIBUTING.md branching guides", "GitFlow vs Trunk-Based comparisons", "Release & hotfix onboarding"],
+      notFor: ["CI/CD pipeline stages (use Mermaid Flowchart or GitHub Actions diagram)"],
+      failureModes: ["Merging a branch that was never created", "Checking out before creating the branch"],
+      workflow: "Git workflow documentation",
+      workflowBody: "Model your exact branch/merge/tag sequence, preview live, and embed in repository docs."
+    },
+    zh: {
+      intent: "使用 Mermaid gitGraph 可视化团队 Git 分支策略、提交、合并、热修复与发布版本号 Tag。",
+      bestFor: ["CONTRIBUTING.md 分支协作规范", "GitFlow 与主干开发模式对比", "发版与 Hotfix 培训文档"],
+      notFor: ["CI/CD 构建部署流水线（改用流程图或 GitHub Actions 图）"],
+      failureModes: ["merge 了尚未创建的分支", "在 branch 创建前执行了 checkout"],
+      workflow: "Git 协作规范文档化流程",
+      workflowBody: "还原团队真实切分支、合并与打 Tag 顺序，实时预览并嵌入仓库文档。"
+    }
   }
 };
 

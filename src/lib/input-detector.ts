@@ -19,11 +19,14 @@ export function acceptsDetectedInput(slug: ToolSlug, detected: InputDetection): 
       "mermaid-sequence-diagram",
       "mermaid-class-diagram",
       "mermaid-state-diagram",
+      "mermaid-mindmap-editor",
+      "mermaid-gitgraph-editor",
       "mermaid-er-diagram",
       "mermaid-gantt-chart"
     ],
-    "plantuml-preview": ["plantuml-to-drawio", "plantuml-to-svg", "plantuml-to-mermaid"],
-    "drawio-preview": ["drawio-to-svg", "drawio-to-png"],
+    "plantuml-preview": ["plantuml-to-drawio", "plantuml-to-svg", "plantuml-to-png", "plantuml-to-mermaid"],
+    "drawio-preview": ["drawio-to-svg", "drawio-to-png", "drawio-to-mermaid", "drawio-xml-decoder"],
+    "sql-to-er-diagram": ["sql-to-mermaid-er"],
     "json-schema-visualizer": ["json-schema-form-preview"]
   };
   return compatibleTools[detected.slug]?.includes(slug) ?? false;
