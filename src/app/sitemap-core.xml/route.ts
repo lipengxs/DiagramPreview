@@ -88,6 +88,17 @@ export function GET() {
     });
   }
 
+  for (const locale of seoSubmissionHomeLocales) {
+    for (const suite of ["studio", "diagram-diff", "batch-converter"]) {
+      entries.push({
+        url: `${siteConfig.url}/${locale}/${suite}`,
+        lastModified: new Date("2026-12-19"),
+        changeFrequency: "weekly",
+        priority: 0.92
+      });
+    }
+  }
+
   return sitemapResponse(entries);
 }
 

@@ -41,6 +41,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
 
     if (templateIndexableLocales.includes(locale)) {
+      for (const suite of ["studio", "diagram-diff", "batch-converter"]) {
+        urls.push({
+          url: `${siteConfig.url}/${locale}/${suite}`,
+          lastModified: latestContentDate,
+          changeFrequency: "weekly",
+          priority: 0.9
+        });
+      }
+
       urls.push({
         url: `${siteConfig.url}/${locale}/templates`,
         lastModified: latestContentDate,

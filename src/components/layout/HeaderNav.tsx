@@ -15,6 +15,9 @@ export function HeaderNav() {
   return (
     <nav className="order-3 flex w-full gap-1 overflow-x-auto text-sm text-slate-300 md:order-none md:ml-5 md:w-auto md:flex-1">
       <ToolsMegaMenu />
+      <Link href="/studio" className="whitespace-nowrap rounded-md px-3 py-2 font-semibold text-blue-300 hover:bg-slate-800 hover:text-white">
+        {locale.startsWith("zh") ? "工作台 Studio" : "Studio"}
+      </Link>
       <Link href="/converters" className="whitespace-nowrap rounded-md px-3 py-2 hover:bg-slate-800 hover:text-white">
         {t("common.nav.converters")}
       </Link>

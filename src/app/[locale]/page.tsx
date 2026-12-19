@@ -74,6 +74,7 @@ export default async function HomePage({params}: HomePageProps) {
 
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 lg:px-8">
         <PrimaryTasks locale={locale} />
+        <SuiteShortcutStrip locale={locale} />
         <DiagramShortcutStrip locale={locale} />
         <FavoriteTools
           tools={searchTools}
@@ -192,6 +193,51 @@ function HomeSection({title, children}: {title: string; children: ReactNode}) {
     <section>
       <h2 className="mb-4 text-xl font-bold text-ink">{title}</h2>
       {children}
+    </section>
+  );
+}
+
+function SuiteShortcutStrip({locale}: {locale: Locale}) {
+  const zh = locale.startsWith("zh");
+  const suites = [
+    {
+      href: "/studio",
+      badge: "Studio",
+      title: zh ? "多图项目工作台" : "Multi-Diagram Studio",
+      body: zh ? "在一个本地项目里同时管理多张 Mermaid/D2/SQL 图，一键打包导出 ZIP。" : "Manage Mermaid, D2, SQL, and PlantUML tabs in one local project and export a complete ZIP pack."
+    },
+    {
+      href: "/diagram-diff",
+      badge: "PR Diff",
+      title: zh ? "可视化图表 Diff 评审器" : "Visual Diagram Diff",
+      body: zh ? "并排对比变更前后的架构与表结构，自动生成 GitHub PR 评审摘要。" : "Compare Before vs After Mermaid, PlantUML, or SQL schemas and copy a GitHub PR review summary."
+    },
+    {
+      href: "/batch-converter",
+      badge: "Batch ZIP",
+      title: zh ? "批量迁移转换工作台" : "Batch Migration Hub",
+      body: zh ? "一次拖入多份文件本地批量互转，附带迁移报告一键打包下载。" : "Bulk-convert up to 50 local PlantUML, Draw.io, Mermaid, or SQL files into one ZIP archive."
+    }
+  ];
+
+  return (
+    <section>
+      <h2 className="mb-4 text-xl font-bold text-ink">{zh ? "体系化开发者工作套件" : "Systematic developer diagram suites"}</h2>
+      <div className="grid gap-4 md:grid-cols-3">
+        {suites.map((suite) => (
+          <Link
+            key={suite.href}
+            href={suite.href}
+            className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition hover:border-primary hover:bg-blue-50"
+          >
+            <span className="inline-block rounded bg-blue-50 px-2 py-0.5 text-xs font-semibold text-primary">
+              {suite.badge}
+            </span>
+            <h3 className="mt-3 text-base font-bold text-ink">{suite.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{suite.body}</p>
+          </Link>
+        ))}
+      </div>
     </section>
   );
 }

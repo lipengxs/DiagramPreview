@@ -18,10 +18,16 @@ const EXPECTED_CORE_PATHS = [
   "/en/blog/chatgpt-mermaid-preview-workflow",
   "/en/blog/api-debugging-preview-har-postman-openapi",
   "/en/blog/schema-preview-workflow-json-schema-zod-typescript",
-  "/en/blog/plantuml-to-drawio-editable-diagram"
+  "/en/blog/plantuml-to-drawio-editable-diagram",
+  "/en/studio",
+  "/en/diagram-diff",
+  "/en/batch-converter",
+  "/zh-CN/studio",
+  "/zh-CN/diagram-diff",
+  "/zh-CN/batch-converter"
 ];
 const EXPECTED_CORE_URLS = EXPECTED_CORE_PATHS.length;
-if (EXPECTED_CORE_URLS !== 75) throw new Error("The reviewed core search list must contain 75 URLs.");
+if (EXPECTED_CORE_URLS !== 81) throw new Error("The reviewed core search list must contain 81 URLs.");
 const baseUrl = normalizeBaseUrl(process.argv[2] || process.env.SITE_URL || DEFAULT_BASE_URL);
 const failures = [];
 const pageCache = new Map();
