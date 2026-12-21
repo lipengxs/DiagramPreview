@@ -99,6 +99,15 @@ export function GET() {
     }
   }
 
+  for (const suite of ["studio", "diagram-diff"]) {
+    entries.push({
+      url: `${siteConfig.url}/ru/${suite}`,
+      lastModified: new Date("2026-12-20"),
+      changeFrequency: "weekly",
+      priority: 0.88
+    });
+  }
+
   return sitemapResponse(entries);
 }
 

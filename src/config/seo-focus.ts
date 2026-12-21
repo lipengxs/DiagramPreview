@@ -56,7 +56,7 @@ export const seoCoreToolSlugs: ToolSlug[] = [
 
 export type SeoSubmissionTargets = Partial<Record<Locale, ToolSlug[]>>;
 
-export const seoSubmissionLocales: Locale[] = ["en", "zh-CN", "es", "fr", "de"];
+export const seoSubmissionLocales: Locale[] = ["en", "zh-CN", "es", "fr", "de", "ru"];
 
 export const seoSubmissionHomeLocales: Locale[] = ["en", "zh-CN"];
 
@@ -127,7 +127,8 @@ export const seoSubmissionToolSlugsByLocale: SeoSubmissionTargets = {
   ],
   es: ["protobuf-schema-visualizer", "drawio-preview"],
   fr: ["openapi-to-sequence"],
-  de: ["drawio-preview"]
+  de: ["drawio-preview"],
+  ru: ["mermaid-preview", "plantuml-preview", "drawio-preview", "mermaid-to-drawio", "mermaid-to-png"]
 };
 
 export const seoSubmissionWorkflowSlugs: WorkflowSlug[] = [

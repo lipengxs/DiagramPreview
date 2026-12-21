@@ -19,10 +19,11 @@ import {WaitlistCta} from "@/components/growth/WaitlistCta";
 import type {MonetizationIntent} from "@/components/growth/WaitlistCta";
 import {Button} from "@/components/ui/Button";
 import {acceptsDetectedInput, detectInputTool} from "@/lib/input-detector";
-import {downloadSvgAsPng} from "@/lib/exporters/png";
+import {copySvgAsPng, downloadSvgAsPng} from "@/lib/exporters/png";
+import type {MermaidTheme} from "@/lib/renderers/mermaid";
 import {printPreview} from "@/lib/exporters/pdf";
 import {copyText, downloadText} from "@/lib/exporters/svg";
-import {absoluteSourceUrl, boundedSourceUrl, markdownSnippet, sharedSourceFromUrl} from "@/lib/source-links";
+import {absoluteSourceUrl, boundedSourceUrl, markdownSnippet, readmeBadgeSnippet, sharedSourceFromUrl} from "@/lib/source-links";
 import {sourceFile} from "@/lib/tool-handoff";
 import {recordRecentTool} from "@/lib/recent-tools";
 import {isFavoriteTool, setFavoriteTool} from "@/lib/favorite-tools";
@@ -141,6 +142,9 @@ export function ToolShell({tool, copy, relatedTools = []}: ToolShellProps) {
   const [readingDrawio, setReadingDrawio] = useState(false);
   const [pngScale, setPngScale] = useState<1 | 2 | 3>(2);
   const [pngTransparent, setPngTransparent] = useState(false);
+  const [mermaidTheme, setMermaidTheme] = useState<MermaidTheme>("default");
+  const supportsMermaidTheme = ["mermaid", "sql-to-mermaid-er", "plantuml-to-mermaid", "drawio-to-mermaid"].includes(tool.renderer);
+  const supportsStudioSave = ["mermaid", "d2", "sql", "sql-to-mermaid-er", "plantuml", "plantuml-to-mermaid", "drawio-to-mermaid"].includes(tool.renderer);
   const [toast, setToast] = useState<string | null>(null);
   const [favorite, setFavorite] = useState(false);
   const [draftToRestore, setDraftToRestore] = useState<WorkspaceHistoryEntry | null>(null);
@@ -240,7 +244,7 @@ export function ToolShell({tool, copy, relatedTools = []}: ToolShellProps) {
 
     const timeout = window.setTimeout(async () => {
       try {
-        const nextState = await renderSource(tool.renderer, source, copy, tool.slug, controller.signal);
+        const nextState = await renderSource(tool.renderer, source, copy, tool.slug, controller.signal, mermaidTheme);
         if (!cancelled) {
           setRenderState(nextState);
           setRenderedInput({source, slug: tool.slug, renderer: tool.renderer});
@@ -268,7 +272,7 @@ export function ToolShell({tool, copy, relatedTools = []}: ToolShellProps) {
       controller.abort();
       window.clearTimeout(timeout);
     };
-  }, [copy, copy.renderError, copy.statusReady, copy.statusRendering, source, tool.renderer, tool.slug, renderAttempt]);
+  }, [copy, copy.renderError, copy.statusReady, copy.statusRendering, mermaidTheme, source, tool.renderer, tool.slug, renderAttempt]);
 
   const sampleButtons = tool.sampleKeys
     .map((key) => [key, copy.samples[key]] as const)
@@ -390,12 +394,74 @@ export function ToolShell({tool, copy, relatedTools = []}: ToolShellProps) {
             onCopyCode={() => void runAction(copy.actions.copyCode, "tool_copy_code", () => copyText(source))}
             onCopyHtml={() => void runAction(copy.actions.copyHtml, "tool_copy_html", () => copyText(currentHtml ?? ""))}
             onCopyMarkdown={() => !share.tooLarge && void runAction(copy.actions.copyMarkdown ?? "Markdown", "tool_copy_markdown", () => copyText(markdownSnippet(source, shareUrl(tool.slug, source), tool.renderer)))}
+            badgeLabel={uiCopy.locale.startsWith("zh") ? "README 徽章" : "README Badge"}
+            onCopyBadge={() => !share.tooLarge && void runAction("README Badge", "tool_copy_markdown", () => copyText(readmeBadgeSnippet(shareUrl(tool.slug, source))))}
             onShareLink={() => !share.tooLarge && void runAction(copy.actions.shareLink ?? "Share", "tool_share_link", () => copyText(shareUrl(tool.slug, source)))}
             onExportSvg={() =>
               canExportSvg && currentSvg &&
               void runAction(copy.actions.exportSvg, "tool_export_svg", () => {
                 downloadText(`${exportBasename}.svg`, currentSvg ?? "", "image/svg+xml;charset=utf-8");
                 recordExport("svg");
+              })
+            }
+            onOpenLocalFile={
+              tool.renderer !== "drawio"
+                ? (text) => {
+                    renderOriginRef.current = "file_upload";
+                    setSource(text);
+                    showToast(uiCopy.locale.startsWith("zh") ? "已载入本地文件" : "Loaded local file");
+                  }
+                : undefined
+            }
+            openFileLabel={uiCopy.locale.startsWith("zh") ? "打开文件" : "Open file"}
+            mermaidTheme={supportsMermaidTheme ? mermaidTheme : undefined}
+            onMermaidThemeChange={supportsMermaidTheme ? setMermaidTheme : undefined}
+            sendToStudioLabel={uiCopy.locale.startsWith("zh") ? "存到 Studio" : "Save to Studio"}
+            onSendToStudio={
+              supportsStudioSave && source.trim()
+                ? () => {
+                    try {
+                      const key = "diagrampreview:studio:v1";
+                      const raw = window.localStorage.getItem(key);
+                      const parsed = raw ? (JSON.parse(raw) as {projectName?: string; tabs?: Array<{id: string; title: string; format: string; source: string}>}) : {};
+                      const existingTabs = Array.isArray(parsed.tabs) ? parsed.tabs : [];
+                      const studioFormat =
+                        tool.renderer === "d2"
+                          ? "d2"
+                          : tool.renderer === "sql" || tool.renderer === "sql-to-mermaid-er"
+                            ? "sql"
+                            : tool.renderer === "plantuml" || tool.renderer === "plantuml-to-mermaid"
+                              ? "plantuml"
+                              : "mermaid";
+                      const nextSource =
+                        tool.renderer === "drawio-to-mermaid" && renderState.artifact?.content
+                          ? renderState.artifact.content
+                          : source;
+                      const nextTab = {
+                        id: `${tool.slug}-${Date.now()}`,
+                        title: `${tool.slug}-${existingTabs.length + 1}`,
+                        format: studioFormat,
+                        source: nextSource
+                      };
+                      window.localStorage.setItem(
+                        key,
+                        JSON.stringify({projectName: parsed.projectName || "architecture-pack", tabs: [...existingTabs, nextTab]})
+                      );
+                      showToast(uiCopy.locale.startsWith("zh") ? "已添加到 Studio 项目工作台" : "Saved tab to Studio workspace");
+                    } catch {
+                      showToast(uiCopy.locale.startsWith("zh") ? "保存失败：浏览器存储不可用" : "Unable to save to browser storage");
+                    }
+                  }
+                : undefined
+            }
+            copyPngLabel={uiCopy.locale.startsWith("zh") ? "复制图片" : "Copy PNG"}
+            onCopyPng={() =>
+              canExportPng && currentSvg &&
+              void runAction(uiCopy.locale.startsWith("zh") ? "已复制高清图片" : "Copied PNG image", "tool_export_png", async () => {
+                await copySvgAsPng(currentSvg ?? "", {
+                  scale: pngScale,
+                  transparent: pngTransparent
+                });
               })
             }
             pngScale={pngScale}
@@ -1029,12 +1095,13 @@ async function renderSource(
   source: string,
   copy: ToolCopy,
   slug: ToolSlug,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  mermaidTheme: MermaidTheme = "default"
 ): Promise<RenderState> {
   switch (renderer) {
     case "mermaid": {
       const {renderMermaid} = await import("@/lib/renderers/mermaid");
-      const svg = await renderMermaid(source);
+      const svg = await renderMermaid(source, mermaidTheme);
       return {html: svg, svg};
     }
     case "markdown": {
@@ -1148,7 +1215,7 @@ async function renderSource(
       const {convertPlantUmlToMermaid} = await import("@/lib/renderers/plantuml-to-mermaid");
       const {renderMermaid} = await import("@/lib/renderers/mermaid");
       const result = convertPlantUmlToMermaid(source);
-      const svg = await renderMermaid(result.mermaid);
+      const svg = await renderMermaid(result.mermaid, mermaidTheme);
       return {
         html: svg,
         svg,
@@ -1160,7 +1227,7 @@ async function renderSource(
       const {convertDrawioXmlToMermaid} = await import("@/lib/renderers/drawio-to-mermaid");
       const {renderMermaid} = await import("@/lib/renderers/mermaid");
       const result = await convertDrawioXmlToMermaid(source);
-      const svg = await renderMermaid(result.mermaid);
+      const svg = await renderMermaid(result.mermaid, mermaidTheme);
       return {
         html: svg,
         svg,
@@ -1181,7 +1248,7 @@ async function renderSource(
       const {convertSqlToMermaidEr} = await import("@/lib/renderers/sql");
       const {renderMermaid} = await import("@/lib/renderers/mermaid");
       const result = convertSqlToMermaidEr(source);
-      const svg = await renderMermaid(result.mermaid);
+      const svg = await renderMermaid(result.mermaid, mermaidTheme);
       return {
         html: svg,
         svg,

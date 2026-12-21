@@ -13,6 +13,11 @@ const EXPECTED_CORE_PATHS = [
   "/es/drawio-preview",
   "/fr/openapi-to-sequence",
   "/de/drawio-preview",
+  "/ru/mermaid-preview",
+  "/ru/plantuml-preview",
+  "/ru/drawio-preview",
+  "/ru/mermaid-to-drawio",
+  "/ru/mermaid-to-png",
   ...["ai-generated-mermaid-workflow", "open-drawio-file-online", "mermaid-to-drawio-documentation-workflow", "api-debugging-sequence-diagram", "schema-visualization-workflow"].map((slug) => `/en/workflows/${slug}`),
   "/en/blog",
   "/en/blog/chatgpt-mermaid-preview-workflow",
@@ -24,10 +29,12 @@ const EXPECTED_CORE_PATHS = [
   "/en/batch-converter",
   "/zh-CN/studio",
   "/zh-CN/diagram-diff",
-  "/zh-CN/batch-converter"
+  "/zh-CN/batch-converter",
+  "/ru/studio",
+  "/ru/diagram-diff"
 ];
 const EXPECTED_CORE_URLS = EXPECTED_CORE_PATHS.length;
-if (EXPECTED_CORE_URLS !== 81) throw new Error("The reviewed core search list must contain 81 URLs.");
+if (EXPECTED_CORE_URLS !== 88) throw new Error("The reviewed core search list must contain 88 URLs.");
 const baseUrl = normalizeBaseUrl(process.argv[2] || process.env.SITE_URL || DEFAULT_BASE_URL);
 const failures = [];
 const pageCache = new Map();

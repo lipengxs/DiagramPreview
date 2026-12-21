@@ -18,7 +18,9 @@ import {
   Timer,
   Workflow
 } from "lucide-react";
-import {locales, type Locale} from "./locales";
+import {indexableLocales, locales, type Locale} from "./locales";
+
+const yandexCoreLocales: readonly Locale[] = [...indexableLocales, "ru"];
 
 export type ToolSlug =
   | "mermaid-to-png"
@@ -218,6 +220,7 @@ export const tools: ToolConfig[] = [
     popular: true,
     recentlyAdded: true,
     updatedAt: "2026-12-16",
+    pageLocales: yandexCoreLocales,
     priority: 95,
     implemented: true,
     renderer: "mermaid",
@@ -749,6 +752,7 @@ export const tools: ToolConfig[] = [
     icon: Workflow,
     popular: true,
     recentlyAdded: true,
+    pageLocales: yandexCoreLocales,
     priority: 71,
     implemented: true,
     updatedAt: "2026-10-25",
@@ -1200,6 +1204,7 @@ export const tools: ToolConfig[] = [
     navGroup: "preview-tools",
     icon: Workflow,
     popular: true,
+    pageLocales: yandexCoreLocales,
     priority: 100,
     implemented: true,
     renderer: "mermaid",
@@ -1211,6 +1216,7 @@ export const tools: ToolConfig[] = [
     navGroup: "preview-tools",
     icon: Route,
     popular: true,
+    pageLocales: yandexCoreLocales,
     priority: 90,
     implemented: true,
     updatedAt: "2026-10-25",
@@ -1306,6 +1312,7 @@ export const tools: ToolConfig[] = [
     navGroup: "preview-tools",
     icon: FileCode2,
     recentlyAdded: true,
+    pageLocales: yandexCoreLocales,
     priority: 58,
     implemented: true,
     updatedAt: "2026-10-25",

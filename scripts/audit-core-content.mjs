@@ -61,7 +61,8 @@ const submissionTargets = {
   ],
   es: ["protobuf-schema-visualizer", "drawio-preview"],
   fr: ["openapi-to-sequence"],
-  de: ["drawio-preview"]
+  de: ["drawio-preview"],
+  ru: ["mermaid-preview", "plantuml-preview", "drawio-preview", "mermaid-to-drawio", "mermaid-to-png"]
 };
 const failures = [];
 

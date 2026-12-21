@@ -45,6 +45,11 @@ export function markdownSnippet(source: string, url: string, renderer: ToolConfi
   return `\`\`\`${language}\n${source.trim()}\n\`\`\`\n\nPreview and export this diagram: ${url}`;
 }
 
+export function readmeBadgeSnippet(url: string, label = "Edit in DiagramPreview") {
+  const safeLabel = label.replace(/[\[\]]/g, "");
+  return `[![${safeLabel}](https://img.shields.io/badge/DiagramPreview-Open_%26_Export-2563eb)](${url})`;
+}
+
 function markdownLanguage(renderer: ToolConfig["renderer"]) {
   if (renderer === "mermaid" || renderer === "openapi" || renderer === "sql") return "mermaid";
   if (renderer === "plantuml") return "plantuml";

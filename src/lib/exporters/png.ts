@@ -3,7 +3,7 @@ export type PngExportOptions = {
   transparent?: boolean;
 };
 
-export async function downloadSvgAsPng(svg: string, filename: string, options: PngExportOptions = {}) {
+export async function svgToPngBlob(svg: string, options: PngExportOptions = {}): Promise<Blob> {
   const requestedScale = options.scale ?? 2;
   const transparent = options.transparent ?? false;
   const image = new Image();
@@ -56,15 +56,29 @@ export async function downloadSvgAsPng(svg: string, filename: string, options: P
     context.scale(scale, scale);
     context.drawImage(image, 0, 0);
 
-    const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob((value) => value ? resolve(value) : reject(new Error("Unable to create a PNG image.")), "image/png"));
-    const pngUrl = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = pngUrl;
-    anchor.download = filename;
-    anchor.click();
-    setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
+    return await new Promise<Blob>((resolve, reject) =>
+      canvas.toBlob((value) => (value ? resolve(value) : reject(new Error("Unable to create a PNG image."))), "image/png")
+    );
   } finally {
     image.onload = null;
     image.onerror = null;
   }
+}
+
+export async function downloadSvgAsPng(svg: string, filename: string, options: PngExportOptions = {}) {
+  const blob = await svgToPngBlob(svg, options);
+  const pngUrl = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = pngUrl;
+  anchor.download = filename;
+  anchor.click();
+  setTimeout(() => URL.revokeObjectURL(pngUrl), 1000);
+}
+
+export async function copySvgAsPng(svg: string, options: PngExportOptions = {}) {
+  if (typeof ClipboardItem === "undefined" || !navigator.clipboard?.write) {
+    throw new Error("Image clipboard copy is not supported in this browser. Use Export PNG instead.");
+  }
+  const blob = await svgToPngBlob(svg, options);
+  await navigator.clipboard.write([new ClipboardItem({"image/png": blob})]);
 }

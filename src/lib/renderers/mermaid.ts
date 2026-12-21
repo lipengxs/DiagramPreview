@@ -1,13 +1,15 @@
+export type MermaidTheme = "default" | "neutral" | "dark" | "forest";
+
 let renderCount = 0;
 
-export async function renderMermaid(source: string) {
+export async function renderMermaid(source: string, theme: MermaidTheme = "default") {
   const mermaid = (await import("mermaid")).default;
   const id = `diagram-preview-mermaid-${Date.now()}-${renderCount++}`;
 
   mermaid.initialize({
     startOnLoad: false,
     securityLevel: "loose",
-    theme: "default",
+    theme,
     fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
   });
 

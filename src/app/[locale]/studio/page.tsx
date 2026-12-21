@@ -12,19 +12,26 @@ type Props = {params: Promise<{locale: Locale}>};
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {locale} = await params;
   const zh = locale.startsWith("zh");
+  const ru = locale === "ru";
   return buildMetadata({
     locale,
     path: `/${locale}/studio`,
-    pageLocales: templateIndexableLocales,
+    pageLocales: ["en", "zh-CN", "ru"],
     title: zh
       ? "多图项目工作台 (Diagram Studio) - Mermaid / D2 / SQL / PlantUML 统一管理与打包 | DiagramPreview"
-      : "Multi-Diagram Studio - Manage Mermaid, D2, SQL & PlantUML Packs | DiagramPreview",
+      : ru
+        ? "Diagram Studio онлайн — рабочее пространство Mermaid, D2, SQL и PlantUML | DiagramPreview"
+        : "Multi-Diagram Studio - Manage Mermaid, D2, SQL & PlantUML Packs | DiagramPreview",
     description: zh
       ? "在一个本地项目工作台里同时维护多张 Mermaid、D2、SQL ER 与 PlantUML 架构图，自动本地持久化并支持一键打包导出整套源码、SVG 与 README.md。"
-      : "Manage multiple Mermaid, D2, SQL ER, and PlantUML diagrams in one browser-local project workspace. Auto-saved locally with JSON import/export and one-click ZIP pack export.",
+      : ru
+        ? "Создавайте и храните несколько диаграмм Mermaid, D2, SQL ER и PlantUML в одном локальном проекте браузера с экспортом всего пакета в ZIP."
+        : "Manage multiple Mermaid, D2, SQL ER, and PlantUML diagrams in one browser-local project workspace. Auto-saved locally with JSON import/export and one-click ZIP pack export.",
     keywords: zh
       ? ["diagram studio", "多图架构工作台", "mermaid 项目管理", "架构图打包导出", "开发者画图工作台"]
-      : ["diagram studio online", "multi diagram workspace", "mermaid project workspace", "architecture diagram pack", "developer diagram studio"]
+      : ru
+        ? ["diagram studio онлайн", "mermaid редактор онлайн", "редактор диаграмм архитектура", "plantuml онлайн"]
+        : ["diagram studio online", "multi diagram workspace", "mermaid project workspace", "architecture diagram pack", "developer diagram studio"]
   });
 }
 

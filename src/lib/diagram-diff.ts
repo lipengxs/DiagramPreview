@@ -44,8 +44,17 @@ export function extractStructure(raw: string, format: DiffFormat): DiagramStruct
 
   const header = lines[0] || "unknown";
   const diagramType = header.split(/\s+/)[0] || "diagram";
-  const entities = new Set<string>();
+  const entityMap = new Map<string, string>();
   const edges = new Set<string>();
+  const addEntity = (id: string, display?: string) => {
+    const cleanId = id.trim();
+    if (!cleanId) return;
+    const nextDisplay = display ? `${cleanId} (${display.trim()})` : cleanId;
+    const existing = entityMap.get(cleanId);
+    if (!existing || (display && existing === cleanId)) {
+      entityMap.set(cleanId, nextDisplay);
+    }
+  };
 
   for (const line of lines.slice(1)) {
     if (/^(end|else|alt|opt|loop|subgraph|direction|autonumber|section|dateFormat|excludes|title)\b/i.test(line)) {
@@ -55,8 +64,8 @@ export function extractStructure(raw: string, format: DiffFormat): DiagramStruct
     // Sequence messages
     const seqMsg = line.match(/^([\w.-]+)\s*(-->>|->>|-->|->|-x|--x)\s*[+-]?([\w.-]+)\s*:\s*(.+)$/);
     if (seqMsg) {
-      entities.add(seqMsg[1]);
-      entities.add(seqMsg[3]);
+      addEntity(seqMsg[1]);
+      addEntity(seqMsg[3]);
       edges.add(`${seqMsg[1]} -> ${seqMsg[3]}: ${seqMsg[4].trim()}`);
       continue;
     }
@@ -64,15 +73,15 @@ export function extractStructure(raw: string, format: DiffFormat): DiagramStruct
     // Participant / actor declarations
     const participant = line.match(/^(?:participant|actor)\s+([\w.-]+)(?:\s+as\s+(.+))?$/i);
     if (participant) {
-      entities.add(participant[2] ? `${participant[1]} (${participant[2].trim()})` : participant[1]);
+      addEntity(participant[1], participant[2]);
       continue;
     }
 
     // ER diagram relations
     const erRel = line.match(/^([\w.-]+)\s+([|}{o]+--[|}{o]+)\s+([\w.-]+)\s*:\s*(.+)$/);
     if (erRel) {
-      entities.add(erRel[1]);
-      entities.add(erRel[3]);
+      addEntity(erRel[1]);
+      addEntity(erRel[3]);
       edges.add(`${erRel[1]} ${erRel[2]} ${erRel[3]} (${erRel[4].trim()})`);
       continue;
     }
@@ -80,25 +89,25 @@ export function extractStructure(raw: string, format: DiffFormat): DiagramStruct
     // ER / Class entity blocks
     const blockStart = line.match(/^(?:class\s+)?([\w.-]+)\s*\{$/);
     if (blockStart) {
-      entities.add(blockStart[1]);
+      addEntity(blockStart[1]);
       continue;
     }
 
     // Flowchart / State / Class arrows
     const flowEdge = line.match(/^([\w.-]+)(?:\[[^\]]*\]|\([^)]*\)|\{[^}]*\})?\s*(-->|-.->|==>|<\|--|<\|--|\*--|o--)\s*(?:\|([^|]+)\|)?\s*([\w.-]+)(?:\[[^\]]*\]|\([^)]*\)|\{[^}]*\})?(?:\s*:\s*(.+))?$/);
     if (flowEdge) {
-      entities.add(flowEdge[1]);
-      entities.add(flowEdge[4]);
+      addEntity(flowEdge[1]);
+      addEntity(flowEdge[4]);
       const label = (flowEdge[3] || flowEdge[5] || "").trim();
       edges.add(label ? `${flowEdge[1]} -> ${flowEdge[4]} (${label})` : `${flowEdge[1]} -> ${flowEdge[4]}`);
       continue;
     }
 
     // Standalone flowchart node declaration
-    const nodeDecl = line.match(/^([\w.-]+)\s*(?:\["?([^"\]]+)"?\]|\("?([^")]+)"?\)|\{"?([^"}]+)"?\})$/);
+    const nodeDecl = line.match(/^([\w.-]+)\s*(?:\["?([^"\]]+)"?\]|\(\["?([^"\]]+)"?\]\)|\("?([^")]+)"?\)|\{"?([^"}]+)"?\})$/);
     if (nodeDecl) {
-      const label = (nodeDecl[2] || nodeDecl[3] || nodeDecl[4] || "").trim();
-      entities.add(label ? `${nodeDecl[1]} (${label})` : nodeDecl[1]);
+      const label = (nodeDecl[2] || nodeDecl[3] || nodeDecl[4] || nodeDecl[5] || "").trim();
+      addEntity(nodeDecl[1], label);
     }
   }
 
@@ -106,7 +115,7 @@ export function extractStructure(raw: string, format: DiffFormat): DiagramStruct
     format,
     diagramType,
     mermaid,
-    entities: [...entities].sort(),
+    entities: [...entityMap.values()].sort(),
     edges: [...edges].sort()
   };
 }

@@ -12,19 +12,26 @@ type Props = {params: Promise<{locale: Locale}>};
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {locale} = await params;
   const zh = locale.startsWith("zh");
+  const ru = locale === "ru";
   return buildMetadata({
     locale,
     path: `/${locale}/diagram-diff`,
-    pageLocales: templateIndexableLocales,
+    pageLocales: ["en", "zh-CN", "ru"],
     title: zh
       ? "可视化图表 Diff 对比与 PR 评审工具 - Mermaid / PlantUML / SQL | DiagramPreview"
-      : "Visual Diagram Diff & PR Review Tool - Mermaid, PlantUML & SQL | DiagramPreview",
+      : ru
+        ? "Визуальный Diff диаграмм онлайн — сравнение Mermaid, PlantUML и SQL | DiagramPreview"
+        : "Visual Diagram Diff & PR Review Tool - Mermaid, PlantUML & SQL | DiagramPreview",
     description: zh
       ? "免费在线对比两个版本的 Mermaid、PlantUML 或 SQL 数据库表结构，自动识别新增/删除节点与调用连线，并一键复制 GitHub PR 评审 Markdown 摘要。"
-      : "Compare Before and After versions of Mermaid, PlantUML, or SQL DDL diagrams side-by-side. Detect added or removed nodes and edges and copy a PR review Markdown summary.",
+      : ru
+        ? "Сравнивайте две версии диаграмм Mermaid, PlantUML или SQL DDL бок о бок, находите добавленные/удалённые узлы и копируйте сводку для PR."
+        : "Compare Before and After versions of Mermaid, PlantUML, or SQL DDL diagrams side-by-side. Detect added or removed nodes and edges and copy a PR review Markdown summary.",
     keywords: zh
       ? ["mermaid diff", "架构图对比", "图表版本差异", "sql 表结构对比", "pr 架构评审"]
-      : ["mermaid diff", "diagram diff online", "compare mermaid diagrams", "sql schema diff er diagram", "architecture pr review"]
+      : ru
+        ? ["mermaid diff онлайн", "сравнение диаграмм", "сравнение sql схем", "plantuml diff"]
+        : ["mermaid diff", "diagram diff online", "compare mermaid diagrams", "sql schema diff er diagram", "architecture pr review"]
   });
 }
 
