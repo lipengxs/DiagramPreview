@@ -134,7 +134,7 @@ export default async function HomePage({params}: HomePageProps) {
           <div className="grid gap-4 md:grid-cols-3">
             {(t.raw("home.faq") as Array<{question: string; answer: string}>).map((item) => (
               <div key={item.question} className="rounded-lg border border-slate-200 bg-white p-4">
-                <h2 className="font-semibold text-ink">{item.question}</h2>
+                <h3 className="font-semibold text-ink">{item.question}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{item.answer}</p>
               </div>
             ))}

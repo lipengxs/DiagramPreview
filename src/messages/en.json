@@ -45,8 +45,8 @@
       "ready": "Ready",
       "rendering": "Rendering",
       "renderError": "The diagram could not be rendered. Check the syntax and try again.",
-      "fallbackTitle": "Preview coming online",
-      "fallbackBody": "This workspace is wired into the site structure. A dedicated renderer will be added in the next build stage.",
+      "fallbackTitle": "Structured source view",
+      "fallbackBody": "Switch to a supported diagram format or check syntax to render the visual preview.",
       "treeHint": "Objects and arrays are expanded into a readable diagram tree.",
       "themeLight": "Light",
       "layoutSplit": "Split",
@@ -91,8 +91,9 @@
   "home": {
     "metadata": {
       "title": "Diagram Preview Tools - Mermaid, PlantUML, Markdown, Graphviz Online",
-      "description": "Preview and convert Mermaid, PlantUML, Markdown, Graphviz, D2, draw.io, mind maps, JSON, YAML and developer diagrams online.",
+      "description": "Free online diagram preview tools to inspect, convert, diff, and export Mermaid, PlantUML, draw.io, D2, Markdown, Graphviz, SQL, and JSON diagrams.",
       "keywords": [
+        "diagram preview tools",
         "diagram preview",
         "mermaid preview",
         "plantuml preview",
@@ -119,12 +120,12 @@
       "videoFallback": "Your browser does not support the video tag."
     },
     "sections": {
-      "popular": "Popular Tools",
-      "categories": "Tool Categories",
-      "demo": "Product Demo",
-      "recent": "Recently Added",
-      "why": "Why DiagramPreview",
-      "faq": "FAQ"
+      "popular": "Popular Diagram Preview Tools",
+      "categories": "Diagram Preview Tool Categories",
+      "demo": "Diagram Preview Tools Demo",
+      "recent": "Recently Added Tools",
+      "why": "Why Use DiagramPreview Tools",
+      "faq": "Diagram Preview Tools FAQ"
     },
     "why": [
       "Use one focused workspace for text diagrams, documentation previews, and file-based diagram formats.",
@@ -134,7 +135,7 @@
     "faq": [
       {
         "question": "What can DiagramPreview render?",
-        "answer": "The first release focuses on Mermaid, PlantUML, Markdown, Graphviz, JSON, YAML, and structured preview pages for the remaining diagram formats."
+        "answer": "DiagramPreview supports Mermaid, PlantUML, draw.io XML, D2, Graphviz DOT, Markdown, SQL ER, OpenAPI, JSON, YAML, Kubernetes, Docker Compose, and 90+ specialized developer diagram preview and conversion tools."
       },
       {
         "question": "Do diagrams upload to a server?",
@@ -11953,10 +11954,11 @@
           ]
         },
         {
-          "heading": "Contact and issue reports",
+          "heading": "Operator and editorial accountability",
           "paragraphs": [
+            "DiagramPreview (diagrampreview.com) is independently developed and maintained by the DiagramPreview engineering team. Every tool, template, and technical guide is written, tested against real diagram payloads, and reviewed before publication.",
             "For support, bug reports, partnership questions, or content corrections, contact zplviewercontact@gmail.com. Include the page URL, browser, input format, and a short reproduction example when the issue is related to preview or export behavior.",
-            "Last updated: June 18, 2026."
+            "Last updated: December 30, 2026."
           ]
         }
       ]
@@ -12042,6 +12044,21 @@
           ]
         },
         {
+          "heading": "Cookies, local storage, and identifiers",
+          "paragraphs": [
+            "DiagramPreview uses browser localStorage and standard cookies to remember your favorite tools, recently used tools, Multi-Diagram Studio tabs, language preferences, and aggregated site analytics (such as Google Analytics 4). Local workspace data stays on your device until you clear your browser storage.",
+            "Analytics and infrastructure providers may set cookies or collect pseudonymous device identifiers, IP-derived region information, page URLs (with diagram source parameters stripped), and interaction events to measure reliability and feature usage."
+          ]
+        },
+        {
+          "heading": "Advertising and third-party ad vendors (Google AdSense)",
+          "paragraphs": [
+            "DiagramPreview may display advertisements served by Google AdSense and other third-party ad networks. Third-party vendors, including Google, use cookies and web beacons to serve ads based on a user's prior visits to this website or other websites on the internet.",
+            "Google's use of advertising cookies enables it and its partners to serve ads to visitors based on their visits to diagrampreview.com and other sites. Visitors may opt out of personalized advertising by visiting Google Ads Settings (https://adssettings.google.com) or opt out of third-party vendor cookies for personalized advertising by visiting https://www.aboutads.info/choices/.",
+            "Where required by law (including the European Economic Area, the United Kingdom, and Switzerland), visitors are presented with a consent choice before personalized advertising cookies are activated."
+          ]
+        },
+        {
           "heading": "Third-party services and logs",
           "paragraphs": [
             "Hosting, analytics, search indexing, and AI provider infrastructure may process standard technical metadata such as URL, timestamp, status code, user agent, region, and error details. These logs are used to operate the site, investigate failures, and improve reliability.",
@@ -12051,8 +12068,8 @@
         {
           "heading": "Contact",
           "paragraphs": [
-            "For privacy questions or removal requests, contact zplviewercontact@gmail.com.",
-            "Last updated: June 18, 2026."
+            "For privacy questions, cookie inquiries, or data removal requests, contact zplviewercontact@gmail.com.",
+            "Last updated: December 30, 2026."
           ]
         }
       ]

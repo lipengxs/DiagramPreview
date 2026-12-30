@@ -51,7 +51,6 @@ export function FavoriteToolButton({slug, labels, onMessage, className, compact 
     >
       <Star className={favorite ? "h-4 w-4 fill-amber-400 text-amber-500" : "h-4 w-4"} />
       {compact ? <span className="sr-only">{favorite ? labels.favorited : labels.favorite}</span> : favorite ? labels.favorited : labels.favorite}
-      {!mounted ? <span className="sr-only">{labels.favorite}</span> : null}
     </Button>
   );
 }

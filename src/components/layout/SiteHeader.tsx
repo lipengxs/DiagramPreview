@@ -18,7 +18,7 @@ export function SiteHeader({locale}: SiteHeaderProps) {
     <header className="sticky top-0 z-40 border-b border-slate-800 bg-ink text-white">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2 text-base font-bold tracking-normal">
-          <img src={siteConfig.markPath} alt="" className="h-9 w-9 rounded-md" />
+          <img src={siteConfig.markPath} alt="" width={36} height={36} className="h-9 w-9 rounded-md" />
           <span>{t("common.brand")}</span>
         </Link>
         <HeaderNav />
